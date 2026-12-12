@@ -1,0 +1,9 @@
+{
+  "name": "moss-marketplace-install-state",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": "./install-state.js",
+  "license": "AGPL-3.0-or-later",
+  "files": ["install-state.js", "LICENSE", "README.md"]
+}
