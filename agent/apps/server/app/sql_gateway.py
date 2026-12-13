@@ -5,6 +5,7 @@ other drivers stay unavailable until their contracts have been verified.
 """
 from __future__ import annotations
 
+from importlib.util import find_spec
 import hashlib
 import json
 import math
@@ -38,6 +39,14 @@ def object_allowed(grants, table, column):
                 continue
         return True
     return False
+
+
+
+def _hive_driver():
+    if find_spec('pyhive') is None:
+        raise PermissionError('driver_unavailable')
+    from . import sql_drivers
+    return sql_drivers
 
 
 class SQLGateway:
@@ -147,15 +156,15 @@ class SQLGateway:
                         elif not error:
                             meta.update(columns=columns, row_count=len(rows), truncated=len(values) > limit)
             if not error and registered['connection_type'] == 'hive':
-                from .sql_drivers import hive_sources, prepare_hive_query, connect_hive
+                driver = _hive_driver()
                 def allowed(table, column):
                     return object_allowed(read_grants, table, column) and (
                         not export_mode or object_allowed(export_grants, table, column))
                 database = registered['database']
-                _, tables = hive_sources(statement, database, allowed, accessed)
-                conn = connect_hive(registered, started + timeout, cancelled)
+                _, tables = driver.hive_sources(statement, database, allowed, accessed)
+                conn = driver.connect_hive(registered, started + timeout, cancelled)
                 schema = {table: conn.describe(table, database) for table in tables}
-                bounded = prepare_hive_query(statement, database, schema, allowed,
+                bounded = driver.prepare_hive_query(statement, database, schema, allowed,
                     sensitive_column, accessed, params or {}, limit)
                 rows, driver_meta = conn.query(bounded, limit)
                 meta.update(driver_meta)
@@ -251,8 +260,7 @@ class SQLGateway:
                 finally:
                     connection.close()
             else:
-                from .sql_drivers import connect_hive
-                connection = connect_hive(registered, started + 5, None)
+                connection = _hive_driver().connect_hive(registered, started + 5, None)
                 try:
                     for table in connection.tables():
                         if not object_allowed(policies, table, ''):

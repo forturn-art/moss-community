@@ -20,6 +20,8 @@ read -r FDE_OWNER
 .venv/bin/python fde.py --data "$FDE_DATA" serve --port 8765
 ```
 
+The community lockfile omits the optional LibreOffice engines. Office-to-PDF conversion is unavailable in this distribution. Task coordination, model connections and viewing existing PDFs use separate components. Maintainers refreshing SDK dependencies should run `npm run --prefix sdk refresh-lock`, review the lockfile and test a fresh `npm ci` installation.
+
 Enter an administrator password of at least 12 characters when prompted. For a local HTTPS trial, use `https://localhost:8765` at initialization and a certificate already trusted by your browser with `localhost` in its subject alternative names. Set `FDE_TLS_CERT` and `FDE_TLS_KEY` to the absolute paths to your PEM certificate and key. In place of the last command above, run:
 
 ```sh

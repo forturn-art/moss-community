@@ -14,6 +14,6 @@ npm ci --omit=dev --no-audit --no-fund --prefix packages/dsh-ui
 sdk=sandbox/dsh-standalone/0.2.2-rc.5
 mkdir -p "$sdk"
 cp deploy/native-sdk/package.json deploy/native-sdk/package-lock.json "$sdk/"
-npm ci --omit=dev --no-audit --no-fund --prefix "$sdk"
+npm ci --omit=dev --omit=optional --no-audit --no-fund --prefix "$sdk"
 MODEL_UI_DEPENDENCIES="$PWD/apps/web" node plugins/model_management/ui/build.mjs
 npm --prefix apps/web run build
