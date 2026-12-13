@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "namespace": "dsh-runtime-catalog-compound",
+  "locale": "ru",
+  "resource_version": "task291-public-compound-r1",
+  "messages": {
+    "consumer.note": "{{consumerName}} · декларация hosting.public_interfaces.consumes в исходниках; выполнение не проверено"
+  }
+}

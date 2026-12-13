@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "dsh-fde-testing"
+version = "0.3.4"
+requires-python = ">=3.11"
+dependencies = ["dsh-plugin-runtime[office]==0.3.7", "pypdf>=6.17.0,<7", "xlrd==2.0.2", "Pillow==12.3.0"]
+[tool.setuptools]
+include-package-data = false
+packages = ["dsh_fde_testing"]
+[tool.setuptools.package-dir]
+"dsh_fde_testing" = "src"
+[tool.setuptools.data-files]
+"share/moss/plugins/fde_testing" = ["ui/admin.js"]

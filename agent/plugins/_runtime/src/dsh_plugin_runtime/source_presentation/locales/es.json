@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "namespace": "dsh-runtime-catalog",
+  "locale": "es",
+  "resource_version": "task291-public-source-r2",
+  "messages": {
+    "provider.label": "SDK de la plataforma",
+    "source.platform-sdk.platform.plugin.config.v1.name": "Leer configuración publicada del plugin",
+    "source.platform-sdk.platform.plugin.config.v1.summary": "El anfitrión entrega al plugin la configuración publicada y autorizada para el usuario actual; los borradores pending no se usan en la ejecución de negocio.",
+    "source.platform-sdk.platform.plugin.config.v1.details.input": "Servicio del anfitrión plugin_config(plugin_id, trusted_principal); el plugin recibe config mediante la configuración pública hosting y no lee por su cuenta la base de datos de la aplicación principal.",
+    "source.platform-sdk.platform.plugin.config.v1.details.output": "Objeto de configuración publicada autorizado para esta ejecución. Si no hay configuración publicada disponible, se conserva el comportamiento existente del proveedor ante su ausencia; un borrador no se trata como configuración publicada.",
+    "source.platform-sdk.platform.plugin.config.v1.details.permissions": "El anfitrión proporciona la identidad; la configuración se filtra según los permisos y el ámbito del usuario actual. Declarar el consumo de platform.plugin.config.v1 no otorga permisos de administrador ni acceso entre inquilinos.",
+    "source.platform-sdk.platform.plugin.config.v1.details.failure": "El acceso no autorizado, los recursos ausentes, la configuración no válida y los plugins desactivados se tratan según la respuesta del proveedor. Guardar correctamente no significa que se haya publicado ni que vaya a aplicarse en la próxima llamada.",
+    "source.platform-sdk.runtime.office.inspect.v1.name": "Lectura acotada de Office",
+    "source.platform-sdk.runtime.office.inspect.v1.summary": "Lee archivos Word y Excel autorizados dentro de un rango limitado, conservando la información de truncamiento y versión original.",
+    "source.platform-sdk.runtime.office.inspect.v1.details.input": "Nombre de archivo filename, bytes autorizados raw y options; no acepta rutas locales. Word usa offset/limit y Excel usa sheet/range. El rango predeterminado es limitado y no significa que se haya leído todo el archivo.",
+    "source.platform-sdk.runtime.office.inspect.v1.details.output": "Word devuelve párrafos, tablas y truncated; Excel devuelve las celdas acotadas y el SHA del original. El número de filas declarado no es un total verificado, y la caché de fórmulas no demuestra que el resultado esté actualizado.",
+    "source.platform-sdk.runtime.office.inspect.v1.details.permissions": "Es una función de lectura interna del paquete. El plugin que la llama debe obtener primero bytes autorizados mediante la interfaz de archivos de la plataforma y declarar el consumo de runtime.office.inspect.v1. No puede acceder directamente a rutas de otras personas.",
+    "source.platform-sdk.runtime.office.inspect.v1.details.failure": "Superar límites de tamaño o expansión, XML no válido, archivos que no sean docx/xlsx o cambios del SHA original producen un fallo explícito. Si la lectura está truncada, debe continuar por rangos; no se considera una lectura completa.",
+    "alias.pluginSettings": "Guardar la configuración del complemento",
+    "alias.filesAccess": "Acceso de confianza a archivos",
+    "alias.officeReader": "Lectura de Office por segmentos"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "namespace": "platform-navigation",
+  "locale": "ko",
+  "resource_version": "navigation.r1",
+  "messages": {
+    "nav.chat": "대화",
+    "nav.cap": "대화 관리",
+    "nav.lib": "개인 공간",
+    "nav.set": "설정",
+    "nav.ops": "사용 데이터",
+    "nav.tenant": "테넌트 관리",
+    "nav.user": "사용자 및 권한",
+    "nav.host": "기능 및 플러그인 관리",
+    "nav.pub": "릴리스",
+    "nav.cfg": "시스템 설정",
+    "plugin.label": "플랫폼 탐색 카탈로그",
+    "plugin.description": "관리되는 고정 프로세스가 현재 권한이 부여된 페이지 카탈로그를 제공합니다."
+  }
+}

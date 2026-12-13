@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "namespace": "platform-navigation",
+  "locale": "zh-Hant",
+  "resource_version": "navigation.r1",
+  "messages": {
+    "nav.chat": "對話",
+    "nav.cap": "對話管理",
+    "nav.lib": "個人空間",
+    "nav.set": "設定",
+    "nav.ops": "使用資料",
+    "nav.tenant": "租戶管理",
+    "nav.user": "使用者與權限",
+    "nav.host": "能力／外掛管理",
+    "nav.pub": "版本發布",
+    "nav.cfg": "系統設定",
+    "plugin.label": "平台導覽目錄",
+    "plugin.description": "由受管理的固定程序提供目前已授權頁面的目錄。"
+  }
+}

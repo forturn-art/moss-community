@@ -1,0 +1,132 @@
+{
+  "name": "备份与恢复",
+  "label": "备份与恢复",
+  "plugin_type": "backup",
+  "version": "0.1.3",
+  "kind": "system",
+  "class": "BackupPlugin",
+  "category": "运维工具",
+  "description": "按已授权策略统一执行备份，管理存放位置、任务及校验恢复点。",
+  "actions": [
+    "status",
+    "destination_save",
+    "destination_test",
+    "policy_save",
+    "request",
+    "restore_test",
+    "restore_prepare",
+    "restore_confirm",
+    "reindex",
+    "cancel",
+    "destination_probe",
+    "admission_projection",
+    "admission_confirm",
+    "admission_revoke",
+    "tick_one",
+    "job"
+  ],
+  "config_schema": {},
+  "front_editable": false,
+  "hosting": {
+    "authorization": {
+      "direct_plugin": "declared_permissions",
+      "registered_resource": "asset_grant"
+    },
+    "api_version": 1,
+    "entrypoint": "dsh_backup.main:create_plugin",
+    "python_path": "src",
+    "dependencies": [],
+    "default_enabled": true,
+    "kind": "system",
+    "host_instance_scope": "platform",
+    "interface": {
+      "mode": "invoke"
+    },
+    "data_scope": [
+      "account",
+      "tenant"
+    ],
+    "singleton": true,
+    "version_policy": "single_active",
+    "required_permissions": [
+      "platform:admin"
+    ],
+    "ui": {
+      "module": "ui/admin.js",
+      "asset_files": [
+        "admin.js"
+      ],
+      "admin": "mountBackup"
+    },
+    "governance": {
+      "callable_by_session": false,
+      "standalone": true,
+      "show_to_user": false,
+      "has_front": false,
+      "has_admin": true,
+      "default_enabled": true,
+      "implementation_ownership": {
+        "schema_version": 1,
+        "coverage": "partial",
+        "reviewed_at": "2026-10-05T20:45:13.629415+00:00",
+        "items": [
+          {
+            "id": "provider-assembly",
+            "label": "各库公开备份提供方的显式装配",
+            "owner": "平台",
+            "locations": [
+              "apps/server/app/backup_services.py"
+            ],
+            "kind": "compatibility_bridge",
+            "status": "migrated",
+            "exit_condition": "各库公开备份提供方由 _discover_backup_providers 声明发现装配, 硬编码列表已退出"
+          }
+        ]
+      }
+    },
+    "public_interfaces": {
+      "provides": [
+        "backup.request.v1"
+      ],
+      "consumes": [
+        "backup.provider.v1",
+        "platform.backup_crypto.v1",
+        "platform.tasks.background.v1"
+      ]
+    },
+    "methods": {
+      "schema_version": 1,
+      "items": [
+        {
+          "id": "encrypted-snapshots",
+          "label": "加密分块备份",
+          "description": "完整清单、分块去重与逐源恢复",
+          "views": {
+            "front": null,
+            "admin": "mountBackup"
+          }
+        }
+      ]
+    },
+    "execution": {
+      "mode": "process",
+      "timeout_seconds": 300
+    }
+  },
+  "technical_layer": "development_operations",
+  "explanation": {
+    "problem": "为已接入的业务对象保留可校验、可隔离试恢复的备份。",
+    "input": "已授权对象、存放位置、备份策略或明确选定的恢复点。",
+    "steps": [
+      "复核对象权限、策略修订及提供方可用性",
+      "从公开备份提供方取得一致性快照",
+      "生成加密数据块与清单，最后发布恢复点",
+      "按明确请求校验或隔离试恢复；正式恢复另行确认"
+    ],
+    "output": "备份作业、恢复点、校验和试恢复结果。",
+    "dependencies": "依赖对象备份提供方、身份、访问校验和密码服务；手动或已启用策略触发。",
+    "model_usage": "备份与恢复流程本身不调用大模型。",
+    "limits": "并非所有业务资产均已覆盖；试恢复不等于正式切换，不能凭管理员身份读取他人私有数据。",
+    "source": "备份与恢复设计说明·当前实现与保留缺口"
+  }
+}

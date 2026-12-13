@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=58"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dsh-version-records"
+version = "0.1.1"
+requires-python = ">=3.11"
+dependencies = ["dsh-plugin-sdk==1.0.0"]
+
+[tool.setuptools]
+include-package-data = false
+py-modules = ["version_records"]
+[tool.setuptools.package-dir]
+"" = "src"
+[tool.setuptools.data-files]
+"share/moss/plugins/version_records" = ["declarations.json", "ui/admin.css", "ui/admin.js", "ui/notice.js", "ui/professional.css"]

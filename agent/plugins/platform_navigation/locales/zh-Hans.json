@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "namespace": "platform-navigation",
+  "locale": "zh-Hans",
+  "resource_version": "navigation.r1",
+  "messages": {
+    "nav.chat": "对话",
+    "nav.cap": "对话管理",
+    "nav.lib": "个人空间",
+    "nav.set": "设置",
+    "nav.ops": "运营数据",
+    "nav.tenant": "租户管理",
+    "nav.user": "用户与权限",
+    "nav.host": "能力/插件治理",
+    "nav.pub": "版本发布",
+    "nav.cfg": "系统配置",
+    "plugin.label": "平台导航目录",
+    "plugin.description": "受管固定进程提供当前授权页面目录。"
+  }
+}

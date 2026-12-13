@@ -1,0 +1,7 @@
+.pg-ai-uses .pg-ai-use{padding:16px 0;border-top:1px solid var(--border)}
+.pg-ai-uses h4{margin:0 0 6px}.pg-ai-uses .pg-ai-use p{margin:0 0 14px;color:var(--text-muted)}
+.pg-ai-fields{display:grid;grid-template-columns:minmax(220px,2fr) minmax(150px,1fr) minmax(130px,1fr);gap:16px}
+.pg-ai-fields label{display:flex;flex-direction:column;gap:7px;font-size:13px;min-width:0}
+.pg-ai-fields select,.pg-ai-fields input{width:100%;min-width:0;box-sizing:border-box}
+.pg-ai-fields small{color:var(--text-muted);line-height:1.5}.pg-ai-uses .pg-heading{flex-wrap:wrap}
+@media(max-width:700px){.pg-ai-fields{grid-template-columns:1fr;gap:12px}}

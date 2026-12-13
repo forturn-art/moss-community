@@ -1,0 +1,357 @@
+{
+  "schema_version": 1,
+  "namespace": "dsh-ui-catalog-compound",
+  "bindings": [
+    {
+      "record_id": "ui:pagination",
+      "field_path": "details.steps.0",
+      "source_reference": "packages/dsh-ui/README.md",
+      "source_point": "_ui_usage_documentation./pagination.steps.0",
+      "descriptor": {
+        "namespace": "dsh-ui-catalog-compound",
+        "key": "step.pagination.0",
+        "params": {
+          "code0": "packages/dsh-ui/pagination.mjs"
+        },
+        "fallback": "`{{code0}}`，DOM分页；回调负责业务查询/授权，返回DOM元素"
+      }
+    },
+    {
+      "record_id": "ui:pagination",
+      "field_path": "details.steps.1",
+      "source_reference": "packages/dsh-ui/README.md",
+      "source_point": "_ui_usage_documentation./pagination.steps.1",
+      "descriptor": {
+        "namespace": "dsh-ui-catalog-compound",
+        "key": "step.pagination.1",
+        "params": {
+          "code0": "container.append(createPagination({total:60,page:1,pageSize:20,onPage:(page)=>renderAuthorizedPage(page),onError:showError}));"
+        },
+        "fallback": "`{{code0}}` 开发资产展厅已有可操作分页示例"
+      }
+    },
+    {
+      "record_id": "ui:notice",
+      "field_path": "details.steps.0",
+      "source_reference": "packages/dsh-ui/README.md",
+      "source_point": "_ui_usage_documentation./notice.steps.0",
+      "descriptor": {
+        "namespace": "dsh-ui-catalog-compound",
+        "key": "step.notice.0",
+        "params": {
+          "code0": "notice.mjs"
+        },
+        "fallback": "`{{code0}}`，成功/失败提示；不执行保存；调用方提供既有样式class"
+      }
+    },
+    {
+      "record_id": "ui:notice",
+      "field_path": "details.steps.1",
+      "source_reference": "packages/dsh-ui/README.md",
+      "source_point": "_ui_usage_documentation./notice.steps.1",
+      "descriptor": {
+        "namespace": "dsh-ui-catalog-compound",
+        "key": "step.notice.1",
+        "params": {
+          "code0": "const n=createTransientNotice(target,{className:'existing-notice'}); n.show('示例提示，未保存',false); /* 卸载 */ n.destroy();"
+        },
+        "fallback": "`{{code0}}` 开发资产展厅已有成功/失败演示；使用资料应解释show第二参是失败标志"
+      }
+    },
+    {
+      "record_id": "ui:file-preview",
+      "field_path": "details.steps.0",
+      "source_reference": "packages/dsh-ui/README.md",
+      "source_point": "_ui_usage_documentation./file-preview.steps.0",
+      "descriptor": {
+        "namespace": "dsh-ui-catalog-compound",
+        "key": "step.file-preview.0",
+        "params": {
+          "code0": "file-preview.mjs"
+        },
+        "fallback": "`{{code0}}`，原件预览；调用方先授权load/loadBytes/download，Office文字不得称原排版；PDF.js6.4.299及同源worker"
+      }
+    },
+    {
+      "record_id": "ui:file-preview",
+      "field_path": "details.steps.1",
+      "source_reference": "packages/dsh-ui/README.md",
+      "source_point": "_ui_usage_documentation./file-preview.steps.1",
+      "descriptor": {
+        "namespace": "dsh-ui-catalog-compound",
+        "key": "step.file-preview.1",
+        "params": {
+          "code0": "const v=openFilePreview(container,{title:'示例文字',load:async()=>({kind:'text',text:'示例文字'}),download:()=>downloadAuthorizedOriginal()}); await v.ready; /* 卸载 */ v.destroy();"
+        },
+        "fallback": "`{{code0}}` 返回dialog/destroy/ready；PDF另须真实原件字节与构建分发。唯一维护README“公共原件预览1.0.2”，95开发资产展厅已有合成文字预览、读取失败与重试演示；PDF/Office原件及业务权限未由该演示验证"
+      }
+    },
+    {
+      "record_id": "ui:file-input-runner",
+      "field_path": "details.steps.0",
+      "source_reference": "packages/dsh-ui/README.md",
+      "source_point": "_ui_usage_documentation./file-input-runner.steps.0",
+      "descriptor": {
+        "namespace": "dsh-ui-catalog-compound",
+        "key": "step.file-input-runner.0",
+        "params": {
+          "code0": "file-input-runner.js"
+        },
+        "fallback": "`{{code0}}`，输入/移除/取消等待/结果控件；不配置默认、不提供引擎；可信身份与实际client由宿主供给"
+      }
+    },
+    {
+      "record_id": "ui:file-input-runner",
+      "field_path": "details.steps.1",
+      "source_reference": "packages/dsh-ui/README.md",
+      "source_point": "_ui_usage_documentation./file-input-runner.steps.1",
+      "descriptor": {
+        "namespace": "dsh-ui-catalog-compound",
+        "key": "step.file-input-runner.1",
+        "params": {
+          "code0": "const v=mountFileInputRunner(element,context,{title:'处理文件',action:'read',methods:[{id:'native',label:'原生方法'}],accept:'.txt',formats:'TXT',maxMB:1}); /* 卸载 */ v.destroy();"
+        },
+        "fallback": "`{{code0}}` context须含client.settings.get()/runtime.status()/invoke()及宿主可信identity；可选methodId/initialDraft/preserveView。95开发资产展厅另有合成TXT、成功/失败与取消迟到回执演示；不调用业务，不验证真实身份权限或消费者"
+      }
+    },
+    {
+      "record_id": "ui:build-plugin",
+      "field_path": "details.steps.0",
+      "source_reference": "packages/dsh-ui/README.md",
+      "source_point": "_ui_usage_documentation./build-plugin.steps.0",
+      "descriptor": {
+        "namespace": "dsh-ui-catalog-compound",
+        "key": "step.build-plugin.0",
+        "params": {
+          "code0": "build-plugin.mjs"
+        },
+        "fallback": "`{{code0}}`，Node构建工具，esbuild >=0.21 <1；不作为浏览器可视控件"
+      }
+    },
+    {
+      "record_id": "ui:build-plugin",
+      "field_path": "details.steps.1",
+      "source_reference": "packages/dsh-ui/README.md",
+      "source_point": "_ui_usage_documentation./build-plugin.steps.1",
+      "descriptor": {
+        "namespace": "dsh-ui-catalog-compound",
+        "key": "step.build-plugin.1",
+        "params": {
+          "code0": "await buildPluginUi({entry:'./ui/index.mjs',outfile:'./ui/dist/index.mjs'});",
+          "code1": "compiler"
+        },
+        "fallback": "`{{code0}}` 默认动态import esbuild，或传实际`{{code1}}`；返回build结果。不安装依赖，不把构建成功算演示或业务通过"
+      }
+    },
+    {
+      "record_id": "ui:react",
+      "field_path": "details.steps.0",
+      "source_reference": "packages/dsh-ui/README.md",
+      "source_point": "_ui_usage_documentation./react.steps.0",
+      "descriptor": {
+        "namespace": "dsh-ui-catalog-compound",
+        "key": "step.react.0",
+        "params": {
+          "code0": "react.tsx"
+        },
+        "fallback": "`{{code0}}`，17个实际导出含AssetLayout类型；React ^18.3.1、assets.css及宿主基础主题，源码需TSX编译"
+      }
+    },
+    {
+      "record_id": "ui:react",
+      "field_path": "details.steps.1",
+      "source_reference": "packages/dsh-ui/README.md",
+      "source_point": "_ui_usage_documentation./react.steps.1",
+      "descriptor": {
+        "namespace": "dsh-ui-catalog-compound",
+        "key": "step.react.1",
+        "params": {
+          "code0": "<BackButton label=\"返回\" onClick={onBack} /><ErrorBanner>示例失败</ErrorBanner>",
+          "code1": "AssetToolbar"
+        },
+        "fallback": "`{{code0}}`；回调由消费者提供。`{{code1}}`明确query/onQuery/layout/onLayout；权限/持久化/目的地仍在业务。BackButton采用主题轻描边、桌面36px／窄屏40px热区，支持悬停、焦点和禁用态；95开发资产展厅已有BackButton、ErrorBanner和分段控件合成演示；未验证全部React出口或业务回调"
+      }
+    },
+    {
+      "record_id": "ui:theme",
+      "field_path": "details.steps.0",
+      "source_reference": "packages/dsh-ui/README.md",
+      "source_point": "_ui_usage_documentation./theme.css.steps.0",
+      "descriptor": {
+        "namespace": "dsh-ui-catalog-compound",
+        "key": "step.theme.0",
+        "params": {
+          "code0": "theme.css"
+        },
+        "fallback": "`{{code0}}`，宿主加载的基础主题样式，非独立控件"
+      }
+    },
+    {
+      "record_id": "ui:theme",
+      "field_path": "details.steps.1",
+      "source_reference": "packages/dsh-ui/README.md",
+      "source_point": "_ui_usage_documentation./theme.css.steps.1",
+      "descriptor": {
+        "namespace": "dsh-ui-catalog-compound",
+        "key": "step.theme.1",
+        "params": {
+          "code0": "import '@dsh/ui-dom/theme.css';",
+          "code1": ":root",
+          "code2": "[data-theme=\"dark\"]",
+          "code3": "*"
+        },
+        "fallback": "`{{code0}}`（有CSS loader的消费者）；已核`{{code1}}`tokens和`{{code2}}`覆盖；含`{{code3}}`/body/button全局reset，须宿主统一加载，不能误称局部隔离CSS。README与UI规范为唯一原维护位置"
+      }
+    },
+    {
+      "record_id": "ui:assets",
+      "field_path": "details.steps.0",
+      "source_reference": "packages/dsh-ui/README.md",
+      "source_point": "_ui_usage_documentation./assets.css.steps.0",
+      "descriptor": {
+        "namespace": "dsh-ui-catalog-compound",
+        "key": "step.assets.0",
+        "params": {
+          "code0": "assets.css"
+        },
+        "fallback": "`{{code0}}`，React控件资产样式，react.tsx已相对导入"
+      }
+    },
+    {
+      "record_id": "ui:assets",
+      "field_path": "details.steps.1",
+      "source_reference": "packages/dsh-ui/README.md",
+      "source_point": "_ui_usage_documentation./assets.css.steps.1",
+      "descriptor": {
+        "namespace": "dsh-ui-catalog-compound",
+        "key": "step.assets.1",
+        "params": {
+          "code0": "import '@dsh/ui-dom/assets.css';",
+          "code1": ".asset-page",
+          "code2": ".asset-grid",
+          "code3": ".asset-card"
+        },
+        "fallback": "`{{code0}}`；不重复注入以改变主题。已核`{{code1}}`、`{{code2}}`、`{{code3}}`等资产class；依赖主题tokens，95合成React演示已看桌面与窄屏实图；不代表任意消费者布局通过"
+      }
+    },
+    {
+      "record_id": "ui:professional",
+      "field_path": "details.steps.0",
+      "source_reference": "packages/dsh-ui/README.md",
+      "source_point": "_ui_usage_documentation./professional.css.steps.0",
+      "descriptor": {
+        "namespace": "dsh-ui-catalog-compound",
+        "key": "step.professional.0",
+        "params": {
+          "code0": "professional.css"
+        },
+        "fallback": "`{{code0}}`，专业页面样式资源，不提供业务流程或专业页组件"
+      }
+    },
+    {
+      "record_id": "ui:professional",
+      "field_path": "details.steps.1",
+      "source_reference": "packages/dsh-ui/README.md",
+      "source_point": "_ui_usage_documentation./professional.css.steps.1",
+      "descriptor": {
+        "namespace": "dsh-ui-catalog-compound",
+        "key": "step.professional.1",
+        "params": {
+          "code0": "import '@dsh/ui-dom/professional.css';",
+          "code1": ".dsh-professional-ui .card/.btn/.cfg-input/.seg",
+          "code2": "dsh-professional-ui",
+          "code3": "<section class=\"dsh-professional-ui\"><button class=\"btn\" type=\"button\">示例按钮</button></section>"
+        },
+        "fallback": "`{{code0}}`；已核`{{code1}}`等局部基础样式；消费容器须带`{{code2}}`，例如`{{code3}}`；只示意样式，不提供业务。不能声称任意布局兼容或已验窄屏"
+      }
+    },
+    {
+      "record_id": "ui:model-routing-receipt",
+      "field_path": "details.steps.0",
+      "source_reference": "packages/dsh-ui/README.md",
+      "source_point": "_ui_usage_documentation./model-routing-receipt.steps.0",
+      "descriptor": {
+        "namespace": "dsh-ui-catalog-compound",
+        "key": "step.model-routing-receipt.0",
+        "params": {
+          "code0": "@dsh/ui-dom/model-routing-receipt",
+          "code1": "ModelRoutingReceipt",
+          "code2": "ModelRouting",
+          "code3": "routing",
+          "code4": "elapsedMs",
+          "code5": "runtime_confirmed === true"
+        },
+        "fallback": "`{{code0}}`导出`{{code1}}`和`{{code2}}`类型，供普通会话与模型管理插件展示同一服务端投影。接收`{{code3}}`、`{{code4}}`；未知不推算，只有服务端`{{code5}}`才显示实际采用已确认。不读取身份、配置或凭据，不发请求。来源为原会话管理组件的只读展示，行为保持；两个消费者均需回归。旧1.0.3及其它出口不变，新模型插件固定1.0.4本地包，其它插件vendor不随本次替换。"
+      }
+    },
+    {
+      "record_id": "ui:messages",
+      "field_path": "details.steps.0",
+      "source_reference": "packages/dsh-ui/README.md",
+      "source_point": "_ui_usage_documentation./messages.steps.0",
+      "descriptor": {
+        "namespace": "dsh-ui-catalog-compound",
+        "key": "step.messages.0",
+        "params": {
+          "code0": "@dsh/ui-dom/messages",
+          "code1": "parseMessageDescriptor",
+          "code2": "attachMessageDescriptor",
+          "code3": "resolveMessage",
+          "code4": "readErrorBody",
+          "code5": "resolveMessage(context.ui?.localization, descriptor)",
+          "code6": "node packages/dsh-ui/sync.mjs --scope=web",
+          "code7": "--check"
+        },
+        "fallback": "`{{code0}}` 导出 `{{code1}}`、`{{code2}}`、`{{code3}}`、`{{code4}}`。仅接收纯文本描述符；按 render/DOM 文本绑定解析，保留 Error 对象及原 code/status/detail。HTTP 正文只接受有界 JSON，HTML 不透传。用法例如`{{code5}}`，只写明确文字槽，不改原业务对象或下载JSON。运行层自包含客户端的同源区由 `{{code6}}` 生成；`{{code7}}` 拒绝漂移，禁止手改生成区。此为源码候选，未发布包。"
+      }
+    },
+    {
+      "record_id": "ui:localization",
+      "field_path": "details.steps.0",
+      "source_reference": "packages/dsh-ui/README.md",
+      "source_point": "_ui_usage_documentation./localization.steps.0",
+      "descriptor": {
+        "namespace": "dsh-ui-catalog-compound",
+        "key": "step.localization.0",
+        "params": {
+          "code0": "@dsh/ui-dom/localization",
+          "code1": "localization.tsx",
+          "code2": "UiLocalizationProvider",
+          "code3": "useUiMessages",
+          "code4": "<UiLocalizationProvider source={context.ui.localization}>{children}</UiLocalizationProvider>"
+        },
+        "fallback": "`{{code0}}` 从`{{code1}}`导出`{{code2}}`和`{{code3}}`。例如`{{code4}}`；仅消费既有只读语言门面，React为原peer，不获取权限、不注册资源、不重挂业务子树。"
+      }
+    },
+    {
+      "record_id": "ui:localization-dom",
+      "field_path": "details.steps.0",
+      "source_reference": "packages/dsh-ui/README.md",
+      "source_point": "_ui_usage_documentation./localization-dom.steps.0",
+      "descriptor": {
+        "namespace": "dsh-ui-catalog-compound",
+        "key": "step.localization-dom.0",
+        "params": {
+          "code0": "@dsh/ui-dom/localization-dom",
+          "code1": "localization-dom.mjs",
+          "code2": "DOM_CONTROL_TRANSLATIONS",
+          "code3": "const words=DOM_CONTROL_TRANSLATIONS[locale];"
+        },
+        "fallback": "`{{code0}}` 从`{{code1}}`导出固定的`{{code2}}`语言文字资料。例如`{{code3}}`；资料供既有DOM控件使用，不创建语言客户端、不发请求、不注册资源或授予权限。"
+      }
+    }
+  ],
+  "locales": {
+    "zh-Hans": "locales/zh-Hans.json",
+    "zh-Hant": "locales/zh-Hant.json",
+    "en": "locales/en.json",
+    "es": "locales/es.json",
+    "fr": "locales/fr.json",
+    "de": "locales/de.json",
+    "pt-BR": "locales/pt-BR.json",
+    "ja": "locales/ja.json",
+    "ru": "locales/ru.json",
+    "ar": "locales/ar.json",
+    "ko": "locales/ko.json"
+  }
+}

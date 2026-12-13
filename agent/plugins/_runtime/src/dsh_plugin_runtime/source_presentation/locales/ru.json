@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "namespace": "dsh-runtime-catalog",
+  "locale": "ru",
+  "resource_version": "task291-public-source-r2",
+  "messages": {
+    "provider.label": "SDK платформы",
+    "source.platform-sdk.platform.plugin.config.v1.name": "Чтение опубликованной конфигурации плагина",
+    "source.platform-sdk.platform.plugin.config.v1.summary": "Хост передаёт плагину для выполнения опубликованную конфигурацию, доступную текущему пользователю; черновики pending не используются для бизнес-операций.",
+    "source.platform-sdk.platform.plugin.config.v1.details.input": "Сервис хоста plugin_config(plugin_id, trusted_principal); плагин получает config через публичную конфигурацию hosting и не читает базу данных основного приложения самостоятельно.",
+    "source.platform-sdk.platform.plugin.config.v1.details.output": "Объект опубликованной конфигурации, разрешённый для этого выполнения. Если доступной опубликованной конфигурации нет, сохраняется существующее поведение поставщика при её отсутствии; черновик не считается опубликованной конфигурацией.",
+    "source.platform-sdk.platform.plugin.config.v1.details.permissions": "Идентификационные данные предоставляет хост; конфигурация фильтруется по правам и области доступа текущего пользователя. Объявление использования platform.plugin.config.v1 не даёт прав администратора или межтенантного доступа.",
+    "source.platform-sdk.platform.plugin.config.v1.details.failure": "Отсутствие доступа или ресурсов, неверная конфигурация и отключённый плагин обрабатываются согласно ответу поставщика. Успешное сохранение не означает публикацию или применение при следующем вызове.",
+    "source.platform-sdk.runtime.office.inspect.v1.name": "Ограниченное чтение Office",
+    "source.platform-sdk.runtime.office.inspect.v1.summary": "Чтение разрешённых файлов Word и Excel в ограниченном диапазоне с сохранением сведений об усечении и версии оригинала.",
+    "source.platform-sdk.runtime.office.inspect.v1.details.input": "Имя файла filename, разрешённые байты файла raw и options; локальные пути не принимаются. Word использует offset/limit, Excel — sheet/range. Диапазон по умолчанию ограничен и не означает чтение всего файла.",
+    "source.platform-sdk.runtime.office.inspect.v1.details.output": "Word возвращает абзацы, таблицы и truncated; Excel — ячейки ограниченного диапазона и SHA оригинала. Заявленное число строк не является проверенным общим числом, а кеш формул не подтверждает актуальность результатов.",
+    "source.platform-sdk.runtime.office.inspect.v1.details.permissions": "Это функция чтения внутри пакета. Вызывающий плагин должен сначала получить разрешённые байты через файловый интерфейс платформы и объявить использование runtime.office.inspect.v1. Прямой доступ к чужим путям запрещён.",
+    "source.platform-sdk.runtime.office.inspect.v1.details.failure": "Превышение ограничений размера или распаковки, неверный XML, файлы не docx/xlsx или изменение SHA оригинала приводят к явной ошибке. При усечении нужно продолжать чтение по диапазонам, а не считать полное чтение завершённым.",
+    "alias.pluginSettings": "Сохранение настроек плагина",
+    "alias.filesAccess": "Доверенный доступ к файлам",
+    "alias.officeReader": "Чтение файлов Office по частям"
+  }
+}

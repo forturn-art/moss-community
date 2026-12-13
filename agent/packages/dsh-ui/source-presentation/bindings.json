@@ -1,0 +1,415 @@
+{
+  "schema_version": 1,
+  "namespace": "dsh-ui-catalog",
+  "bindings": [
+    {
+      "record_id": "ui:pagination",
+      "field_path": "summary",
+      "source_reference": "packages/dsh-ui/pagination.mjs",
+      "source_point": "leading_jsdoc",
+      "descriptor": {
+        "namespace": "dsh-ui-catalog",
+        "key": "source.ui.pagination.summary",
+        "params": {},
+        "fallback": "DSH public DOM pagination. Canonical source; see UI规范 §6.9."
+      }
+    },
+    {
+      "record_id": "ui:notice",
+      "field_path": "summary",
+      "source_reference": "packages/dsh-ui/notice.mjs",
+      "source_point": "leading_jsdoc",
+      "descriptor": {
+        "namespace": "dsh-ui-catalog",
+        "key": "source.ui.notice.summary",
+        "params": {},
+        "fallback": "Shared transient message lifecycle; consumers retain their established appearance."
+      }
+    },
+    {
+      "record_id": "ui:file-preview",
+      "field_path": "name",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_UI_EXPORTS../file-preview.name",
+      "descriptor": {
+        "namespace": "dsh-ui-catalog",
+        "key": "source.ui.file-preview.name",
+        "params": {},
+        "fallback": "文件预览"
+      }
+    },
+    {
+      "record_id": "ui:file-preview",
+      "field_path": "summary",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_UI_EXPORTS../file-preview.summary",
+      "descriptor": {
+        "namespace": "dsh-ui-catalog",
+        "key": "source.ui.file-preview.summary",
+        "params": {},
+        "fallback": "原件预览控件；授权与读取由调用方提供；运行演示未验证。"
+      }
+    },
+    {
+      "record_id": "ui:theme",
+      "field_path": "name",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_UI_EXPORTS../theme.css.name",
+      "descriptor": {
+        "namespace": "dsh-ui-catalog",
+        "key": "source.ui.theme.name",
+        "params": {},
+        "fallback": "基础主题样式"
+      }
+    },
+    {
+      "record_id": "ui:theme",
+      "field_path": "summary",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_UI_EXPORTS../theme.css.summary",
+      "descriptor": {
+        "namespace": "dsh-ui-catalog",
+        "key": "source.ui.theme.summary",
+        "params": {},
+        "fallback": "公共主题样式表；样式资产，无独立运行演示。"
+      }
+    },
+    {
+      "record_id": "ui:file-input-runner",
+      "field_path": "name",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_UI_EXPORTS../file-input-runner.name",
+      "descriptor": {
+        "namespace": "dsh-ui-catalog",
+        "key": "source.ui.file-input-runner.name",
+        "params": {},
+        "fallback": "文件输入执行器"
+      }
+    },
+    {
+      "record_id": "ui:file-input-runner",
+      "field_path": "summary",
+      "source_reference": "packages/dsh-ui/file-input-runner.js",
+      "source_point": "leading_jsdoc",
+      "descriptor": {
+        "namespace": "dsh-ui-catalog",
+        "key": "source.ui.file-input-runner.summary",
+        "params": {},
+        "fallback": "Public file-input/result control. Execution and supported methods are supplied by its plugin."
+      }
+    },
+    {
+      "record_id": "ui:build-plugin",
+      "field_path": "name",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_UI_EXPORTS../build-plugin.name",
+      "descriptor": {
+        "namespace": "dsh-ui-catalog",
+        "key": "source.ui.build-plugin.name",
+        "params": {},
+        "fallback": "插件界面构建工具"
+      }
+    },
+    {
+      "record_id": "ui:build-plugin",
+      "field_path": "summary",
+      "source_reference": "packages/dsh-ui/build-plugin.mjs",
+      "source_point": "leading_jsdoc",
+      "descriptor": {
+        "namespace": "dsh-ui-catalog",
+        "key": "source.ui.build-plugin.summary",
+        "params": {},
+        "fallback": "Public build entry: esbuild is a build-time peer, never imported by browser controls."
+      }
+    },
+    {
+      "record_id": "ui:react",
+      "field_path": "name",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_UI_EXPORTS../react.name",
+      "descriptor": {
+        "namespace": "dsh-ui-catalog",
+        "key": "source.ui.react.name",
+        "params": {},
+        "fallback": "React 公用控件包"
+      }
+    },
+    {
+      "record_id": "ui:react",
+      "field_path": "summary",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_UI_EXPORTS../react.summary",
+      "descriptor": {
+        "namespace": "dsh-ui-catalog",
+        "key": "source.ui.react.summary",
+        "params": {},
+        "fallback": "React 展示组件出口；来源未提供模块级说明；运行演示未验证。"
+      }
+    },
+    {
+      "record_id": "ui:assets",
+      "field_path": "name",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_UI_EXPORTS../assets.css.name",
+      "descriptor": {
+        "namespace": "dsh-ui-catalog",
+        "key": "source.ui.assets.name",
+        "params": {},
+        "fallback": "资产样式"
+      }
+    },
+    {
+      "record_id": "ui:assets",
+      "field_path": "summary",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_UI_EXPORTS../assets.css.summary",
+      "descriptor": {
+        "namespace": "dsh-ui-catalog",
+        "key": "source.ui.assets.summary",
+        "params": {},
+        "fallback": "界面组件样式资源；样式资产，无独立运行演示。"
+      }
+    },
+    {
+      "record_id": "ui:professional",
+      "field_path": "name",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_UI_EXPORTS../professional.css.name",
+      "descriptor": {
+        "namespace": "dsh-ui-catalog",
+        "key": "source.ui.professional.name",
+        "params": {},
+        "fallback": "专业页面样式"
+      }
+    },
+    {
+      "record_id": "ui:professional",
+      "field_path": "summary",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_UI_EXPORTS../professional.css.summary",
+      "descriptor": {
+        "namespace": "dsh-ui-catalog",
+        "key": "source.ui.professional.summary",
+        "params": {},
+        "fallback": "专业页面样式资源；样式资产，无独立运行演示。"
+      }
+    },
+    {
+      "record_id": "ui:model-routing-receipt",
+      "field_path": "name",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_UI_EXPORTS../model-routing-receipt.name",
+      "descriptor": {
+        "namespace": "dsh-ui-catalog",
+        "key": "source.ui.model-routing-receipt.name",
+        "params": {},
+        "fallback": "模型路由回执"
+      }
+    },
+    {
+      "record_id": "ui:model-routing-receipt",
+      "field_path": "summary",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_UI_EXPORTS../model-routing-receipt.summary",
+      "descriptor": {
+        "namespace": "dsh-ui-catalog",
+        "key": "source.ui.model-routing-receipt.summary",
+        "params": {},
+        "fallback": "只读展示服务端模型路由投影；不读取身份配置或凭据，不发请求。"
+      }
+    },
+    {
+      "record_id": "ui:localization",
+      "field_path": "name",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_UI_EXPORTS../localization.name",
+      "descriptor": {
+        "namespace": "dsh-ui-catalog",
+        "key": "source.ui.localization.name",
+        "params": {},
+        "fallback": "语言展示上下文"
+      }
+    },
+    {
+      "record_id": "ui:localization",
+      "field_path": "summary",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_UI_EXPORTS../localization.summary",
+      "descriptor": {
+        "namespace": "dsh-ui-catalog",
+        "key": "source.ui.localization.summary",
+        "params": {},
+        "fallback": "React只读语言展示上下文；不注册资源或执行请求。"
+      }
+    },
+    {
+      "record_id": "ui:localization-dom",
+      "field_path": "name",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_UI_EXPORTS../localization-dom.name",
+      "descriptor": {
+        "namespace": "dsh-ui-catalog",
+        "key": "source.ui.localization-dom.name",
+        "params": {},
+        "fallback": "只读语言门面"
+      }
+    },
+    {
+      "record_id": "ui:localization-dom",
+      "field_path": "summary",
+      "source_reference": "packages/dsh-ui/localization-dom.mjs",
+      "source_point": "leading_jsdoc",
+      "descriptor": {
+        "namespace": "dsh-ui-catalog",
+        "key": "source.ui.localization-dom.summary",
+        "params": {},
+        "fallback": "Host-registered text only. Chinese source stays with each public control."
+      }
+    },
+    {
+      "record_id": "ui:messages",
+      "field_path": "name",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_UI_EXPORTS../messages.name",
+      "descriptor": {
+        "namespace": "dsh-ui-catalog",
+        "key": "source.ui.messages.name",
+        "params": {},
+        "fallback": "结构化显示消息"
+      }
+    },
+    {
+      "record_id": "ui:messages",
+      "field_path": "summary",
+      "source_reference": "packages/dsh-ui/messages.mjs",
+      "source_point": "leading_jsdoc",
+      "descriptor": {
+        "namespace": "dsh-ui-catalog",
+        "key": "source.ui.messages.summary",
+        "params": {},
+        "fallback": "Display metadata only. Business results, identity, translation and HTTP semantics stay with callers."
+      }
+    },
+    {
+      "record_id": "ui:file-preview",
+      "field_path": "details.limit",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_ui_records.ui:file-preview.limit",
+      "descriptor": {
+        "namespace": "dsh-ui-catalog",
+        "key": "limit.filePreview",
+        "params": {},
+        "fallback": "调用方提供已授权读取；组件不处理身份或文件路径。"
+      }
+    },
+    {
+      "record_id": "ui:theme",
+      "field_path": "details.limit",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_ui_records.ui:theme.limit",
+      "descriptor": {
+        "namespace": "dsh-ui-catalog",
+        "key": "limit.theme",
+        "params": {},
+        "fallback": "样式表需由宿主加载；无独立运行演示。"
+      }
+    },
+    {
+      "record_id": "ui:file-input-runner",
+      "field_path": "details.limit",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_ui_records.ui:file-input-runner.limit",
+      "descriptor": {
+        "namespace": "dsh-ui-catalog",
+        "key": "limit.fileInputRunner",
+        "params": {},
+        "fallback": "执行逻辑与支持方法由插件提供。"
+      }
+    },
+    {
+      "record_id": "ui:build-plugin",
+      "field_path": "details.limit",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_ui_records.ui:build-plugin.limit",
+      "descriptor": {
+        "namespace": "dsh-ui-catalog",
+        "key": "limit.buildPlugin",
+        "params": {},
+        "fallback": "仅供构建时使用；esbuild 是可选 peer，不是浏览器控件依赖。"
+      }
+    },
+    {
+      "record_id": "ui:react",
+      "field_path": "details.limit",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_ui_records.ui:react.limit",
+      "descriptor": {
+        "namespace": "dsh-ui-catalog",
+        "key": "limit.react",
+        "params": {},
+        "fallback": "使用该导出时依赖 React ^18.3.1；运行演示未验证。"
+      }
+    },
+    {
+      "record_id": "ui:assets",
+      "field_path": "details.limit",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_ui_records.ui:assets.limit",
+      "descriptor": {
+        "namespace": "dsh-ui-catalog",
+        "key": "limit.styles",
+        "params": {},
+        "fallback": "样式资源需由消费方加载；无独立运行演示。"
+      }
+    },
+    {
+      "record_id": "ui:professional",
+      "field_path": "details.limit",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_ui_records.ui:professional.limit",
+      "descriptor": {
+        "namespace": "dsh-ui-catalog",
+        "key": "limit.styles",
+        "params": {},
+        "fallback": "样式资源需由消费方加载；无独立运行演示。"
+      }
+    },
+    {
+      "record_id": "ui:governance-container",
+      "field_path": "name",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_governance_reference_record.name",
+      "descriptor": {
+        "namespace": "dsh-ui-catalog",
+        "key": "source.ui.governance.name",
+        "params": {},
+        "fallback": "插件治理容器"
+      }
+    },
+    {
+      "record_id": "ui:governance-container",
+      "field_path": "summary",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_governance_reference_record.summary",
+      "descriptor": {
+        "namespace": "dsh-ui-catalog",
+        "key": "source.ui.governance.summary",
+        "params": {},
+        "fallback": "主站插件治理页面仅作设计示意；它不是公开可复用组件。"
+      }
+    }
+  ],
+  "locales": {
+    "zh-Hans": "locales/zh-Hans.json",
+    "zh-Hant": "locales/zh-Hant.json",
+    "en": "locales/en.json",
+    "es": "locales/es.json",
+    "fr": "locales/fr.json",
+    "de": "locales/de.json",
+    "pt-BR": "locales/pt-BR.json",
+    "ja": "locales/ja.json",
+    "ru": "locales/ru.json",
+    "ar": "locales/ar.json",
+    "ko": "locales/ko.json"
+  }
+}

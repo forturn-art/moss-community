@@ -1,0 +1,30 @@
+/* 227: account-scoped reading preferences; screen display only. */
+/* Ben 2026-11-12：按 DSH 标准对齐。DSH 菜单项与对话正文同为 13px
+   （dsh-web-frontend 的 _item_ / _bubble_ 均为 13px），此处同号。 */
+:root[data-font-size] { --ui-font-size:13px; --chat-font-size:13px; --ui-small-size:12px; }
+:root[data-font-size="larger"] { --ui-font-size:14px; --chat-font-size:15px; --ui-small-size:13px; }
+:root[data-font-size="large"] { --ui-font-size:16px; --chat-font-size:17px; --ui-small-size:14px; }
+:root[data-font-size] body { font-size:var(--ui-font-size)!important; }
+:root[data-font-size] :is(button,input,select,textarea,label,.cfg-row,.field) { font-size:var(--ui-font-size); }
+:root[data-font-size] :is(.user-bubble,.md) { font-size:var(--chat-font-size)!important;line-height:1.8!important; }
+:root[data-font-size] .md :is(p,li,table,code) { font-size:inherit; }
+:root[data-chat-color="blue"] { --user-bubble:#eaf1ff;--user-bubble-ink:#202b3d; }
+:root[data-chat-color="green"] { --user-bubble:#e7f4ed;--user-bubble-ink:#202b3d; }
+:root[data-chat-color="purple"] { --user-bubble:#f1ebfa;--user-bubble-ink:#202b3d; }
+:root[data-chat-color="neutral"] { --user-bubble:#e9edf2;--user-bubble-ink:#202b3d; }
+/* 更多气泡配色（Ben 2026-11-08） */
+:root[data-chat-color="amber"] { --user-bubble:#fff4dd;--user-bubble-ink:#3a2d14; }
+:root[data-chat-color="rose"] { --user-bubble:#ffe9ee;--user-bubble-ink:#3d1f26; }
+:root[data-chat-color="teal"] { --user-bubble:#e2f5f4;--user-bubble-ink:#153a38; }
+:root[data-chat-color="indigo"] { --user-bubble:#eaecff;--user-bubble-ink:#20254d; }
+:root[data-chat-color="sand"] { --user-bubble:#f5efe6;--user-bubble-ink:#3a3227; }
+:root[data-theme="dark"][data-chat-color="blue"] { --user-bubble:#263a5d;--user-bubble-ink:#e7ecf4; }
+:root[data-theme="dark"][data-chat-color="green"] { --user-bubble:#213f35;--user-bubble-ink:#e7ecf4; }
+:root[data-theme="dark"][data-chat-color="purple"] { --user-bubble:#3b2e50;--user-bubble-ink:#e7ecf4; }
+:root[data-theme="dark"][data-chat-color="neutral"] { --user-bubble:#303a49;--user-bubble-ink:#e7ecf4; }
+:root[data-theme="dark"][data-chat-color="amber"] { --user-bubble:#4a3a1c;--user-bubble-ink:#f5ead4; }
+:root[data-theme="dark"][data-chat-color="rose"] { --user-bubble:#4a2530;--user-bubble-ink:#f7e4ea; }
+:root[data-theme="dark"][data-chat-color="teal"] { --user-bubble:#1e3f3d;--user-bubble-ink:#dff2f0; }
+:root[data-theme="dark"][data-chat-color="indigo"] { --user-bubble:#2a2f5c;--user-bubble-ink:#e5e8fa; }
+:root[data-theme="dark"][data-chat-color="sand"] { --user-bubble:#3d372e;--user-bubble-ink:#f0e9dd; }
+:root[data-chat-color] .user-bubble { background:var(--user-bubble)!important;color:var(--user-bubble-ink)!important; }

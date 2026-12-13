@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "namespace": "dsh-runtime-catalog-compound",
+  "template": {
+    "key": "consumer.note",
+    "fallback": "{{consumerName}} · hosting.public_interfaces.consumes源码声明；运行未核验",
+    "parameter_names": [
+      "consumerName"
+    ],
+    "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+    "source_point": "_consumers_by_interface.note"
+  },
+  "locales": {
+    "zh-Hans": "locales/zh-Hans.json",
+    "zh-Hant": "locales/zh-Hant.json",
+    "en": "locales/en.json",
+    "es": "locales/es.json",
+    "fr": "locales/fr.json",
+    "de": "locales/de.json",
+    "pt-BR": "locales/pt-BR.json",
+    "ja": "locales/ja.json",
+    "ru": "locales/ru.json",
+    "ar": "locales/ar.json",
+    "ko": "locales/ko.json"
+  }
+}

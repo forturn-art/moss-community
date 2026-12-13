@@ -1,0 +1,60 @@
+{
+  "name": "模型与对话",
+  "plugin_type": "model-management",
+  "label": "模型与对话",
+  "kind": "action",
+  "version": "0.1.1",
+  "description": "模型管理专业界面与非密配置规则；凭据、原子事务及模型执行由平台安全域提供。",
+  "config_schema": {},
+  "development_sources": {
+    "schema_version": 1,
+    "sources": []
+  },
+  "hosting": {
+    "authorization": {
+      "direct_plugin": "asset_grant_when_registered",
+      "registered_resource": "asset_grant"
+    },
+    "api_version": 1,
+    "entrypoint": "model_management.main:create_plugin",
+    "python_path": "src",
+    "dependencies": [],
+    "default_enabled": true,
+    "kind": "action",
+    "host_instance_scope": "platform",
+    "interface": {
+      "mode": "invoke"
+    },
+    "data_scope": [
+      "tenant"
+    ],
+    "singleton": true,
+    "version_policy": "single_active",
+    "required_permissions": [],
+    "governance": {
+      "callable_by_session": false,
+      "standalone": false,
+      "show_to_user": false,
+      "has_front": false,
+      "has_admin": true,
+      "default_enabled": true
+    },
+    "execution": {
+      "mode": "process",
+      "runtime_version": "0.3.7"
+    },
+    "public_interfaces": {
+      "provides": [
+        "model-management.invoke.v1"
+      ],
+      "consumes": []
+    },
+    "ui": {
+      "module": "assets/admin.js",
+      "admin": "mountModelManagement",
+      "asset_files": [
+        "admin.js"
+      ]
+    }
+  }
+}

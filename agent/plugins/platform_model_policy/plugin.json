@@ -1,0 +1,50 @@
+{
+  "name": "平台模型规则",
+  "plugin_type": "platform-model-policy",
+  "label": "平台模型规则",
+  "kind": "system",
+  "version": "0.1.0",
+  "description": "有界非密模型选择与向量规则；物理资源分别受管。",
+  "development_sources": {
+    "schema_version": 1,
+    "sources": []
+  },
+  "hosting": {
+    "api_version": 1,
+    "entrypoint": "main:create_rules",
+    "python_path": "src",
+    "dependencies": [],
+    "default_enabled": true,
+    "kind": "system",
+    "host_instance_scope": "platform",
+    "interface": {
+      "mode": "query"
+    },
+    "data_scope": [
+      "platform"
+    ],
+    "singleton": true,
+    "version_policy": "single_active",
+    "required_permissions": [],
+    "governance": {
+      "callable_by_session": false,
+      "standalone": false,
+      "show_to_user": false,
+      "has_front": false,
+      "has_admin": false,
+      "default_enabled": true
+    },
+    "execution": {
+      "mode": "process",
+      "runtime_version": "0.3.7",
+      "max_result_bytes": 262144
+    },
+    "public_interfaces": {
+      "provides": [
+        "platform.rules.model-selection.v1",
+        "platform.rules.embedding-policy.v1"
+      ],
+      "consumes": []
+    }
+  }
+}

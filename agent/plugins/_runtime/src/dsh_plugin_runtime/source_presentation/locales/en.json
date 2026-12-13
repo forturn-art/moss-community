@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "namespace": "dsh-runtime-catalog",
+  "locale": "en",
+  "resource_version": "task291-public-source-r2",
+  "messages": {
+    "provider.label": "Platform SDK",
+    "source.platform-sdk.platform.plugin.config.v1.name": "Read published plugin configuration",
+    "source.platform-sdk.platform.plugin.config.v1.summary": "The host supplies published configuration authorized for the current user to plugin execution; pending drafts are not used for business execution.",
+    "source.platform-sdk.platform.plugin.config.v1.details.input": "Host service plugin_config(plugin_id, trusted_principal); the plugin receives config through public hosting configuration and does not read the main application database itself.",
+    "source.platform-sdk.platform.plugin.config.v1.details.output": "The published configuration object authorized for this execution. If no published configuration is available, preserve the provider’s existing missing-configuration behavior; never treat a draft as published configuration.",
+    "source.platform-sdk.platform.plugin.config.v1.details.permissions": "The host supplies identity; configuration is filtered by the current user’s permissions and scope. Declaring consumption of platform.plugin.config.v1 does not grant administrator or cross-tenant access.",
+    "source.platform-sdk.platform.plugin.config.v1.details.failure": "Handle unauthorized access, missing resources, invalid configuration, and disabled plugins according to the provider’s response. A successful save does not establish publication or use by the next call.",
+    "source.platform-sdk.runtime.office.inspect.v1.name": "Bounded Office reading",
+    "source.platform-sdk.runtime.office.inspect.v1.summary": "Read authorized Word and Excel files within an explicit range, retaining truncation and original-version information.",
+    "source.platform-sdk.runtime.office.inspect.v1.details.input": "File name filename, authorized file bytes raw, and options; local paths are not accepted. Word uses offset/limit, and Excel uses sheet/range. Default ranges are limited and do not mean the whole file was read.",
+    "source.platform-sdk.runtime.office.inspect.v1.details.output": "Word returns paragraphs, tables, and truncated; Excel returns bounded cells and the original SHA. A declared row count is not a verified total row count, and formula caches do not prove results are current.",
+    "source.platform-sdk.runtime.office.inspect.v1.details.permissions": "This is an in-package reading function. The calling plugin must first obtain authorized bytes through the platform file interface and declare consumption of runtime.office.inspect.v1. Direct access to others’ paths is prohibited.",
+    "source.platform-sdk.runtime.office.inspect.v1.details.failure": "Size or expansion limits, invalid XML, non-docx/xlsx files, or changes to the original SHA cause explicit failure. When reading is truncated, continue by range rather than marking the full read complete.",
+    "alias.pluginSettings": "Save plugin settings",
+    "alias.filesAccess": "Trusted file access",
+    "alias.officeReader": "Segmented Office reading"
+  }
+}

@@ -1,0 +1,244 @@
+{
+  "icon": "flask",
+  "name": "测试台",
+  "label": "测试台",
+  "plugin_type": "fde-testing",
+  "version": "0.3.4",
+  "kind": "system",
+  "category": "FDE工具",
+  "description": "保存个人及团队测试案例，串行执行真实对话，留存客观检查与人工验收证据。",
+  "actions": [
+    "status",
+    "case_save",
+    "case_copy",
+    "case_delete",
+    "case_restore",
+    "import_cases",
+    "draft",
+    "run_start",
+    "run_get",
+    "run_cancel",
+    "run_pause",
+    "run_resume",
+    "review",
+    "preference_save",
+    "case_reuse",
+    "import_promptfoo",
+    "material_read",
+    "chat",
+    "upload_begin",
+    "upload_chunk",
+    "upload_finish",
+    "upload_cancel",
+    "run_execute"
+  ],
+  "config_schema": {
+    "assistant_prompt": {
+      "type": "textarea",
+      "default": "以当前案例解释方法，分清输入材料与人工核对参考；只提出局部修改，不替用户认可结果。",
+      "maxLength": 4000
+    }
+  },
+  "front_editable": false,
+  "hosting": {
+    "authorization": {
+      "direct_plugin": "declared_permissions",
+      "registered_resource": "asset_grant"
+    },
+    "api_version": 1,
+    "entrypoint": "dsh_fde_testing.main:create_plugin",
+    "python_path": "src",
+    "dependencies": [
+      "task-dialogue",
+      "resource-library"
+    ],
+    "optional_dependencies": {
+      "schema_version": 1,
+      "plugins": [
+        "task-dialogue"
+      ],
+      "interfaces": [
+        "task-dialogue.invoke.v1"
+      ]
+    },
+    "default_enabled": true,
+    "kind": "system",
+    "host_instance_scope": "platform",
+    "interface": {
+      "mode": "invoke"
+    },
+    "data_scope": [
+      "account",
+      "tenant"
+    ],
+    "singleton": true,
+    "version_policy": "single_active",
+    "required_permissions": [
+      "task:manage"
+    ],
+    "ui": {
+      "module": "ui/admin.js",
+      "admin": "mountFdeTesting",
+      "asset_files": [
+        "admin.js"
+      ]
+    },
+    "governance": {
+      "callable_by_session": false,
+      "standalone": true,
+      "show_to_user": false,
+      "has_front": false,
+      "has_admin": true,
+      "default_enabled": true,
+      "implementation_ownership": {
+        "schema_version": 1,
+        "coverage": "partial",
+        "reviewed_at": "2026-10-05T20:45:13.629415+00:00",
+        "items": [
+          {
+            "id": "reviewed-business-boundary",
+            "label": "本次核对的自有业务与公开装配",
+            "owner": "FDE测试工具",
+            "locations": [
+              "plugins/fde_testing/src/main.py"
+            ],
+            "kind": "plugin_specific",
+            "status": "retained",
+            "exit_condition": "案例/结果在插件，平台公开执行器和受控测试能力为公共依赖；未发现外部案例业务副本。不得把替身结果写成真实业务验收。"
+          },
+          {
+            "id": "test-executor",
+            "label": "受控真实会话执行器与测试安全边界",
+            "owner": "平台",
+            "locations": [
+              "apps/server/app/conversation_testing.py",
+              "apps/server/app/service_providers/testing.py"
+            ],
+            "kind": "platform_foundation",
+            "status": "retained",
+            "exit_condition": "平台复用真实执行链并限制文件/工具，保留安全边界，不移入插件作为私有旁路。"
+          }
+        ]
+      }
+    },
+    "public_interfaces": {
+      "provides": [
+        "fde-testing.invoke.v1"
+      ],
+      "consumes": [
+        "platform.testing.dialogue.v1",
+        "platform.tasks.background.v1",
+        "runtime.office.inspect.v1",
+        "platform.plugins.invoke.v1",
+        "task-dialogue.invoke.v1",
+        "resource.library.catalog.query.v1",
+        "platform.plugin.settings.v1",
+        "platform.files.source.v1"
+      ]
+    },
+    "methods": {
+      "schema_version": 1,
+      "items": [
+        {
+          "id": "testing",
+          "label": "测试台",
+          "description": "案例、执行与验收"
+        }
+      ],
+      "settings": {
+        "service": "platform.plugin.settings.v1"
+      }
+    },
+    "evaluation": {
+      "schema_version": 1,
+      "targets": [
+        {
+          "id": "fde-assistant",
+          "label": "测试台助手",
+          "interface": "fde-testing.invoke.v1",
+          "operation": "invoke",
+          "request": {
+            "constants": {
+              "action": "chat"
+            },
+            "bindings": {
+              "message": "message",
+              "history": "history",
+              "draft": "context.draft",
+              "task_id": "session_id",
+              "base_revision": "turn"
+            }
+          },
+          "reply_path": "result.reply",
+          "state_path": "result.patch",
+          "state_context": "draft"
+        }
+      ]
+    },
+    "execution": {
+      "mode": "process",
+      "timeout_seconds": null
+    },
+    "background_actions": {
+      "run_execute": {
+        "permissions": [
+          "task:manage"
+        ],
+        "services": [
+          "testing",
+          "background_tasks"
+        ]
+      }
+    },
+    "continuation": {
+      "execute_action": "run_execute",
+      "cancel_action": "run_cancel",
+      "status_action": "run_get",
+      "run_id_field": "id",
+      "permissions": [
+        "task:manage"
+      ],
+      "services": [
+        "testing",
+        "background_tasks"
+      ],
+      "seconds": 600
+    },
+    "host_authorization": {
+      "schema_version": 1
+    }
+  },
+  "client_access": {
+    "enabled": true,
+    "label": "测试台",
+    "client_only": true,
+    "registration_source": "fde-platform",
+    "trusted_sources": [
+      "fde-platform"
+    ],
+    "allowed_actions": [
+      "status",
+      "case_save",
+      "import_cases",
+      "run_start",
+      "run_get",
+      "run_cancel"
+    ]
+  },
+  "technical_layer": "development_operations",
+  "explanation": {
+    "problem": "保存可复现案例，组织产品测试、证据和人工验收。",
+    "input": "已确认案例、材料、内容标准、固定版本和执行预算。",
+    "steps": [
+      "整理案例与材料，明确可自动执行和需人工步骤",
+      "经公开测试接口执行正常产品链路",
+      "核对客观断言，按需进行有预算的独立模型评判",
+      "保存证据、未测原因和集中问题，支持同例失败重跑"
+    ],
+    "output": "测试运行、证据、断言结果与人工判定。",
+    "dependencies": "依赖公开测试执行、文件检查及模型服务；按已确认案例显式启动。",
+    "model_usage": "AI草拟与独立裁判会调用平台模型；被测对话消耗另计，未执行不填零消耗通过。",
+    "limits": "不是任意网站机器人；UI人工接管不等于自动UI覆盖，客观预检不能替代业务验收。",
+    "source": "测试台设计说明·本轮执行契约与证据边界"
+  }
+}

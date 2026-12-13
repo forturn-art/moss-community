@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "namespace": "dsh-runtime-catalog-compound",
+  "locale": "zh-Hant",
+  "resource_version": "task291-public-compound-r1",
+  "messages": {
+    "consumer.note": "{{consumerName}} · hosting.public_interfaces.consumes原始碼宣告；執行情況尚未核驗"
+  }
+}

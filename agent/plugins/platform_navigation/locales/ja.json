@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "namespace": "platform-navigation",
+  "locale": "ja",
+  "resource_version": "navigation.r1",
+  "messages": {
+    "nav.chat": "会話",
+    "nav.cap": "会話管理",
+    "nav.lib": "個人スペース",
+    "nav.set": "設定",
+    "nav.ops": "利用状況データ",
+    "nav.tenant": "テナント管理",
+    "nav.user": "ユーザーと権限",
+    "nav.host": "機能・プラグイン管理",
+    "nav.pub": "リリース",
+    "nav.cfg": "システム設定",
+    "plugin.label": "プラットフォームナビゲーションカタログ",
+    "plugin.description": "管理対象の固定プロセスが、現在許可されているページのカタログを提供します。"
+  }
+}

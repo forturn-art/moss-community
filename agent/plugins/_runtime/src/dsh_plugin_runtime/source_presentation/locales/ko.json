@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "namespace": "dsh-runtime-catalog",
+  "locale": "ko",
+  "resource_version": "task291-public-source-r2",
+  "messages": {
+    "provider.label": "플랫폼 SDK",
+    "source.platform-sdk.platform.plugin.config.v1.name": "게시된 플러그인 설정 읽기",
+    "source.platform-sdk.platform.plugin.config.v1.summary": "호스트는 게시되었으며 현재 사용자에게 허용된 설정을 플러그인 실행에 제공합니다. pending 초안은 업무 실행에 사용하지 않습니다.",
+    "source.platform-sdk.platform.plugin.config.v1.details.input": "호스트 서비스 plugin_config(plugin_id, trusted_principal)를 사용합니다. 플러그인은 공개 hosting 설정을 통해 config를 받으며 주 애플리케이션 데이터베이스를 직접 읽지 않습니다.",
+    "source.platform-sdk.platform.plugin.config.v1.details.output": "이번 실행에 허용된 게시 설정 객체입니다. 사용 가능한 게시 설정이 없으면 제공자의 기존 설정 부재 동작을 유지하며 초안을 게시 설정으로 취급하지 않습니다.",
+    "source.platform-sdk.platform.plugin.config.v1.details.permissions": "호스트가 신원을 제공하며 설정은 현재 사용자의 권한과 범위에 따라 필터링됩니다. platform.plugin.config.v1 소비를 선언해도 관리자 권한이나 테넌트 간 접근 권한이 자동으로 부여되지 않습니다.",
+    "source.platform-sdk.platform.plugin.config.v1.details.failure": "권한 없음, 리소스 누락, 잘못된 설정, 플러그인 비활성화는 제공자 응답에 따라 처리합니다. 저장 성공이 게시 완료나 다음 호출에서의 적용을 의미하지는 않습니다.",
+    "source.platform-sdk.runtime.office.inspect.v1.name": "Office 제한 범위 읽기",
+    "source.platform-sdk.runtime.office.inspect.v1.summary": "허용된 Word 및 Excel 파일을 제한된 범위에서 읽고 잘림 여부와 원본 버전 정보를 유지합니다.",
+    "source.platform-sdk.runtime.office.inspect.v1.details.input": "파일명 filename, 허용된 파일 바이트 raw, options를 받으며 로컬 경로는 받지 않습니다. Word는 offset/limit, Excel은 sheet/range를 사용합니다. 기본 범위는 제한되어 있으며 전체를 읽었다는 뜻이 아닙니다.",
+    "source.platform-sdk.runtime.office.inspect.v1.details.output": "Word는 문단, 표, truncated를 반환하며 Excel은 제한된 셀과 원본 SHA를 반환합니다. 선언된 행 수는 검증된 총행 수가 아니며 수식 캐시가 결과의 최신성을 증명하지 않습니다.",
+    "source.platform-sdk.runtime.office.inspect.v1.details.permissions": "패키지 내부 읽기 함수입니다. 호출 플러그인은 먼저 플랫폼 파일 인터페이스를 통해 허용된 바이트를 얻고 runtime.office.inspect.v1 소비를 선언해야 합니다. 다른 사람의 경로에 직접 접근해서는 안 됩니다.",
+    "source.platform-sdk.runtime.office.inspect.v1.details.failure": "크기나 압축 해제 한도 초과, 잘못된 XML, docx/xlsx가 아닌 파일, 원본 SHA 변경은 명시적으로 실패합니다. 읽기가 잘렸으면 범위를 지정해 계속 읽어야 하며 전체 완료로 취급하지 않습니다.",
+    "alias.pluginSettings": "플러그인 설정 저장",
+    "alias.filesAccess": "신뢰할 수 있는 파일 접근",
+    "alias.officeReader": "Office 파일 분할 읽기"
+  }
+}

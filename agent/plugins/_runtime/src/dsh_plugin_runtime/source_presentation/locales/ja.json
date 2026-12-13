@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "namespace": "dsh-runtime-catalog",
+  "locale": "ja",
+  "resource_version": "task291-public-source-r2",
+  "messages": {
+    "provider.label": "プラットフォーム SDK",
+    "source.platform-sdk.platform.plugin.config.v1.name": "公開済みプラグイン設定の読み取り",
+    "source.platform-sdk.platform.plugin.config.v1.summary": "ホストは、公開済みで現在のユーザーに許可された設定をプラグインの実行に渡します。pending の下書きは業務実行に使用しません。",
+    "source.platform-sdk.platform.plugin.config.v1.details.input": "ホストサービス plugin_config(plugin_id, trusted_principal)。プラグインは公開 hosting 設定を通じて config を受け取り、メインアプリケーションのデータベースを直接読み取りません。",
+    "source.platform-sdk.platform.plugin.config.v1.details.output": "今回の実行で許可された公開済み設定オブジェクトです。利用可能な公開済み設定がない場合は、提供元の既存の欠落時の動作に従い、下書きを公開済み設定として扱いません。",
+    "source.platform-sdk.platform.plugin.config.v1.details.permissions": "本人の識別情報はホストが提供し、設定は本人の権限とスコープで絞り込まれます。platform.plugin.config.v1 の利用宣言だけでは、管理者権限やテナントをまたぐ権限は付与されません。",
+    "source.platform-sdk.platform.plugin.config.v1.details.failure": "未許可、リソース欠落、無効な設定、プラグイン無効化は提供元の応答に従って処理します。保存成功は、公開や次回呼び出しへの反映を意味しません。",
+    "source.platform-sdk.runtime.office.inspect.v1.name": "Office の範囲限定読み取り",
+    "source.platform-sdk.runtime.office.inspect.v1.summary": "許可された Word と Excel を限定範囲で読み取り、切り詰めと原本バージョンの情報を保持します。",
+    "source.platform-sdk.runtime.office.inspect.v1.details.input": "ファイル名 filename、許可されたファイルのバイト列 raw、options を受け取ります。ローカルパスは受け付けません。Word は offset/limit、Excel は sheet/range を使用します。既定の範囲は限定されており、全文読み取り済みを意味しません。",
+    "source.platform-sdk.runtime.office.inspect.v1.details.output": "Word は段落、表、truncated を返し、Excel は限定範囲のセルと原本の SHA を返します。申告された行数は検証済みの総行数ではなく、数式キャッシュは結果が最新である証拠にはなりません。",
+    "source.platform-sdk.runtime.office.inspect.v1.details.permissions": "これはパッケージ内の読み取り関数です。呼び出し側プラグインは、まずプラットフォームのファイルインターフェースから許可されたバイト列を取得し、runtime.office.inspect.v1 の利用を宣言する必要があります。他人のパスに直接アクセスしてはいけません。",
+    "source.platform-sdk.runtime.office.inspect.v1.details.failure": "サイズや展開の制限超過、無効な XML、docx/xlsx 以外のファイル、原本 SHA の変更は明示的に失敗します。切り詰められた場合は範囲を指定して読み取りを続け、全体完了として扱いません。",
+    "alias.pluginSettings": "プラグイン設定の保存",
+    "alias.filesAccess": "信頼されたファイルアクセス",
+    "alias.officeReader": "Officeファイルの分割読み取り"
+  }
+}

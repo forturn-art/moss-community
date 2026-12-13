@@ -1,0 +1,82 @@
+[
+  {
+    "target": "dsh-runtime",
+    "interface": "dsh.runtime.run_llm",
+    "usage": "开发反馈分析：提取修改摘要与根因",
+    "condition": "对开发反馈做结构化分析时",
+    "source": "apps/server/app/services/asset_support.py",
+    "symbol": "_analyze_feedback"
+  },
+  {
+    "target": "dsh-runtime",
+    "interface": "dsh.runtime.run_llm",
+    "usage": "能力输出值结构化提取",
+    "condition": "把能力输出答案提取为结构化字段时",
+    "source": "apps/server/app/services/capability_execution.py",
+    "symbol": "_extract_output_values"
+  },
+  {
+    "target": "dsh-runtime",
+    "interface": "dsh.runtime.run_llm",
+    "usage": "语音内容压缩",
+    "condition": "对语音识别正文做内容压缩时",
+    "source": "apps/server/app/services/conversation_execution.py",
+    "symbol": "_condense_voice"
+  },
+  {
+    "target": "dsh-runtime",
+    "interface": "dsh.runtime.run_llm",
+    "usage": "任务提示优化",
+    "condition": "优化任务执行提示时",
+    "source": "apps/server/app/services/task_execution.py",
+    "symbol": "refine_task_prompt"
+  },
+  {
+    "target": "dsh-runtime",
+    "interface": "dsh.runtime.run_llm",
+    "usage": "主会话压缩",
+    "condition": "会话上下文压缩时",
+    "source": "apps/server/app/conversation_checkpoint.py",
+    "symbol": "compact"
+  },
+  {
+    "target": "dsh-runtime",
+    "interface": "dsh.runtime.run_llm",
+    "usage": "定时计划解析",
+    "condition": "解析用户定时任务计划时",
+    "source": "apps/server/app/plugin_task_plans.py",
+    "symbol": "create_task"
+  },
+  {
+    "target": "dsh-runtime",
+    "interface": "dsh.runtime.run_llm",
+    "usage": "平台任务模型供给",
+    "condition": "平台任务执行模型生成时",
+    "source": "apps/server/app/plugin_tasks.py",
+    "symbol": "complete"
+  },
+  {
+    "target": "dsh-runtime",
+    "interface": "dsh.runtime.run_llm",
+    "usage": "记忆插件受限提炼的旧宿主兼容模型消费",
+    "condition": "旧手动压缩等兼容run_llm；新原生学习使用公开models.complete",
+    "source": "plugins/memory/src/dsh_memory/personal_learning.py",
+    "symbol": "_model"
+  },
+  {
+    "target": "dsh-runtime",
+    "interface": "dsh.runtime.agent",
+    "usage": "编辑意图结构化解析",
+    "condition": "从用户消息解析编辑意图与目标时",
+    "source": "apps/server/app/runtime.py",
+    "symbol": "parse_edit_intent"
+  },
+  {
+    "target": "dsh-runtime",
+    "interface": "dsh.runtime.run_llm",
+    "usage": "不引用能力的定时任务与草稿试运行",
+    "condition": "任务有自然语言描述且未引用能力、未绑定插件方法时，沿可信所有者调用一次平台模型",
+    "source": "apps/server/app/services/task_execution.py",
+    "symbol": "_execute_run"
+  }
+]

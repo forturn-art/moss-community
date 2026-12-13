@@ -1,0 +1,11 @@
+.chat-assistant-avatar--running .sz-brand__icon {
+  animation: chat-brand-pulse 2s ease-in-out infinite;
+}
+
+@keyframes chat-brand-pulse {
+  50% { opacity: .62; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-assistant-avatar--running .sz-brand__icon { animation: none; }
+}

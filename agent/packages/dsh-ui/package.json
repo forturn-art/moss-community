@@ -1,0 +1,75 @@
+{
+  "name": "@dsh/ui-dom",
+  "version": "1.0.4",
+  "type": "module",
+  "exports": {
+    "./pagination": "./pagination.mjs",
+    "./notice": "./notice.mjs",
+    "./file-preview": {
+      "types": "./file-preview.d.mts",
+      "import": "./file-preview.mjs"
+    },
+    "./theme.css": "./theme.css",
+    "./file-input-runner": {
+      "types": "./file-input-runner.d.mts",
+      "import": "./file-input-runner.js"
+    },
+    "./build-plugin": "./build-plugin.mjs",
+    "./react": "./react.tsx",
+    "./assets.css": "./assets.css",
+    "./professional.css": "./professional.css",
+    "./model-routing-receipt": "./model-routing-receipt.tsx",
+    "./localization": "./localization.tsx",
+    "./localization-dom": "./localization-dom.mjs",
+    "./messages": "./messages.mjs"
+  },
+  "files": [
+    "pagination.mjs",
+    "pagination.d.mts",
+    "notice.mjs",
+    "notice.d.mts",
+    "file-preview.mjs",
+    "theme.css",
+    "file-input-runner.js",
+    "build-plugin.mjs",
+    "react.tsx",
+    "assets.css",
+    "professional.css",
+    "pdf-renderer.mjs",
+    "build-file-preview.mjs",
+    "model-routing-receipt.tsx",
+    "localization.tsx",
+    "localization.mjs",
+    "localization-dom.mjs",
+    "localization-dom.d.mts",
+    "localization.d.mts",
+    "localization-base.mjs",
+    "localization-base.d.mts",
+    "messages.mjs",
+    "messages.d.mts",
+    "file-preview.d.mts",
+    "file-input-runner.d.mts",
+    "source-presentation/bindings.json",
+    "source-presentation/locales/*.json",
+    "source-presentation-compound/bindings.json",
+    "source-presentation-compound/locales/*.json"
+  ],
+  "scripts": {
+    "check": "node check.mjs && node sync.mjs --check"
+  },
+  "peerDependencies": {
+    "esbuild": ">=0.21 <1",
+    "react": "^18.3.1"
+  },
+  "peerDependenciesMeta": {
+    "esbuild": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "pdfjs-dist": "6.4.299"
+  }
+}

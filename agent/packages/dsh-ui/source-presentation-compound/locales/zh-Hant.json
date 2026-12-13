@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "namespace": "dsh-ui-catalog-compound",
+  "locale": "zh-Hant",
+  "resource_version": "task291-public-compound-r1",
+  "messages": {
+    "step.pagination.0": "`{{code0}}`，DOM分頁；回呼負責業務查詢/授權，回傳DOM元素",
+    "step.pagination.1": "`{{code0}}` 開發資產展廳已有可操作的分頁範例",
+    "step.notice.0": "`{{code0}}`，成功/失敗提示；不執行儲存；呼叫方提供既有樣式class",
+    "step.notice.1": "`{{code0}}` 開發資產展廳已有成功/失敗示範；使用資料應說明show第二個參數是失敗旗標",
+    "step.file-preview.0": "`{{code0}}`，原件預覽；呼叫方須先授權load/loadBytes/download，Office文字不得稱為原始版面；PDF.js6.4.299及同源worker",
+    "step.file-preview.1": "`{{code0}}` 回傳dialog/destroy/ready；PDF另須真實原件位元組與建構分發。唯一維護README「公共原件預覽1.0.2」，95開發資產展廳已有合成文字預覽、讀取失敗與重試示範；PDF/Office原件及業務權限未由該示範驗證",
+    "step.file-input-runner.0": "`{{code0}}`，輸入/移除/取消等待/結果控制項；不設定預設值、不提供引擎；可信身分與實際client由宿主提供",
+    "step.file-input-runner.1": "`{{code0}}` context須含client.settings.get()/runtime.status()/invoke()及宿主可信identity；可選methodId/initialDraft/preserveView。95開發資產展廳另有合成TXT、成功/失敗與取消後遲到回執示範；不呼叫業務，不驗證真實身分權限或消費方",
+    "step.build-plugin.0": "`{{code0}}`，Node建構工具，esbuild >=0.21 <1；不作為瀏覽器視覺控制項",
+    "step.build-plugin.1": "`{{code0}}` 預設動態import esbuild，或傳入實際`{{code1}}`；回傳build結果。不安裝依賴，不把建構成功算作示範或業務通過",
+    "step.react.0": "`{{code0}}`，17個實際匯出含AssetLayout類型；React ^18.3.1、assets.css及宿主基礎主題，原始碼需TSX編譯",
+    "step.react.1": "`{{code0}}`；回呼由消費方提供。`{{code1}}`明確query/onQuery/layout/onLayout；權限/持久化/目的地仍屬業務。BackButton採用主題輕描邊、桌面36px／窄螢幕40px點選區，支援懸停、焦點和停用態；95開發資產展廳已有BackButton、ErrorBanner和分段控制項合成示範；未驗證全部React出口或業務回呼",
+    "step.theme.0": "`{{code0}}`，宿主載入的基礎主題樣式，非獨立控制項",
+    "step.theme.1": "`{{code0}}`（有CSS loader的消費方）；已核對`{{code1}}`tokens和`{{code2}}`覆寫；含`{{code3}}`/body/button全域reset，須由宿主統一載入，不能誤稱為局部隔離CSS。README與UI規範為唯一原維護位置",
+    "step.assets.0": "`{{code0}}`，React控制項資產樣式，react.tsx已相對匯入",
+    "step.assets.1": "`{{code0}}`；不重複注入來改變主題。已核對`{{code1}}`、`{{code2}}`、`{{code3}}`等資產class；依賴主題tokens，95合成React示範已查看桌面與窄螢幕實圖；不代表任意消費方版面都通過",
+    "step.professional.0": "`{{code0}}`，專業頁面樣式資源，不提供業務流程或專業頁元件",
+    "step.professional.1": "`{{code0}}`；已核對`{{code1}}`等局部基礎樣式；消費容器須帶`{{code2}}`，例如`{{code3}}`；僅示意樣式，不提供業務。不能聲稱任意版面相容或已驗證窄螢幕",
+    "step.model-routing-receipt.0": "`{{code0}}`匯出`{{code1}}`和`{{code2}}`類型，供一般對話與模型管理插件顯示同一伺服器端投影。接收`{{code3}}`、`{{code4}}`；未知不推算，僅伺服器端`{{code5}}`時才顯示實際採用已確認。不讀取身分、設定或憑證，不發請求。來源為原對話管理元件的唯讀顯示，行為保持；兩個消費方均需回歸。舊1.0.3及其他出口不變，新模型插件固定1.0.4本機套件，其他插件vendor不隨本次替換。",
+    "step.messages.0": "`{{code0}}` 匯出 `{{code1}}`、`{{code2}}`、`{{code3}}`、`{{code4}}`。僅接收純文字描述符；於render/DOM文字綁定時解析，保留Error物件及原code/status/detail。HTTP內文僅接受有界JSON，HTML不透傳。用法例如`{{code5}}`，僅寫入明確文字槽，不改原業務物件或下載JSON。執行層自包含客戶端的同源區由 `{{code6}}` 生成；`{{code7}}` 拒絕漂移，禁止手改生成區。此為原始碼候選，尚未發布套件。",
+    "step.localization.0": "`{{code0}}` 從`{{code1}}`匯出`{{code2}}`和`{{code3}}`。例如`{{code4}}`；僅消費既有唯讀語言門面，React為原peer，不取得權限、不註冊資源、不重掛業務子樹。",
+    "step.localization-dom.0": "`{{code0}}` 從`{{code1}}`匯出固定的`{{code2}}`語言文字資料。例如`{{code3}}`；資料供既有DOM控制項使用，不建立語言客戶端、不發請求、不註冊資源或授予權限。"
+  }
+}

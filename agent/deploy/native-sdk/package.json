@@ -1,0 +1,14 @@
+{
+  "name": "digital-employee-dsh-standalone",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "dependencies": {
+    "@deepseek-ai/dsh": "0.2.2-rc.5"
+  },
+  "overrides": {
+    "undici@8.11.2": "8.12.2",
+    "@modelcontextprotocol/client@2.2.0": "2.3.0",
+    "fflate@0.8.2": "0.8.3"
+  }
+}

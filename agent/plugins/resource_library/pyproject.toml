@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "dsh-resource-library"
+version = "0.1.14"
+requires-python = ">=3.11"
+dependencies = ["dsh-plugin-runtime==0.3.7", "openpyxl>=3.1"]
+[tool.setuptools]
+include-package-data = false
+packages = ["resource_library"]
+package-dir = {"resource_library" = "src/resource_library"}
+[tool.setuptools.data-files]
+"share/dsh/plugins/resource_library" = ["plugin.json", "pyproject.toml"]
+"share/dsh/plugins/resource_library/ui" = ["ui/index.js", "ui/style.css"]
+
+"share/dsh/plugins/resource_library/src/resource_library" = [
+  "src/resource_library/__init__.py",
+  "src/resource_library/assets.py",
+  "src/resource_library/catalog.py",
+  "src/resource_library/cleanup_receiver.py",
+  "src/resource_library/dataset_scan.py",
+  "src/resource_library/datasets.py",
+  "src/resource_library/file_access.py",
+  "src/resource_library/file_lifecycle.py",
+  "src/resource_library/file_sharing.py",
+  "src/resource_library/files_store.py",
+  "src/resource_library/library_sizes.py",
+  "src/resource_library/migration.py",
+  "src/resource_library/native_authorization.py",
+  "src/resource_library/office.py",
+  "src/resource_library/organize.py",
+  "src/resource_library/preprocessing.py",
+  "src/resource_library/resource_library.py",
+  "src/resource_library/sharing.py",
+  "src/resource_library/source_files.py",
+  "src/resource_library/source_protection.py",
+  "src/resource_library/uploads.py"
+]

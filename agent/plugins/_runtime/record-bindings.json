@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "bindings": [
+    {
+      "directory": "reimburse",
+      "plugin_id": "reimburse",
+      "record_scopes_sha256": "f2fc92661d1187874f5d70460f182fde2188d774fa2f45fa25259b704b2d505a",
+      "record_schema_sha256": "8415d743d29b6b1a29197221af2f97c4e5bd6c188c6776751717abca74a3d63e",
+      "record_initialization_sha256": "3e7db461657ef562912030ebc6c90ea3a689be12e3ce931cf74857e72673815c",
+      "operation_projections_sha256": "8c51409a0503585a1fba37c9e0a31160fe281f04e3b1c17262310a69c8ee7009"
+    }
+  ],
+  "sources": {
+    "three-catalog": "apps/server/data/three_catalog.db"
+  }
+}

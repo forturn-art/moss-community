@@ -1,0 +1,29 @@
+/* Public theme v1.0.0. Values match the approved host theme, 2026-10-03. */
+/* 数字员工 · 设计系统（源自原型-v6.html，唯一 UI 规格） */
+:root {
+  /* DSH deepseek 色阶（精确 copy 自 dsh-client-ui-theme） */
+  --ds-100: #e4edfd; --ds-200: #d3e2ff; --ds-300: #b7c8fe; --ds-400: #679efe; --ds-450: #5686fe;
+  --ds-500: #4176e6; --ds-600: #4868b2; --ds-700: #2f4c8f; --ds-800: #34415b; --ds-900: #283142;
+  --accent: var(--ds-500); --accent-600: var(--ds-450); --accent-soft: #edf3fe;
+  --ink: #202b3d; --ink-2: #68758a; --ink-3: #8892a2;
+  --border: #e6eaf0; --border-soft: #f0f1f3; --sidebar-bg: #f7f8fb; --bg: #f6f7f9; --card: #fff; --user-bubble: #edf2ff;
+  --ok: #22c55e; --ok-bg: #ecfdf5; --ok-bd: #a7f3d0;
+  --warn: #f59e0b; --warn-bg: #fffbeb; --warn-bd: #fde68a;
+  --danger: #ec1313; --danger-bg: #fef2f2; --danger-bd: #fecaca; --violet: #7c3aed; --violet-bg: #f5f3ff; --violet-bd: #ddd6fe;
+  --shadow-sm: 0 1px 2px rgba(16,24,40,.04); --shadow-md: 0 4px 16px rgba(16,24,40,.08);
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Segoe UI", "Microsoft YaHei", sans-serif;
+}
+[data-theme="dark"] {
+  --accent: var(--ds-400); --accent-600: var(--ds-450); --accent-soft: #1e3a5f;
+  --ink: #e7ecf4; --ink-2: #a2afc1; --ink-3: #8491a4;
+  --border: #2e3746; --border-soft: #2a3140; --sidebar-bg: #161c26; --bg: #121720; --card: #1b212c; --user-bubble: #263550;
+  --ok-bg: #0b2e1f; --warn-bg: #2e1f0b; --danger-bg: #2e0f0f; --violet-bg: #241a3a;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.4); --shadow-md: 0 4px 16px rgba(0,0,0,.5);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body, #root { height: 100%; }
+body { font-family: var(--font); background: var(--bg); color: var(--ink); font-size: 13px; line-height: 1.55; letter-spacing: .005em; -webkit-font-smoothing: antialiased; }
+button { cursor: pointer; font-family: inherit; border: none; background: none; color: inherit; }
+input, textarea, select { font-family: inherit; } svg { display: block; }
+.hidden { display: none !important; }
+.muted { color: var(--ink-3); font-size: 11px; }

@@ -1,0 +1,4 @@
+export type DevelopmentSourceField='name'|'summary'|'details.provider'|'details.input'|'details.output'|'details.permissions'|'details.example'|'details.failure'|'details.limit'|`details.steps.${0|1}`|`details.consumers.${number}.note`;
+export interface DevelopmentSourcePresentation {readonly prepare:(records:readonly unknown[])=>Promise<boolean>;readonly text:(dto:unknown,field:DevelopmentSourceField|'title')=>string}
+export function createDevelopmentSourcePresentation(options:{request:(path:string,options:RequestInit)=>Promise<unknown>;readIdentity:()=>string;ensureCurrent:()=>void;signal:AbortSignal;localization?:{getLocale:()=>{effective_locale:string}}}):DevelopmentSourcePresentation;
+export function combinePresentations(slot:{text(dto:unknown,field:'title'):string}|undefined,development:DevelopmentSourcePresentation):DevelopmentSourcePresentation;

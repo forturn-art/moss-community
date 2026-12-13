@@ -1,0 +1,358 @@
+.model-cost-management {
+  min-width: 0;
+}
+
+.model-cost-panel {
+  container: model-cost / inline-size;
+  min-width: 0;
+  padding: 24px;
+}
+
+.cost-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.cost-heading h2,
+.cost-section-title {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+
+.cost-heading p {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.cost-filters {
+  display: grid;
+  gap: 12px;
+  margin: 20px 0;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.cost-filter-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: end;
+  gap: 12px;
+}
+
+.cost-date-filters {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cost-filter-grid label,
+.cost-price-form label,
+.cost-choice {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-width: 0;
+  color: var(--ink-2);
+  font-size: 12px;
+}
+
+.cost-filter-grid .cfg-input,
+.cost-filter-grid .cfg-select,
+.cost-price-form .cfg-input,
+.cost-price-form .cfg-select {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.cost-advanced > summary,
+.cost-price-history > summary {
+  width: fit-content;
+  cursor: pointer;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+.cost-advanced > .cost-filter-grid {
+  margin-top: 12px;
+}
+
+.cost-filter-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cost-filter-footer small,
+.cost-dialog-context small {
+  color: var(--ink-2);
+  font-size: 12px;
+}
+
+.cost-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.cost-metrics > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+.cost-metrics > div > span,
+.cost-metrics small {
+  color: var(--ink-2);
+  font-size: 12px;
+}
+
+.cost-metrics strong {
+  font-size: 18px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.cost-money {
+  display: inline-flex;
+  flex-wrap: wrap;
+  column-gap: 12px;
+  row-gap: 4px;
+}
+
+.cost-coverage,
+.cost-dialog-context {
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+
+.cost-coverage {
+  margin: 16px 0 0;
+}
+
+.cost-dialog-context {
+  display: grid;
+  gap: 4px;
+  margin: 0 0 12px;
+  overflow-wrap: anywhere;
+}
+
+.cost-dialog-context b {
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.cost-table-wrap {
+  overflow-x: auto;
+}
+
+.cost-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+}
+
+.cost-table th,
+.cost-table td {
+  padding: 12px 8px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.cost-table th {
+  color: var(--ink-2);
+  font-weight: 500;
+  font-size: 12px;
+}
+
+.cost-table th:first-child,
+.cost-table td:first-child {
+  padding-left: 0;
+}
+
+.cost-table td small {
+  display: block;
+  margin-top: 4px;
+  color: var(--ink-2);
+  font-size: 12px;
+}
+
+.cost-table b {
+  font-weight: 600;
+}
+
+.cost-group-action .btn {
+  white-space: nowrap;
+}
+
+.cost-unknown {
+  color: var(--ink-2);
+  font-size: 12px;
+}
+
+.model-cost-management .asset-modal:has(> .cost-attempts),
+.model-cost-management .asset-modal:has(> .cost-rate-dialog) {
+  width: 840px;
+}
+
+.cost-attempts .cost-table {
+  min-width: 410px;
+}
+
+.cost-price-target,
+.cost-rate-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.cost-price-target {
+  grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+}
+
+.cost-rate-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
+  margin-top: 16px;
+}
+
+.model-cost-management .cost-price-form {
+  margin-top: 16px;
+}
+
+.cost-price-form .inline-actions,
+.cost-price-editor .cost-table-wrap,
+.cost-price-history {
+  margin-top: 12px;
+}
+
+.cost-rate-input {
+  display: grid;
+  gap: 6px;
+}
+
+.cost-price-editor .inline-actions {
+  flex: 0 0 auto;
+}
+
+.cost-choice .seg {
+  width: fit-content;
+}
+
+.cost-choice .seg button {
+  white-space: normal;
+}
+
+.cost-empty {
+  margin: 0;
+  padding: 16px 0;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.cost-notice {
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.model-cost-management .muted {
+  font-size: 12px;
+}
+
+@container model-cost (max-width: 680px) {
+  .cost-filter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cost-group-table,
+  .cost-group-table tbody {
+    display: block;
+  }
+
+  .cost-group-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .cost-group-table tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 12px;
+    padding: 12px;
+    margin-top: 8px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+
+  .cost-group-table td {
+    padding: 0;
+    border: 0;
+  }
+
+  .cost-group-table .cost-group-action {
+    align-self: end;
+  }
+
+  .cost-group-table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 2px;
+    color: var(--ink-2);
+    font-size: 12px;
+  }
+}
+
+@container model-cost (max-width: 420px) {
+  .cost-filters,
+  .cost-metrics > div {
+    padding: 12px;
+  }
+
+  .cost-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .cost-metrics > div:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .cost-metrics strong {
+    font-size: 16px;
+  }
+}
+
+@container model-cost (max-width: 275px) {
+  .cost-filter-grid,
+  .cost-group-table tr {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .model-cost-panel {
+    padding: 16px;
+  }
+}

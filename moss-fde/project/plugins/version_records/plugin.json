@@ -1,0 +1,29 @@
+{
+  "name": "版本记录",
+  "label": "版本记录",
+  "plugin_type": "version-records",
+  "version": "0.1.1",
+  "description": "查阅主程序、SDK和插件声明版本，登记简短改动并保留完整历史组合；不执行发布。",
+  "category": "FDE工具",
+  "icon": "layers",
+  "hosting": {
+    "api_version": 1,
+    "entrypoint": "version_records:create_plugin",
+    "python_path": "src",
+    "dependencies": [],
+    "default_enabled": true,
+    "kind": "system",
+    "host_instance_scope": "platform",
+    "interface": {"mode": "invoke"},
+    "data_scope": ["tenant"],
+    "singleton": true,
+    "version_policy": "single_active",
+    "required_permissions": ["task:manage"],
+    "authorization": {"direct_plugin": "declared_permissions"},
+    "ui": {"module": "ui/admin.js", "admin": "mountVersionRecords", "asset_files": ["admin.js", "admin.css", "notice.js", "professional.css"]},
+    "navigation": {"admin": {"id": "version-records", "label": "版本记录", "icon": "layers", "required_permissions": ["task:manage"]}},
+    "governance": {"callable_by_session": false, "standalone": true, "show_to_user": false, "has_front": false, "has_admin": true, "default_enabled": true},
+    "public_interfaces": {"provides": ["version.records.invoke.v1"], "consumes": []},
+    "execution": {"mode": "process", "runtime_version": "0.3.7", "max_result_bytes": 524288}
+  }
+}

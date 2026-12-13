@@ -1,0 +1,253 @@
+{
+  "icon": "clipboard",
+  "name": "任务台",
+  "label": "任务台",
+  "plugin_type": "fde-task-management",
+  "version": "0.1.12",
+  "kind": "system",
+  "category": "FDE工具",
+  "description": "管理任务清单、开发者工具接入、关键进展及最终交付。",
+  "actions": [
+    "split",
+    "task_children",
+    "list",
+    "status",
+    "get",
+    "save",
+    "claim",
+    "progress",
+    "submit",
+    "handoff",
+    "reopen",
+    "rules_save",
+    "prompt_save",
+    "import",
+    "export",
+    "run_record",
+    "renumber",
+    "contract",
+    "validate_submission",
+    "handover",
+    "review",
+    "history_update",
+    "rename",
+    "related",
+    "add_request",
+    "cancel",
+    "admin_reclaim",
+    "set_state",
+    "design_stage",
+    "human_review",
+    "fill_missing_names",
+    "state_add",
+    "reorder",
+    "sort_mode",
+    "category_save",
+    "category_delete",
+    "tab_reorder",
+    "task_category",
+    "manual_start",
+    "manual_assign",
+    "manual_complete",
+    "attachment_upload",
+    "attachment_get",
+    "git_link",
+    "git_sync",
+    "notice_add",
+    "notice_resolve",
+    "round_sync",
+    "round_get",
+    "difficulty",
+    "statistics",
+    "rules_current",
+    "rules_history",
+    "task_section",
+    "write_authority_bootstrap",
+    "write_authority_delegate",
+    "write_authority_revoke_delegate",
+    "write_authority_rotate_key",
+    "write_scope_approve",
+    "write_scope_revoke",
+    "write_scope_get",
+    "write_scope_verify",
+    "development_progress"
+  ],
+  "config_schema": {},
+  "front_editable": false,
+  "hosting": {
+    "authorization": {
+      "direct_plugin": "asset_grant_when_registered",
+      "registered_resource": "asset_grant"
+    },
+    "api_version": 1,
+    "entrypoint": "dsh_fde_tasks.src.main:create_plugin",
+    "python_path": ".",
+    "dependencies": [],
+    "default_enabled": true,
+    "kind": "system",
+    "host_instance_scope": "platform",
+    "interface": {
+      "mode": "invoke"
+    },
+    "data_scope": [
+      "tenant",
+      "account"
+    ],
+    "singleton": true,
+    "version_policy": "single_active",
+    "required_permissions": [
+      "task:manage"
+    ],
+    "ui": {
+      "module": "ui/admin.js",
+      "asset_files": [
+        "admin.js",
+        "pagination.js",
+        "shared-assets.css"
+      ],
+      "admin": "mountTaskManagement",
+      "required_permissions": [
+        "platform:admin"
+      ]
+    },
+    "execution": {
+      "mode": "process",
+      "runtime_version": "0.3.7",
+      "timeout_seconds": 30,
+      "max_result_bytes": 16777216
+    },
+    "governance": {
+      "callable_by_session": false,
+      "standalone": true,
+      "show_to_user": false,
+      "has_front": false,
+      "has_admin": true,
+      "default_enabled": true,
+      "implementation_ownership": {
+        "schema_version": 1,
+        "coverage": "partial",
+        "reviewed_at": "2026-10-05T20:45:13.629415+00:00",
+        "items": [
+          {
+            "id": "reviewed-business-boundary",
+            "label": "本次核对的自有业务与公开装配",
+            "owner": "FDE任务管理",
+            "locations": [
+              "plugins/fde_task_management/src/main.py",
+              "plugins/fde_task_management/ui/admin.js"
+            ],
+            "kind": "plugin_specific",
+            "status": "retained",
+            "exit_condition": "任务业务/存储在插件；平台ClientAccessStore及客户端登记为可信身份供给，不是任务业务库，保留。未发现活跃外部任务副本。"
+          },
+          {
+            "id": "client-identity",
+            "label": "任务客户端可信注册与身份装配",
+            "owner": "平台",
+            "locations": [
+              "apps/server/app/client_access.py"
+            ],
+            "kind": "platform_foundation",
+            "status": "retained",
+            "exit_condition": "按公开client_access声明装配，可信客户端身份由平台维护，不迁到任务私有库。"
+          }
+        ]
+      }
+    },
+    "public_interfaces": {
+      "provides": [],
+      "consumes": [
+        "platform.authority.receipt.v1"
+      ]
+    },
+    "methods": {
+      "schema_version": 1,
+      "items": [
+        {
+          "id": "task-records",
+          "label": "任务记录",
+          "description": "任务清单、单一领取、里程碑与最终交付",
+          "views": {
+            "front": null,
+            "admin": "mountTaskManagement"
+          }
+        }
+      ]
+    }
+  },
+  "client_access": {
+    "enabled": true,
+    "label": "任务管理",
+    "permissions": [
+      "task:manage"
+    ],
+    "delegated": true,
+    "required_actions": [
+      "split",
+      "claim",
+      "progress",
+      "submit",
+      "run_record",
+      "handoff",
+      "handover",
+      "review",
+      "round_sync",
+      "round_get"
+    ],
+    "admin_actions": [
+      "rules_save",
+      "import",
+      "renumber",
+      "history_update",
+      "cancel",
+      "admin_reclaim",
+      "set_state",
+      "design_stage",
+      "human_review",
+      "fill_missing_names",
+      "state_add",
+      "reorder",
+      "sort_mode",
+      "category_save",
+      "category_delete",
+      "tab_reorder",
+      "manual_assign",
+      "git_sync",
+      "difficulty",
+      "development_progress"
+    ],
+    "client_only": true,
+    "max_request_bytes": 15728640,
+    "attributed_actions": [
+      "manual_start",
+      "manual_assign",
+      "manual_complete",
+      "attachment_upload",
+      "task_category",
+      "git_link",
+      "notice_add",
+      "notice_resolve",
+      "git_sync"
+    ],
+    "github_read": {
+      "action": "git_sync",
+      "allowed_repositories": []
+    }
+  },
+  "technical_layer": "development_operations",
+  "explanation": {
+    "problem": "用同一正式任务记录管理领取、进展、交接和验收提交。",
+    "input": "获权任务查询、任务内容、预期修订、请求号及验收证据。",
+    "steps": [
+      "日常先分页列出未完成摘要，选定后读取完整任务",
+      "按可信身份与当前契约校验领取或写入",
+      "在事务内核对修订、请求去重和唯一解决者",
+      "保存进展或验收结果并读回；完成快照保留历史"
+    ],
+    "output": "正式任务、修订及真实写入回执。",
+    "dependencies": "依赖宿主身份和独立任务存储；客户端按同版任务接口操作。",
+    "model_usage": "任务记录与状态管理不调用大模型。",
+    "limits": "网页不代替AI领取；结构校验不能代替真实验收，旧Markdown不是第二任务中心。",
+    "source": "任务台设计说明·职责、状态与正式回执"
+  }
+}

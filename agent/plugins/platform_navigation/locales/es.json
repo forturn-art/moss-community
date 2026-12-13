@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "namespace": "platform-navigation",
+  "locale": "es",
+  "resource_version": "navigation.r1",
+  "messages": {
+    "nav.chat": "Chat",
+    "nav.cap": "Gestión de conversaciones",
+    "nav.lib": "Espacio personal",
+    "nav.set": "Configuración",
+    "nav.ops": "Datos de uso",
+    "nav.tenant": "Gestión de tenants",
+    "nav.user": "Usuarios y permisos",
+    "nav.host": "Gestión de capacidades y complementos",
+    "nav.pub": "Publicaciones",
+    "nav.cfg": "Configuración del sistema",
+    "plugin.label": "Catálogo de navegación de la plataforma",
+    "plugin.description": "Proporciona el catálogo actual de páginas autorizadas mediante un proceso fijo gestionado."
+  }
+}

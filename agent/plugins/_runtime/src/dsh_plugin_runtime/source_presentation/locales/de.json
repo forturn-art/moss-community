@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "namespace": "dsh-runtime-catalog",
+  "locale": "de",
+  "resource_version": "task291-public-source-r2",
+  "messages": {
+    "provider.label": "Plattform-SDK",
+    "source.platform-sdk.platform.plugin.config.v1.name": "Veröffentlichte Pluginkonfiguration lesen",
+    "source.platform-sdk.platform.plugin.config.v1.summary": "Der Host stellt dem Plugin die veröffentlichte, für den aktuellen Nutzer autorisierte Konfiguration zur Ausführung bereit; pending-Entwürfe werden nicht für Geschäftsvorgänge verwendet.",
+    "source.platform-sdk.platform.plugin.config.v1.details.input": "Hostdienst plugin_config(plugin_id, trusted_principal); das Plugin erhält config über die öffentliche hosting-Konfiguration und liest nicht selbst die Datenbank der Hauptanwendung.",
+    "source.platform-sdk.platform.plugin.config.v1.details.output": "Das für diese Ausführung genehmigte veröffentlichte Konfigurationsobjekt. Ist keine veröffentlichte Konfiguration verfügbar, gilt das bisherige Verhalten des Anbieters bei fehlender Konfiguration; Entwürfe werden nicht als veröffentlichte Konfiguration behandelt.",
+    "source.platform-sdk.platform.plugin.config.v1.details.permissions": "Die Identität wird vom Host bereitgestellt; die Konfiguration wird nach Berechtigungen und Geltungsbereich des aktuellen Nutzers gefiltert. Die Deklaration von platform.plugin.config.v1 gewährt keine Administrator- oder mandantenübergreifenden Rechte.",
+    "source.platform-sdk.platform.plugin.config.v1.details.failure": "Unberechtigter Zugriff, fehlende Ressourcen, ungültige Konfiguration und deaktivierte Plugins werden gemäß Anbieterantwort behandelt. Erfolgreiches Speichern bedeutet weder Veröffentlichung noch Wirksamkeit beim nächsten Aufruf.",
+    "source.platform-sdk.runtime.office.inspect.v1.name": "Begrenztes Lesen von Office",
+    "source.platform-sdk.runtime.office.inspect.v1.summary": "Liest autorisierte Word- und Excel-Dateien innerhalb begrenzter Bereiche und erhält Angaben zu Kürzung und Originalversion.",
+    "source.platform-sdk.runtime.office.inspect.v1.details.input": "Dateiname filename, autorisierte Dateibytes raw und options; lokale Pfade werden nicht akzeptiert. Word verwendet offset/limit, Excel verwendet sheet/range. Der Standardbereich ist begrenzt und bedeutet nicht, dass die ganze Datei gelesen wurde.",
+    "source.platform-sdk.runtime.office.inspect.v1.details.output": "Word liefert Absätze, Tabellen und truncated; Excel liefert die begrenzten Zellen und den SHA des Originals. Eine deklarierte Zeilenanzahl ist keine verifizierte Gesamtzahl; Formelcaches belegen nicht die Aktualität der Ergebnisse.",
+    "source.platform-sdk.runtime.office.inspect.v1.details.permissions": "Dies ist eine paketinterne Lesefunktion. Das aufrufende Plugin muss zuerst autorisierte Bytes über die Dateischnittstelle der Plattform beziehen und die Nutzung von runtime.office.inspect.v1 deklarieren. Direkter Zugriff auf fremde Pfade ist unzulässig.",
+    "source.platform-sdk.runtime.office.inspect.v1.details.failure": "Überschrittene Größen- oder Entpackgrenzen, ungültiges XML, Dateien außerhalb von docx/xlsx oder Änderungen des Original-SHA führen zu einem ausdrücklichen Fehler. Bei gekürzter Ausgabe muss bereichsweise weitergelesen werden; sie gilt nicht als vollständig gelesen.",
+    "alias.pluginSettings": "Plugin-Einstellungen speichern",
+    "alias.filesAccess": "Vertrauenswürdiger Dateizugriff",
+    "alias.officeReader": "Abschnittsweises Lesen von Office-Dateien"
+  }
+}

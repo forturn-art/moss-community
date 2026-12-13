@@ -1,0 +1,9 @@
+{
+  "name": "dsh-product-model-bridge",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.15" },
+  "bin": { "dsh-product-model-bridge": "bin/model-bridge.mjs" },
+  "scripts": { "test": "node --experimental-vm-modules --test --test-concurrency=1 tests/*.test.mjs", "start": "node bin/model-bridge.mjs" }
+}

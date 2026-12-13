@@ -1,0 +1,95 @@
+{
+  "plugin_type": "development-assets",
+  "name": "开发资产目录",
+  "label": "开发资产目录",
+  "category": "FDE工具",
+  "version": "0.2.2",
+  "kind": "system",
+  "description": "通过已授权的平台来源浏览开发资产并读取现行规范全文。",
+  "hosting": {
+    "authorization": {
+      "direct_plugin": "asset_grant_when_registered",
+      "registered_resource": "asset_grant"
+    },
+    "api_version": 1,
+    "entrypoint": "dsh_development_assets.hosted:create_plugin",
+    "python_path": "src",
+    "dependencies": [],
+    "default_enabled": true,
+    "kind": "system",
+    "host_instance_scope": "platform",
+    "interface": {
+      "mode": "invoke"
+    },
+    "data_scope": [
+      "platform"
+    ],
+    "singleton": true,
+    "version_policy": "single_active",
+    "required_permissions": [],
+    "governance": {
+      "callable_by_session": true,
+      "standalone": false,
+      "show_to_user": false,
+      "has_front": false,
+      "has_admin": true,
+      "default_enabled": true
+    },
+    "execution": {
+      "mode": "process",
+      "runtime_version": "0.3.7"
+    },
+    "public_interfaces": {
+      "provides": [
+        "development-assets.invoke.v1"
+      ],
+      "consumes": [
+        "platform.development.sources.v1"
+      ]
+    },
+    "ui": {
+      "module": "ui/dist/development-assets.js",
+      "admin": "mountDevelopmentAssetsAdmin",
+      "asset_files": [
+        "development-assets.js",
+        "public-demo/chunk-SMTLCKKR.js",
+        "public-demo/pdf-renderer-OFS66QUA.js",
+        "public-demo/react-demo-6M3EWDBB.js",
+        "public-demo/pdf.worker.js"
+      ]
+    }
+  },
+  "client_access": {
+    "enabled": true,
+    "delegated": true,
+    "trusted_sources": [
+      "fde-platform"
+    ],
+    "require_conversation": true,
+    "allowed_actions": [
+      "status",
+      "rules_read",
+      "snapshot",
+      "assets_query",
+      "interfaces_query",
+      "asset_get"
+    ],
+    "registration_source": "fde-platform"
+  },
+  "technical_layer": "development_operations",
+  "explanation": {
+    "problem": "帮助人和AI查找可复用接口、组件、规范及其已有证据。",
+    "input": "平台已授权的资产投影、查询条件和期望来源修订。",
+    "steps": [
+      "校验来源标识、修订、摘要指纹和条目唯一性",
+      "构建同一只读目录快照",
+      "按关键词、分类和分页检索",
+      "人用详情与AI视图读取同一条目，旧修订不匹配则拒绝"
+    ],
+    "output": "资产摘要、详情、公开引用与原有核验信息。",
+    "dependencies": "依赖平台公开来源和可信上下文；不自行扫描主程序私有文件。",
+    "model_usage": "目录检索和投影本身不调用大模型。",
+    "limits": "目录记录不等于已加载或验收通过；不生成执行编排，也不授予来源之外的访问权。",
+    "source": "开发辅助设计说明·目录核心与公开接通方案"
+  }
+}

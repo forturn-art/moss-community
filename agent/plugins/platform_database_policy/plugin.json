@@ -1,0 +1,49 @@
+{
+  "name": "platform-database-policy",
+  "plugin_type": "platform-database-policy",
+  "label": "数据库访问规则",
+  "technical_layer": "platform_security",
+  "kind": "system",
+  "version": "0.1.0",
+  "description": "核对数据库连接及管理请求的授权条件，不执行 SQL。",
+  "development_sources": {
+    "schema_version": 1,
+    "sources": []
+  },
+  "hosting": {
+    "api_version": 1,
+    "entrypoint": "main:create_rules",
+    "python_path": "src",
+    "dependencies": [],
+    "default_enabled": true,
+    "kind": "system",
+    "host_instance_scope": "platform",
+    "interface": {
+      "mode": "query"
+    },
+    "data_scope": [
+      "platform"
+    ],
+    "singleton": true,
+    "version_policy": "single_active",
+    "required_permissions": [],
+    "governance": {
+      "callable_by_session": false,
+      "standalone": false,
+      "show_to_user": false,
+      "has_front": false,
+      "has_admin": false,
+      "default_enabled": true
+    },
+    "execution": {
+      "mode": "process",
+      "runtime_version": "0.3.7"
+    },
+    "public_interfaces": {
+      "provides": [
+        "platform.rules.database-policy.v1"
+      ],
+      "consumes": []
+    }
+  }
+}

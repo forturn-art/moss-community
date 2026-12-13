@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=58"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dsh-fde-interaction-archive"
+version = "0.2.1"
+requires-python = ">=3.11"
+dependencies = ["dsh-plugin-sdk==1.0.0"]
+
+[tool.setuptools]
+include-package-data = false
+packages = ["fde_interaction_archive", "fde_interaction_archive.core"]
+[tool.setuptools.package-dir]
+"fde_interaction_archive" = "."
+[tool.setuptools.data-files]
+"share/moss/plugins/fde_interaction_archive" = ["ui/admin.css", "ui/admin.js"]

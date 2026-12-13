@@ -1,0 +1,71 @@
+{% load static %}
+{% load i18n %}
+{# SPDX-FileCopyrightText: 2016 Nextcloud GmbH and Nextcloud contributors #}
+{# SPDX-License-Identifier: AGPL-3.0-or-later #}
+<!DOCTYPE html>
+<html lang="{{ request.LANGUAGE_CODE }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="{% trans 'The Nextcloud App Store - Upload your apps and install new apps onto your Nextcloud' %}">
+    <meta name="author" content="{% trans 'The Nextcloud Community' %}">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <link rel="shortcut icon" href="{% static 'assets/img/favicon.png' %}"/>
+    <link rel="apple-touch-icon" href="{% static 'assets/img/favicon-180.png' %}">
+    <title>{% block head-title %}{% endblock %}App Store - Nextcloud</title>
+    <link rel="stylesheet" href="{% static 'assets/css/fonts.css' %}" charset="utf-8">
+    <link rel="stylesheet"
+          href="{% static 'vendor/bootstrap/dist/css/bootstrap.min.css' %}" charset="utf-8">
+    <link rel="stylesheet" href="{% static 'assets/css/icons.css' %}" charset="utf-8">
+    <link rel="stylesheet" href="{% static 'assets/css/style.css' %}" charset="utf-8">
+    <link rel="stylesheet" href="{% static 'assets/css/theme.css' %}" charset="utf-8">
+    {% block feeds %}
+        <link rel="alternate" type="application/atom+xml" title="{% trans 'Latest app releases' %}" href="{% url 'feeds-releases-atom' %}" />
+        <link rel="alternate" type="application/rss+xml" title="{% trans 'Latest app releases' %}" href="{% url 'feeds-releases-rss' %}" />
+    {% endblock %}
+    <script type="text/javascript" src="{% static 'vendor/bootstrap.native.min.js' %}" async></script>
+    {% block head %}{% endblock %}
+</head>
+
+<body>
+<a class="skip-to-content" href="#body">{% trans 'Skip to main content' %}</a>
+<div id="container">
+    {% block navbar %}{% include 'nav.html' %}{% endblock %}
+    <main class="container" id="body">
+        <div class="messages">
+            {% for message in messages %}
+                <div {% if message.tags %} class="alert alert-{{ message.tags }}"{% endif %}>
+                    {{ message }}
+                </div>
+            {% endfor %}
+            {% block messages %}{% endblock %}
+        </div>
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="site-footer" id="footer">
+        <div class="container">
+            <ul class="nav navbar-nav">
+                <li class="nav-link">
+                    <a href="https://github.com/nextcloud/appstore" rel="noreferrer noopener">
+                        <span class="icon icon-source-fork"></span>
+                        {% trans 'Contribute to the app store' %}
+                    </a>
+                </li>
+                <li class="nav-link">
+                    <a href="https://nextcloud.com/privacy/" rel="noreferrer noopener">
+                        <span class="icon icon-text-box-outline"></span>
+                        {% trans 'Privacy and legal' %}
+                    </a>
+                </li>
+                <li class="nav-link">
+                    <a href="https://nextcloud.com/impressum/" rel="noreferrer noopener">
+                        <span class="icon icon-note-text-outline"></span>
+                        {% trans 'Legal notice' %}
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </footer>
+</div>
+</body>
+</html>

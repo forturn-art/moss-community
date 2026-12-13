@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "dsh-market-reference-tool"
+version = "1.0.1"
+requires-python = ">=3.11"
+dependencies = []
+license = {text = "AGPL-3.0-or-later"}
+[tool.setuptools]
+packages = ["market_reference_tool"]
+[tool.setuptools.data-files]
+"." = ["plugin.json", "DESIGN.md", "LICENSE.txt"]

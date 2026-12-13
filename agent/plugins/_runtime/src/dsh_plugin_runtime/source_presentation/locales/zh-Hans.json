@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "namespace": "dsh-runtime-catalog",
+  "locale": "zh-Hans",
+  "resource_version": "task291-public-source-r2",
+  "messages": {
+    "provider.label": "平台 SDK",
+    "source.platform-sdk.platform.plugin.config.v1.name": "读取正式插件配置",
+    "source.platform-sdk.platform.plugin.config.v1.summary": "宿主把已发布且本人获权的配置交给插件执行，pending草稿不供业务使用。",
+    "source.platform-sdk.platform.plugin.config.v1.details.input": "宿主服务plugin_config(plugin_id, trusted_principal)；插件通过公开hosting配置接收config，不自行读取主程序数据库。",
+    "source.platform-sdk.platform.plugin.config.v1.details.output": "本次执行获准的正式配置对象；没有正式可用配置时沿提供方既有缺失语义，不把草稿当正式配置。",
+    "source.platform-sdk.platform.plugin.config.v1.details.permissions": "身份由宿主提供，配置按本人权限及作用域筛选。声明消费platform.plugin.config.v1不自动赋予管理员或跨租户权限。",
+    "source.platform-sdk.platform.plugin.config.v1.details.failure": "未授权、资源缺失、配置无效及插件停用按提供方返回处理；保存成功不等于发布和下一次调用已生效。",
+    "source.platform-sdk.runtime.office.inspect.v1.name": "Office有限读取",
+    "source.platform-sdk.runtime.office.inspect.v1.summary": "按限定范围读取获权Word和Excel，保留截断与原件版本信息。",
+    "source.platform-sdk.runtime.office.inspect.v1.details.input": "文件名filename、获权文件字节raw、options；不接收本机路径。Word使用offset/limit，Excel使用sheet/range；默认范围有限，不等于全文已读。",
+    "source.platform-sdk.runtime.office.inspect.v1.details.output": "Word返回段落、表格和truncated；Excel返回限定单元格及原件SHA。声明行数不是核验总行数，公式缓存不证明结果最新。",
+    "source.platform-sdk.runtime.office.inspect.v1.details.permissions": "这是包内读取函数；调用插件须先通过平台文件接口取得获权字节，并声明消费runtime.office.inspect.v1。不得直接访问他人路径。",
+    "source.platform-sdk.runtime.office.inspect.v1.details.failure": "超过大小/展开限制、非法XML、非docx/xlsx或原件SHA变化明确失败；读取截断须继续按范围读取，不当作全量完成。",
+    "alias.pluginSettings": "插件配置保存",
+    "alias.filesAccess": "可信文件访问",
+    "alias.officeReader": "Office分段读取"
+  }
+}

@@ -1,0 +1,8 @@
+[project]
+name = "dsh-platform-navigation"
+version = "0.1.0"
+[tool.setuptools]
+py-modules = ["main", "navigation"]
+package-dir = {"" = "src"}
+[tool.setuptools.data-files]
+"locales" = ["locales/ar.json", "locales/de.json", "locales/en.json", "locales/es.json", "locales/fr.json", "locales/ja.json", "locales/ko.json", "locales/pt-BR.json", "locales/ru.json", "locales/zh-Hans.json", "locales/zh-Hant.json"]

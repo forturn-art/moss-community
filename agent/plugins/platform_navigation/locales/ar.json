@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "namespace": "platform-navigation",
+  "locale": "ar",
+  "resource_version": "navigation.r1",
+  "messages": {
+    "nav.chat": "المحادثة",
+    "nav.cap": "إدارة المحادثات",
+    "nav.lib": "المساحة الشخصية",
+    "nav.set": "الإعدادات",
+    "nav.ops": "بيانات الاستخدام",
+    "nav.tenant": "إدارة المستأجرين",
+    "nav.user": "المستخدمون والأذونات",
+    "nav.host": "إدارة الإمكانات والإضافات",
+    "nav.pub": "الإصدارات",
+    "nav.cfg": "إعدادات النظام",
+    "plugin.label": "دليل التنقل في المنصة",
+    "plugin.description": "يوفّر دليل الصفحات المصرّح به حاليًا عبر عملية ثابتة مُدارة."
+  }
+}

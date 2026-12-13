@@ -1,0 +1,50 @@
+/* Ben 2026-11-08：工作台/个人空间/机器人左侧菜单与对话统一间距与字体密度；
+   页头已由主程序统一渲染「标题+说明」，这里隐藏插件自带的重复页面标题。
+   独立按需加载，避免占用首页 CSS 预算。 */
+.app-shell.front-redesign .work-context-sidebar{padding:14px 12px!important}.app-shell.front-redesign .work-context-sidebar>header{height:auto!important;padding:2px 8px 6px!important}.app-shell.front-redesign .work-context-sidebar>header strong,.app-shell.front-redesign .work-context-sidebar>header span{display:none!important}.app-shell.front-redesign .work-fixed-navigation{gap:1px!important;margin:2px 0 14px!important}.app-shell.front-redesign .work-fixed-navigation>button{gap:9px!important;padding:7px 10px!important;border-radius:6px!important;font-size:13px!important;line-height:20px!important}.app-shell.front-redesign .work-fixed-navigation>button>span{width:16px!important;font-size:15px!important}.app-shell.front-redesign .work-shortcut-heading,.app-shell.front-redesign .work-context-sidebar .work-shortcut-heading span{font-size:12px!important;color:var(--ink-3)!important;margin:10px 8px 4px!important}.app-shell.front-redesign .work-shortcut-navigation{gap:0!important}.app-shell.front-redesign .work-shortcut-row>button{padding:6px 10px!important;font-size:13px!important;line-height:20px!important}.app-shell.front-redesign .resource-library-ui .folders{padding:10px 8px!important;gap:1px!important}.app-shell.front-redesign .resource-library-ui .folders>button{padding:7px 10px!important;font-size:13px!important;line-height:20px!important;border-radius:6px!important}.app-shell.front-redesign .resource-library-ui .space-nav-heading strong{font-size:13px!important}.app-shell.front-redesign .resource-library-ui .space-nav-heading span{font-size:12px!important;color:var(--ink-3)!important}.app-shell.front-redesign .resource-library-ui .folder-label,.app-shell.front-redesign .resource-library-ui .lib-folder-label{font-size:12px!important;color:var(--ink-3)!important;margin:10px 8px 4px!important}.app-shell.front-redesign .workspace-nav{padding:14px 12px!important}.app-shell.front-redesign .workspace-nav-title{font-size:13px!important;font-weight:600!important;color:var(--ink)!important;padding:2px 8px 8px!important}.app-shell.front-redesign .work-titlebar>div>h2,.app-shell.front-redesign .work-titlebar>div>p,.app-shell.front-redesign .space-nav-heading>strong,.app-shell.front-redesign .space-nav-heading>span,.app-shell.front-redesign .workspace-nav-title{display:none!important}.app-shell.front-redesign .work-titlebar>div>p{font-size:12px!important;color:var(--ink-3)!important;margin:0!important}.app-shell.front-redesign .work-titlebar{padding:0!important;min-height:0!important;height:auto!important;margin:0!important;border:0!important}
+.app-shell.front-redesign .space-nav-heading{display:none!important}
+.app-shell.front-redesign .workspace-nav-title{display:none!important;height:0!important;margin:0!important;padding:0!important}.app-shell.front-redesign .resource-library-ui .pagehead{margin-bottom:12px!important;align-items:center!important}
+/* Ben 2026-11-08：对话框右侧操作区（上下文/模型/语音/发送）统一右对齐。 */
+.composer-trailing{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:8px!important;margin-left:auto!important;flex:0 0 auto!important}
+.composer-trailing .context-meter,.composer-trailing .sz-ctx{margin-left:0!important}
+/* Ben 2026-11-09：错误提示独占一行（恢复原设计）。此前改成同行会抢走输入框宽度，
+   把占位文案挤成换行截断；独占一行后输入框可拿满剩余宽度。 */
+.front-redesign .execution-mode-error{flex:0 0 100%!important;flex-basis:100%!important}
+
+
+.chat-compose-area{container-type:inline-size;container-name:compose}
+/* Match the actual composer width, including when sidebars leave a narrow pane. */
+@container compose (max-width:480px){
+ .app-shell.front-redesign .composer>.composer-trailing{min-width:0;max-width:100%}
+ .app-shell.front-redesign .chat-welcome .composer-home:has(>.composer-trailing){display:flex;flex-wrap:wrap}
+ .app-shell.front-redesign .chat-welcome .composer-home:has(>.composer-trailing)>.composer-input{flex:0 0 100%;box-sizing:border-box;width:100%;margin:0}
+ .app-shell.front-redesign .composer>.composer-leading-tools{flex:1 0 auto;max-width:100%}
+}
+/* In split view let the model label shrink before wrapping the professional toolbar. */
+@container compose (320px <= width <= 480px){
+ .app-shell.front-redesign .chat-view.chat-professional:not(.chat-welcome) .composer:not(.mobile-composer):not(:has(.composer-model-status))>.composer-leading-tools{flex:0 0 auto}
+ .app-shell.front-redesign .chat-view.chat-professional:not(.chat-welcome) .composer:not(.mobile-composer):not(:has(.composer-model-status))>.composer-trailing{flex:1 1 0!important}
+ .app-shell.front-redesign .chat-view.chat-professional:not(.chat-welcome) .composer>.composer-trailing>:is(.sz-ctx,.voice-btn,.send-btn){flex-shrink:0}
+}
+/* Ben 2026-11-09：固定对话框高度，避免状态变化（错误提示、面板开关、占位文案长度）导致高度跳动。
+   输入框固定 60px；错误提示行固定 20px 且不参与收缩；整块高度因此恒定。 */
+.app-shell.front-redesign .chat-view:not(.chat-welcome,.chat-professional) .composer>.composer-input{height:60px!important;min-height:60px!important;max-height:60px!important;overflow-y:auto!important}
+.app-shell.front-redesign .chat-view:not(.chat-welcome) .composer>.execution-mode-error{height:20px!important;line-height:20px!important;min-height:20px!important;margin:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;flex:0 0 100%!important}
+.app-shell.front-redesign .chat-view:not(.chat-welcome) .composer>.composer-trailing{height:36px!important;flex:0 0 auto!important}
+
+/* Ben 2026-11-10：前台不要顶部名称标题（用户确认「取消也行，不要标题了」）。
+   四页统一：侧栏品牌名/副标题、页头页面名、插件自带标题全部不显示，
+   只保留功能控件（对话/轨迹页签、右侧栏开关、折叠、导航开关）。
+   注意：logo 图标保留，它是导航标识不是标题文字。 */
+/* 名称文字隐藏后，品牌容器不能再占 64px 空白高度：去掉上下留白，只保留 logo 所需高度。 */
+.app-shell .sidebar .brand-lockup{padding:6px 20px 2px!important;height:auto!important;min-height:0!important;row-gap:0!important}
+.app-shell .sidebar .sz-brand__word,
+.app-shell .sidebar .sidebar-brand-position,
+.app-shell .main-head.front-head .front-head-text,
+.app-shell .space-nav-heading,
+.app-shell .hosted-plugin-surface .space-nav-heading,
+.app-shell .workspace-nav-title,
+.app-shell .hosted-plugin-surface .workspace-nav-title,
+.app-shell .hosted-plugin-surface .work-titlebar>div>h2,
+.app-shell .hosted-plugin-surface .pagehead>div>h2,
+.app-shell .hosted-plugin-surface .pagehead>div>p{display:none!important}

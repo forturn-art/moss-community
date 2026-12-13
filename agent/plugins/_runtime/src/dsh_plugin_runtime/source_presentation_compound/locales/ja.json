@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "namespace": "dsh-runtime-catalog-compound",
+  "locale": "ja",
+  "resource_version": "task291-public-compound-r1",
+  "messages": {
+    "consumer.note": "{{consumerName}} · hosting.public_interfaces.consumesのソース宣言。実行は未検証"
+  }
+}

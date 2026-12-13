@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dsh-plugin-runtime"
+version = "0.3.7+localization.r6"
+requires-python = ">=3.11"
+description = "Shared lifecycle for shipped DSH plugins"
+dependencies = ["packaging>=24", "dsh-plugin-sdk>=1.0.0,<2"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+dsh_plugin_runtime = ["ui/*.js", "ui/localization/*.js", "ui/*.css", "ui/*.d.ts", "main_program_native_calls.json", "source_presentation/bindings.json", "source_presentation/locales/*.json", "source_presentation_compound/bindings.json", "source_presentation_compound/locales/*.json"]
+
+[project.scripts]
+dsh-plugin-dev = "dsh_plugin_runtime.dev_host:main"
+dsh-native-host = "dsh_plugin_runtime.native_host:main"
+
+[project.optional-dependencies]
+asgi = ["fastapi>=0.110", "uvicorn>=0.30"]
+workspace = ["websockets>=17.1,<18"]
+office = ["openpyxl>=3.1", "python-docx>=1.1"]
+
+resources = ["pydantic>=2"]

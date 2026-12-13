@@ -1,0 +1,31 @@
+.iam-workspace { min-width:0; }
+.iam-workspace > h1 { margin:0 0 24px; font-size:22px; line-height:1.4; font-weight:600; }
+.iam-workspace-body > .view.account-admin.admin-page { padding:0; overflow:visible; }
+.iam-workspace .iam-workspace-body .admin-heading h2 { font-size:18px; }
+.iam-workspace .iam-member-toolbar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:16px; }
+.iam-workspace .iam-member-toolbar .admin-secondary-tabs { margin:0; }
+.iam-section-nav > button { cursor:pointer; }
+.iam-workspace :is(.iam-section-nav,.admin-secondary-tabs) > button:focus-visible { outline-offset:-3px; }
+.iam-workspace .account-table-wrap { position:relative; }
+.iam-workspace-context { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:0 0 14px; color:var(--ink-2); font-size:13px; }
+.iam-site-responsibilities { max-width:900px; }
+.iam-site-responsibilities h2 { margin:0 0 12px; font-size:18px; }
+.iam-site-responsibilities p { color:var(--ink-2); line-height:1.6; }
+.iam-site-responsibilities dl { margin:0; }
+.iam-site-responsibilities dl > div { display:grid; grid-template-columns:minmax(120px,1fr) 2fr; gap:12px; padding:12px 0; border-bottom:1px solid var(--border); }
+.iam-site-responsibilities dd { margin:0; color:var(--ink-2); }
+.sso-binding { margin-top:24px; padding-top:20px; border-top:1px solid var(--border); }
+.sso-binding fieldset { display:flex; flex-wrap:wrap; align-items:end; gap:12px; padding:0; margin:0; border:0; min-width:0; }
+.sso-binding label { display:grid; gap:5px; font-size:13px; }
+.sso-binding label.sso-check { display:flex; align-items:center; }
+.sso-binding select,.sso-binding input:not([type=checkbox]) { box-sizing:border-box; max-width:100%; min-width:0; height:36px; padding:5px 9px; border:1px solid var(--border,#c8d4e1); border-radius:6px; color:inherit; background:var(--card,#fff); font:inherit; }
+.sso-binding button,.identity-status button,.identity-cancel button { font:inherit; border:1px solid #bdcce1; background:#fff; color:#214b8f; border-radius:7px; padding:7px 12px; cursor:pointer; }
+.sso-binding button+button { margin-left:6px; }
+.iam-workspace :focus-visible,.identity-status :focus-visible { outline:3px solid #4776d0; outline-offset:2px; }
+.identity-status{max-width:540px;padding:32px;margin:10vh auto;color:var(--text,#19283d)}.identity-status h1{font-size:27px}.identity-status p{line-height:1.7}.identity-status a{display:inline-block;margin:10px;color:#2755a1}
+.identity-cancel{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:2}.identity-cancel button{font-size:13px}
+@media(max-width:760px) {
+  .iam-workspace-body > .view.account-admin.admin-page { padding-top:0 !important; }
+  .sso-binding fieldset,.sso-binding label { align-items:stretch; flex-direction:column; }
+  .sso-binding select { width:100%; }
+}

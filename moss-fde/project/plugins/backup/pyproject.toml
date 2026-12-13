@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "dsh-backup"
+version = "0.1.2"
+requires-python = ">=3.11"
+dependencies = ["dsh-plugin-runtime==0.3.7"]
+[tool.setuptools]
+include-package-data = false
+packages = ["dsh_backup"]
+[tool.setuptools.package-dir]
+"dsh_backup" = "src"
+[tool.setuptools.data-files]
+"share/moss/plugins/backup" = ["ui/admin.js"]

@@ -1,0 +1,21 @@
+.task-workbench{min-width:0}
+.task-page-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin:8px 0 28px}
+.task-page-heading h2{font-size:22px;font-weight:600;margin:0;line-height:1.4}
+.task-page-heading p{margin:8px 0 0;font-size:13px}
+.task-view-tabs{display:flex;gap:28px;border-bottom:1px solid var(--border);margin-bottom:20px}
+.task-view-tabs button{font:inherit;color:var(--ink-2);background:none;border:0;border-bottom:2px solid transparent;padding:12px 0;cursor:pointer}
+.task-view-tabs button[aria-selected=true]{color:var(--ink);font-weight:600;border-bottom-color:var(--accent)}
+.task-result-feed{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:0 28px;min-width:0}
+.task-result-feed:empty{display:none}
+.task-result-entry{padding:26px 0;border-bottom:1px solid var(--border-soft)}
+.task-result-entry:last-child{border-bottom:0}
+.task-result-meta{display:flex;gap:16px;flex-wrap:wrap;color:var(--ink-2);font-size:12px}
+.task-result-entry h3{font-size:18px;line-height:1.5;font-weight:600;margin:12px 0;overflow-wrap:anywhere}
+.task-result-excerpt{font-size:14px;line-height:1.9;color:var(--ink-2);white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;margin:12px 0 18px}
+.task-result-links{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12px}
+.task-result-open{border:0;background:none;padding:6px 0;color:var(--accent);font:inherit;font-size:13px;cursor:pointer}
+.task-result-open:disabled{opacity:.5;cursor:default}
+.task-result-notice{font-size:13px;line-height:1.7;color:var(--ink-2);padding-left:12px;border-left:2px solid #d6a54b}
+.task-result-requirement{color:var(--ink-2);font-size:13px;margin:14px 0 22px}
+.task-result-requirement summary{cursor:pointer}.task-result-requirement p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8}
+@media(max-width:600px){.task-page-heading{flex-wrap:wrap;margin-bottom:20px}.task-result-feed{padding:0 16px}.task-result-entry{padding:22px 0}.task-result-meta{gap:8px 14px}.task-view-tabs button,.task-result-open{min-height:44px}.task-result-entry h3{font-size:16px}.task-result-toolbar{flex-wrap:wrap}.task-result-toolbar label{flex-wrap:wrap;min-width:0}.task-result-toolbar select{max-width:100%}}

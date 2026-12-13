@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dsh-development-assets"
+version = "0.2.2"
+description = "Hosted read-only development asset catalog"
+requires-python = ">=3.11"
+dependencies = ["dsh-plugin-runtime>=0.3.7"]
+
+[tool.setuptools]
+include-package-data = false
+packages = ["dsh_development_assets"]
+[tool.setuptools.package-dir]
+"" = "src"
+[tool.setuptools.data-files]
+"share/moss/plugins/development_assets" = ["ui/dist/development-assets.js", "ui/dist/public-demo/chunk-SMTLCKKR.js", "ui/dist/public-demo/pdf-renderer-OFS66QUA.js", "ui/dist/public-demo/pdf.worker.js", "ui/dist/public-demo/react-demo-6M3EWDBB.js"]

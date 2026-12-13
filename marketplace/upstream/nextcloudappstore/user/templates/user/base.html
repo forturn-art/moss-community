@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% load static %}
+
+{# SPDX-FileCopyrightText: 2017 Nextcloud GmbH and Nextcloud contributors #}
+{# SPDX-License-Identifier: AGPL-3.0-or-later #}
+
+{% block head-title %}{% trans "Account" %} - {% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-sm-4 col-md-3">
+        <ul id="sidebar" class="nav nav-pills nav-stacked">
+            <li class="{% if acc_page == 'account' %}active{% endif %}">
+                <a href="{% url 'user:account' %}">
+                    <span class="icon material-symbols-outlined">person</span>
+                    {% trans 'Account' %}
+                </a>
+            </li>
+            <li class="{% if acc_page == 'account-integrations' %}active{% endif %}">
+                <a href="{% url 'user:account-integrations' %}">
+                    <span class="icon material-symbols-outlined">integration_instructions</span>
+                    {% trans 'Integrations' %}
+                </a>
+            </li>
+            <li class="{% if acc_page == 'account-transfer-apps' %}active{% endif %}">
+                <a href="{% url 'user:account-transfer-apps' %}">
+                    <span class="icon material-symbols-outlined">move_down</span>
+                    {% trans 'Transfer app ownership' %}
+                </a>
+            </li>
+            <li class="{% if acc_page == 'account-deprecate-apps' %}active{% endif %}">
+                <a href="{% url 'user:account-deprecate-apps' %}">
+                    <span class="icon material-symbols-outlined">code_off</span>
+                    {% trans 'Deprecate apps' %}
+                </a>
+            </li>
+            <li class="{% if acc_page == 'account-enterprise-apps' %}active{% endif %}">
+                <a href="{% url 'user:account-enterprise-apps' %}">
+                    <span class="icon material-symbols-outlined">enterprise</span>
+                    {% trans 'Enterprise support' %}
+                </a>
+            </li>
+            <li class="{% if acc_page == 'account-change-language' %}active{% endif %}">
+                <a href="{% url 'user:account-change-language' %}">
+                    <span class="icon material-symbols-outlined">translate</span>
+                    {% trans 'Change language' %}
+                </a>
+            </li>
+            <li class="{% if acc_page == 'account-video-preferences' %}active{% endif %}">
+                <a href="{% url 'user:account-video-preferences' %}">
+                    <span class="icon material-symbols-outlined">videocam</span>
+                    {% trans 'Video preferences' %}
+                </a>
+            </li>
+            {% if request.user.has_usable_password %}
+                <li class="{% if acc_page == 'password' %}active{% endif %}">
+                    <a href="{% url 'user:account-password' %}">
+                        <span class="icon material-symbols-outlined">password</span>
+                        {% trans 'Password' %}
+                    </a>
+                </li>
+            {% endif %}
+            <li class="{% if acc_page == 'api-token' %}active{% endif %}">
+                <a href="{% url 'user:account-api-token' %}">
+                    <span class="icon material-symbols-outlined">key</span>
+                    {% trans 'API token' %}
+                </a>
+            </li>
+            <li class="{% if acc_page == 'delete-account' %}active{% endif %}">
+                <a href="{% url 'user:account-deletion' %}">
+                    <span class="icon material-symbols-outlined">security</span>
+                    {% trans 'Delete account' %}
+                </a>
+            </li>
+            {% if user.is_superuser %}
+                <li class="{% if acc_page == 'appeal-comments' %}active{% endif %}">
+                    <a href="{% url 'user:appeal-comments' %}">
+                        <span class="icon material-symbols-outlined">flag</span>
+                        {% trans 'Appeal comments' %}
+                    </a>
+                </li>
+            {% endif %}
+        </ul>
+    </div>
+    <div class="col-sm-8 col-md-9 account-content">
+        {% block account-content %}{% endblock %}
+    </div>
+</div>
+{% endblock %}

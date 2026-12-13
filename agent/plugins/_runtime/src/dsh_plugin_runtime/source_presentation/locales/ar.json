@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "namespace": "dsh-runtime-catalog",
+  "locale": "ar",
+  "resource_version": "task291-public-source-r2",
+  "messages": {
+    "provider.label": "SDK المنصة",
+    "source.platform-sdk.platform.plugin.config.v1.name": "قراءة إعدادات الإضافة المنشورة",
+    "source.platform-sdk.platform.plugin.config.v1.summary": "يوفر المضيف للإضافة الإعدادات المنشورة المصرح بها للمستخدم الحالي لتنفيذها؛ ولا تُستخدم مسودات pending في تنفيذ الأعمال.",
+    "source.platform-sdk.platform.plugin.config.v1.details.input": "خدمة المضيف plugin_config(plugin_id, trusted_principal)؛ تتلقى الإضافة config عبر إعدادات hosting العامة، ولا تقرأ قاعدة بيانات التطبيق الرئيسي بنفسها.",
+    "source.platform-sdk.platform.plugin.config.v1.details.output": "كائن الإعدادات المنشورة المصرح به لهذا التنفيذ. عند عدم توفر إعدادات منشورة صالحة، يُحافظ على سلوك المزوّد الحالي عند غيابها؛ ولا تُعامل المسودة كإعدادات منشورة.",
+    "source.platform-sdk.platform.plugin.config.v1.details.permissions": "يوفر المضيف الهوية، وتُصفى الإعدادات بحسب صلاحيات المستخدم الحالي ونطاقه. لا يمنح التصريح باستهلاك platform.plugin.config.v1 صلاحيات إدارية أو وصولًا بين المستأجرين.",
+    "source.platform-sdk.platform.plugin.config.v1.details.failure": "يُتعامل مع غياب التفويض أو الموارد أو بطلان الإعدادات أو تعطيل الإضافة وفق استجابة المزوّد؛ ونجاح الحفظ لا يعني النشر أو سريانها في الاستدعاء التالي.",
+    "source.platform-sdk.runtime.office.inspect.v1.name": "قراءة Office ضمن حدود",
+    "source.platform-sdk.runtime.office.inspect.v1.summary": "قراءة ملفات Word وExcel المصرح بها ضمن نطاق محدود، مع حفظ معلومات الاقتطاع وإصدار الأصل.",
+    "source.platform-sdk.runtime.office.inspect.v1.details.input": "اسم الملف filename، وبايتات الملف المصرح بها raw، وoptions؛ لا تُقبل مسارات محلية. يستخدم Word ‏offset/limit، ويستخدم Excel ‏sheet/range؛ والنطاق الافتراضي محدود ولا يعني قراءة الملف كاملًا.",
+    "source.platform-sdk.runtime.office.inspect.v1.details.output": "يُرجع Word الفقرات والجداول وtruncated؛ ويُرجع Excel الخلايا المحدودة وSHA الأصل. عدد الصفوف المُعلن ليس إجماليًا متحققًا منه، وذاكرة الصيغ المؤقتة لا تثبت حداثة النتائج.",
+    "source.platform-sdk.runtime.office.inspect.v1.details.permissions": "هذه دالة قراءة داخل الحزمة؛ يجب أن تحصل الإضافة المستدعية أولًا على بايتات مصرح بها عبر واجهة ملفات المنصة، وأن تصرّح باستهلاك runtime.office.inspect.v1. يُحظر الوصول المباشر إلى مسارات الآخرين.",
+    "source.platform-sdk.runtime.office.inspect.v1.details.failure": "يؤدي تجاوز حدود الحجم أو التوسيع أو بطلان XML أو كون الملف غير docx/xlsx أو تغيّر SHA الأصل إلى فشل صريح. عند اقتطاع القراءة يجب متابعتها بحسب النطاق، ولا تُعد مكتملة.",
+    "alias.pluginSettings": "حفظ إعدادات الإضافة",
+    "alias.filesAccess": "وصول موثوق إلى الملفات",
+    "alias.officeReader": "قراءة ملفات Office على أجزاء"
+  }
+}

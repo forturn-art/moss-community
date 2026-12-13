@@ -1,0 +1,882 @@
+{
+  "name": "独立工作区菜单",
+  "plugin_type": "menu-management",
+  "label": "独立工作区菜单",
+  "kind": "action",
+  "version": "0.1.1",
+  "description": "独立 FDE 的侧栏布局、配置和修订。",
+  "config_schema": {},
+  "development_sources": {
+    "schema_version": 1,
+    "sources": []
+  },
+  "hosting": {
+    "authorization": {
+      "direct_plugin": "declared_permissions"
+    },
+    "api_version": 1,
+    "entrypoint": "menu_management.main:create_hosted_menu_management",
+    "python_path": "src",
+    "dependencies": [],
+    "default_enabled": true,
+    "kind": "action",
+    "host_instance_scope": "platform",
+    "interface": {
+      "mode": "invoke"
+    },
+    "data_scope": [
+      "tenant"
+    ],
+    "singleton": true,
+    "version_policy": "single_active",
+    "required_permissions": [
+      "task:manage"
+    ],
+    "governance": {
+      "callable_by_session": false,
+      "standalone": false,
+      "show_to_user": false,
+      "has_front": false,
+      "has_admin": false,
+      "default_enabled": true
+    },
+    "execution": {
+      "mode": "process",
+      "runtime_version": "0.3.7"
+    },
+    "public_interfaces": {
+      "provides": [
+        "menu-management.invoke.v1"
+      ],
+      "consumes": [
+        "platform.plugin.settings.v1",
+        "platform.navigation.catalog.v1"
+      ]
+    },
+    "methods": {
+      "schema_version": 1,
+      "items": [
+        {
+          "id": "menu-management",
+          "label": "独立工作区菜单",
+          "description": "读取有效菜单或管理独立工作区菜单布局。"
+        }
+      ],
+      "settings": {
+        "service": "platform.plugin.settings.v1"
+      }
+    },
+    "tenant_settings": {
+      "schema": {
+        "layout_json": {
+          "type": "string",
+          "format": "json",
+          "contentSchema": {
+            "type": "object",
+            "properties": {
+              "menus": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    },
+                    "side": {
+                      "type": "string",
+                      "enum": [
+                        "front",
+                        "admin"
+                      ]
+                    },
+                    "label": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 80
+                    },
+                    "icon": {
+                      "type": "string",
+                      "enum": [
+                        "box",
+                        "layers",
+                        "database",
+                        "shield",
+                        "file",
+                        "message",
+                        "sparkle",
+                        "user",
+                        "zap",
+                        "book",
+                        "search",
+                        "send",
+                        "mic",
+                        "hospital",
+                        "medicine",
+                        "stethoscope",
+                        "scale",
+                        "clipboard",
+                        "chart",
+                        "workflow",
+                        "plug",
+                        "settings",
+                        "globe",
+                        "folder",
+                        "archive",
+                        "calendar",
+                        "calculator",
+                        "bell",
+                        "scan",
+                        "briefcase",
+                        "receipt",
+                        "map",
+                        "code",
+                        "terminal",
+                        "flask",
+                        "heart",
+                        "bot"
+                      ]
+                    },
+                    "iconMode": {
+                      "type": "string",
+                      "enum": [
+                        "original",
+                        "palette"
+                      ]
+                    },
+                    "group": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    },
+                    "visible": {
+                      "type": "boolean"
+                    },
+                    "placement": {
+                      "type": "string",
+                      "enum": [
+                        "sidebar",
+                        "bottom"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "side",
+                    "label",
+                    "icon",
+                    "group",
+                    "visible",
+                    "placement"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0,
+                "maxItems": 256
+              },
+              "groups": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    },
+                    "label": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 48
+                    },
+                    "side": {
+                      "type": "string",
+                      "enum": [
+                        "front",
+                        "admin"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "label",
+                    "side"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0,
+                "maxItems": 128
+              },
+              "frontDefault": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "adminDefault": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 128
+              },
+              "showSwitch": {
+                "type": "boolean"
+              },
+              "rememberDays": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 30
+              },
+              "chat": {
+                "type": "object",
+                "properties": {
+                  "fontSize": {
+                    "type": "integer",
+                    "minimum": 12,
+                    "maximum": 18
+                  },
+                  "width": {
+                    "type": "integer",
+                    "minimum": 180,
+                    "maximum": 560
+                  },
+                  "rowHeight": {
+                    "type": "integer",
+                    "minimum": 24,
+                    "maximum": 72
+                  },
+                  "textLeft": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 48
+                  },
+                  "indent": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "lines": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  },
+                  "height": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2000
+                  },
+                  "recentHeight": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2000
+                  },
+                  "hoverSpeed": {
+                    "type": "integer",
+                    "minimum": 10,
+                    "maximum": 120
+                  },
+                  "projectLimit": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100
+                  },
+                  "projectChatLimit": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100
+                  },
+                  "recentLimit": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100
+                  },
+                  "moduleOrder": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "new",
+                        "search",
+                        "projects",
+                        "recent",
+                        "archive"
+                      ]
+                    },
+                    "minItems": 5,
+                    "maxItems": 5
+                  },
+                  "projectLabel": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 48
+                  },
+                  "recentLabel": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 48
+                  },
+                  "showNew": {
+                    "type": "boolean"
+                  },
+                  "search": {
+                    "type": "boolean"
+                  },
+                  "projects": {
+                    "type": "boolean"
+                  },
+                  "recent": {
+                    "type": "boolean"
+                  },
+                  "more": {
+                    "type": "boolean"
+                  },
+                  "archive": {
+                    "type": "boolean"
+                  },
+                  "titles": {
+                    "type": "boolean"
+                  },
+                  "time": {
+                    "type": "boolean"
+                  },
+                  "counts": {
+                    "type": "boolean"
+                  },
+                  "emptyProjects": {
+                    "type": "boolean"
+                  },
+                  "projectOpen": {
+                    "type": "boolean"
+                  },
+                  "nested": {
+                    "type": "boolean"
+                  },
+                  "sortRecent": {
+                    "type": "boolean"
+                  },
+                  "newText": {
+                    "type": "boolean"
+                  },
+                  "chatFirst": {
+                    "type": "boolean"
+                  },
+                  "separator": {
+                    "type": "boolean"
+                  },
+                  "unreadState": {
+                    "type": "boolean"
+                  },
+                  "thinkingState": {
+                    "type": "boolean"
+                  },
+                  "hoverScroll": {
+                    "type": "boolean"
+                  },
+                  "initialCollapsed": {
+                    "type": "boolean"
+                  },
+                  "showConversationIcon": {
+                    "type": "boolean"
+                  },
+                  "pinnedMark": {
+                    "type": "boolean"
+                  },
+                  "context_actions": {
+                    "type": "object",
+                    "properties": {
+                      "conversation": {
+                        "type": "object",
+                        "properties": {
+                          "enabled": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "pin",
+                                "rename",
+                                "share",
+                                "unread",
+                                "fork",
+                                "move",
+                                "archive",
+                                "delete",
+                                "purge"
+                              ]
+                            },
+                            "minItems": 0,
+                            "maxItems": 9
+                          },
+                          "order": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "pin",
+                                "rename",
+                                "share",
+                                "unread",
+                                "fork",
+                                "move",
+                                "archive",
+                                "delete",
+                                "purge"
+                              ]
+                            },
+                            "minItems": 9,
+                            "maxItems": 9
+                          }
+                        },
+                        "required": [
+                          "enabled",
+                          "order"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "project": {
+                        "type": "object",
+                        "properties": {
+                          "enabled": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "expand",
+                                "new",
+                                "rename",
+                                "all",
+                                "delete",
+                                "purge"
+                              ]
+                            },
+                            "minItems": 0,
+                            "maxItems": 6
+                          },
+                          "order": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "expand",
+                                "new",
+                                "rename",
+                                "all",
+                                "delete",
+                                "purge"
+                              ]
+                            },
+                            "minItems": 6,
+                            "maxItems": 6
+                          }
+                        },
+                        "required": [
+                          "enabled",
+                          "order"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "conversation",
+                      "project"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "width",
+                  "rowHeight",
+                  "textLeft",
+                  "indent",
+                  "lines",
+                  "height",
+                  "recentHeight",
+                  "hoverSpeed",
+                  "projectLimit",
+                  "projectChatLimit",
+                  "recentLimit",
+                  "moduleOrder",
+                  "projectLabel",
+                  "recentLabel",
+                  "showNew",
+                  "search",
+                  "projects",
+                  "recent",
+                  "more",
+                  "archive",
+                  "titles",
+                  "time",
+                  "counts",
+                  "emptyProjects",
+                  "projectOpen",
+                  "nested",
+                  "sortRecent",
+                  "newText",
+                  "chatFirst",
+                  "separator",
+                  "unreadState",
+                  "thinkingState",
+                  "hoverScroll",
+                  "initialCollapsed",
+                  "showConversationIcon",
+                  "pinnedMark",
+                  "context_actions"
+                ],
+                "additionalProperties": false
+              },
+              "nav": {
+                "type": "object",
+                "properties": {
+                  "front": {
+                    "type": "object",
+                    "properties": {
+                      "width": {
+                        "type": "integer",
+                        "minimum": 180,
+                        "maximum": 560
+                      },
+                      "padX": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 48
+                      },
+                      "padY": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 48
+                      },
+                      "rowX": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 48
+                      },
+                      "rowY": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 48
+                      },
+                      "rowGap": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 48
+                      },
+                      "groupGap": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 48
+                      },
+                      "iconGap": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 48
+                      },
+                      "headerX": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 48
+                      },
+                      "headerY": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 48
+                      },
+                      "footerX": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 48
+                      },
+                      "footerY": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 48
+                      },
+                      "allowCollapse": {
+                        "type": "boolean"
+                      },
+                      "collapsedMenus": {
+                        "type": "boolean"
+                      },
+                      "initialCollapsed": {
+                        "type": "boolean"
+                      },
+                      "collapsedNew": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "width",
+                      "padX",
+                      "padY",
+                      "rowX",
+                      "rowY",
+                      "rowGap",
+                      "groupGap",
+                      "iconGap",
+                      "headerX",
+                      "headerY",
+                      "footerX",
+                      "footerY",
+                      "allowCollapse",
+                      "collapsedMenus",
+                      "initialCollapsed",
+                      "collapsedNew"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "admin": {
+                    "type": "object",
+                    "properties": {
+                      "width": {
+                        "type": "integer",
+                        "minimum": 180,
+                        "maximum": 560
+                      },
+                      "collapsedWidth": {
+                        "type": "integer",
+                        "minimum": 64,
+                        "maximum": 120
+                      },
+                      "padX": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 48
+                      },
+                      "padY": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 48
+                      },
+                      "rowX": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 48
+                      },
+                      "rowY": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 48
+                      },
+                      "rowGap": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 48
+                      },
+                      "groupGap": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 48
+                      },
+                      "iconGap": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 48
+                      },
+                      "headerX": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 48
+                      },
+                      "headerY": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 48
+                      },
+                      "footerX": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 48
+                      },
+                      "footerY": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 48
+                      },
+                      "allowCollapse": {
+                        "type": "boolean"
+                      },
+                      "collapsedMenus": {
+                        "type": "boolean"
+                      },
+                      "initialCollapsed": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "width",
+                      "collapsedWidth",
+                      "padX",
+                      "padY",
+                      "rowX",
+                      "rowY",
+                      "rowGap",
+                      "groupGap",
+                      "iconGap",
+                      "headerX",
+                      "headerY",
+                      "footerX",
+                      "footerY",
+                      "allowCollapse",
+                      "collapsedMenus",
+                      "initialCollapsed"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "front",
+                  "admin"
+                ],
+                "additionalProperties": false
+              },
+              "bottom": {
+                "type": "object",
+                "properties": {
+                  "front": {
+                    "type": "object",
+                    "properties": {
+                      "size": {
+                        "type": "integer",
+                        "enum": [
+                          18,
+                          20,
+                          24
+                        ]
+                      },
+                      "rows": {
+                        "type": "integer",
+                        "enum": [
+                          1,
+                          2
+                        ]
+                      },
+                      "limit": {
+                        "type": "integer",
+                        "enum": [
+                          2,
+                          3,
+                          5,
+                          8
+                        ]
+                      }
+                    },
+                    "required": [
+                      "size",
+                      "rows",
+                      "limit"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "admin": {
+                    "type": "object",
+                    "properties": {
+                      "size": {
+                        "type": "integer",
+                        "enum": [
+                          18,
+                          20,
+                          24
+                        ]
+                      },
+                      "rows": {
+                        "type": "integer",
+                        "enum": [
+                          1,
+                          2
+                        ]
+                      },
+                      "limit": {
+                        "type": "integer",
+                        "enum": [
+                          2,
+                          3,
+                          5,
+                          8
+                        ]
+                      }
+                    },
+                    "required": [
+                      "size",
+                      "rows",
+                      "limit"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "front",
+                  "admin"
+                ],
+                "additionalProperties": false
+              },
+              "list": {
+                "type": "object",
+                "properties": {
+                  "showRecent": {
+                    "type": "boolean"
+                  },
+                  "showUngrouped": {
+                    "type": "boolean"
+                  },
+                  "showArchived": {
+                    "type": "boolean"
+                  },
+                  "showUnread": {
+                    "type": "boolean"
+                  },
+                  "showPinned": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "showRecent",
+                  "showUngrouped",
+                  "showArchived",
+                  "showUnread",
+                  "showPinned"
+                ],
+                "additionalProperties": false
+              },
+              "footerLayout": {
+                "type": "string",
+                "enum": [
+                  "compact",
+                  "twoRows"
+                ]
+              }
+            },
+            "required": [
+              "menus",
+              "groups",
+              "frontDefault",
+              "adminDefault",
+              "showSwitch",
+              "rememberDays",
+              "chat",
+              "nav",
+              "bottom",
+              "list",
+              "footerLayout"
+            ],
+            "additionalProperties": false
+          },
+          "maxLength": 65536,
+          "default": "{\"menus\":[{\"id\":\"fde-task-management\",\"side\":\"front\",\"label\":\"任务台\",\"icon\":\"plug\",\"iconMode\":\"original\",\"group\":\"front:workspace\",\"visible\":true,\"placement\":\"sidebar\"},{\"id\":\"diagnostics\",\"side\":\"front\",\"label\":\"Bug 台\",\"icon\":\"plug\",\"iconMode\":\"original\",\"group\":\"front:workspace\",\"visible\":true,\"placement\":\"sidebar\"},{\"id\":\"fde-testing\",\"side\":\"front\",\"label\":\"测试\",\"icon\":\"plug\",\"iconMode\":\"original\",\"group\":\"front:workspace\",\"visible\":true,\"placement\":\"sidebar\"},{\"id\":\"development-assets\",\"side\":\"front\",\"label\":\"开发资源\",\"icon\":\"plug\",\"iconMode\":\"original\",\"group\":\"front:workspace\",\"visible\":true,\"placement\":\"sidebar\"},{\"id\":\"resource-library\",\"side\":\"front\",\"label\":\"个人文件\",\"icon\":\"plug\",\"iconMode\":\"original\",\"group\":\"front:workspace\",\"visible\":true,\"placement\":\"sidebar\"},{\"id\":\"bot\",\"side\":\"front\",\"label\":\"自开发 Bot\",\"icon\":\"plug\",\"iconMode\":\"original\",\"group\":\"front:workspace\",\"visible\":true,\"placement\":\"sidebar\"},{\"id\":\"access\",\"side\":\"front\",\"label\":\"平台接入\",\"icon\":\"plug\",\"iconMode\":\"original\",\"group\":\"front:platform\",\"visible\":true,\"placement\":\"sidebar\"},{\"id\":\"governance\",\"side\":\"front\",\"label\":\"插件治理\",\"icon\":\"plug\",\"iconMode\":\"original\",\"group\":\"front:platform\",\"visible\":true,\"placement\":\"sidebar\"},{\"id\":\"permissions\",\"side\":\"front\",\"label\":\"权限管理\",\"icon\":\"plug\",\"iconMode\":\"original\",\"group\":\"front:platform\",\"visible\":true,\"placement\":\"sidebar\"},{\"id\":\"models\",\"side\":\"front\",\"label\":\"模型接入\",\"icon\":\"plug\",\"iconMode\":\"original\",\"group\":\"front:platform\",\"visible\":true,\"placement\":\"sidebar\"},{\"id\":\"backup\",\"side\":\"front\",\"label\":\"备份\",\"icon\":\"plug\",\"iconMode\":\"original\",\"group\":\"front:platform\",\"visible\":true,\"placement\":\"sidebar\"}],\"groups\":[{\"id\":\"front:workspace\",\"label\":\"开发工作区\",\"side\":\"front\"},{\"id\":\"front:platform\",\"label\":\"平台管理\",\"side\":\"front\"}],\"frontDefault\":\"fde-task-management\",\"adminDefault\":\"\",\"showSwitch\":false,\"rememberDays\":7,\"chat\":{\"width\":270,\"rowHeight\":36,\"textLeft\":6,\"indent\":12,\"lines\":1,\"fontSize\":13,\"height\":0,\"recentHeight\":0,\"hoverSpeed\":28,\"projectLimit\":3,\"projectChatLimit\":2,\"recentLimit\":3,\"moduleOrder\":[\"new\",\"search\",\"projects\",\"recent\",\"archive\"],\"projectLabel\":\"会话项目\",\"recentLabel\":\"最近会话\",\"showNew\":true,\"search\":true,\"projects\":true,\"recent\":false,\"more\":true,\"archive\":false,\"titles\":true,\"time\":true,\"counts\":false,\"emptyProjects\":true,\"projectOpen\":true,\"nested\":true,\"sortRecent\":true,\"newText\":true,\"chatFirst\":true,\"separator\":true,\"unreadState\":true,\"thinkingState\":true,\"hoverScroll\":true,\"initialCollapsed\":false,\"showConversationIcon\":false,\"pinnedMark\":true,\"context_actions\":{\"conversation\":{\"enabled\":[\"pin\",\"rename\",\"share\",\"unread\",\"fork\",\"move\",\"archive\",\"delete\",\"purge\"],\"order\":[\"pin\",\"rename\",\"share\",\"unread\",\"fork\",\"move\",\"archive\",\"delete\",\"purge\"]},\"project\":{\"enabled\":[\"expand\",\"new\",\"rename\",\"all\",\"delete\",\"purge\"],\"order\":[\"expand\",\"new\",\"rename\",\"all\",\"delete\",\"purge\"]}}},\"nav\":{\"front\":{\"width\":270,\"padX\":6,\"padY\":0,\"rowX\":10,\"rowY\":6,\"rowGap\":1,\"groupGap\":0,\"iconGap\":8,\"headerX\":8,\"headerY\":6,\"footerX\":10,\"footerY\":10,\"allowCollapse\":true,\"collapsedMenus\":true,\"initialCollapsed\":false,\"collapsedNew\":true},\"admin\":{\"width\":260,\"collapsedWidth\":80,\"padX\":6,\"padY\":0,\"rowX\":10,\"rowY\":6,\"rowGap\":1,\"groupGap\":0,\"iconGap\":8,\"headerX\":8,\"headerY\":6,\"footerX\":10,\"footerY\":10,\"allowCollapse\":true,\"collapsedMenus\":true,\"initialCollapsed\":false}},\"bottom\":{\"front\":{\"size\":20,\"rows\":1,\"limit\":5},\"admin\":{\"size\":20,\"rows\":1,\"limit\":5}},\"list\":{\"showRecent\":true,\"showUngrouped\":true,\"showArchived\":true,\"showUnread\":true,\"showPinned\":true},\"footerLayout\":\"compact\"}"
+        }
+      }
+    }
+  },
+  "technical_layer": "platform_security",
+  "explanation": {
+    "problem": "管理菜单、默认登录页和侧栏展示，让入口与本人权限保持一致。",
+    "input": "可信页面目录、当前租户配置、菜单编辑或恢复操作。",
+    "steps": [
+      "从公开目录取得当前有效页面及权限要求",
+      "按现有配置计算菜单可见性、顺序和默认入口",
+      "管理员保存时核对修订并通过同一配置服务持久化",
+      "刷新后读取有效菜单，过滤已取消入口"
+    ],
+    "output": "可用菜单、默认入口及配置保存回执。",
+    "dependencies": "依赖宿主公开导航目录、可信身份和租户配置；用户读菜单，管理员显式修改。",
+    "model_usage": "菜单配置与投影不调用大模型。",
+    "limits": "隐藏菜单不等于撤销权限；恢复菜单不恢复已取消资源页和会话列表直达入口，也不扩大页面权限。",
+    "source": "菜单管理设计说明·现行契约与导航刷新"
+  }
+}

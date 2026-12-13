@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "namespace": "platform-navigation",
+  "locale": "pt-BR",
+  "resource_version": "navigation.r1",
+  "messages": {
+    "nav.chat": "Conversa",
+    "nav.cap": "Gerenciamento de conversas",
+    "nav.lib": "Espaço pessoal",
+    "nav.set": "Configurações",
+    "nav.ops": "Dados de uso",
+    "nav.tenant": "Gerenciamento de tenants",
+    "nav.user": "Usuários e permissões",
+    "nav.host": "Gestão de recursos e plugins",
+    "nav.pub": "Publicações",
+    "nav.cfg": "Configuração do sistema",
+    "plugin.label": "Catálogo de navegação da plataforma",
+    "plugin.description": "Fornece o catálogo atual de páginas autorizadas por meio de um processo fixo gerenciado."
+  }
+}

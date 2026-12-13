@@ -1,0 +1,41 @@
+import {createPlatformDictionary} from './dictionary.mjs'
+export const FORMAL_CONFIG_BASE=Object.freeze({
+  "ui.identity": "账号或权限已变化，请重新进入。",
+  "ui.loading": "正在读取正式资源配置…",
+  "ui.empty": "尚未建立正式资源配置。",
+  "ui.create": "建立配置草稿",
+  "ui.creating": "正在建立…",
+  "confirm.message": "仅建立待发布资源，发布后才生效。",
+  "confirm.action": "建立草稿",
+  "ui.initial": "当前只有待发布配置，尚未正式生效。",
+  "ui.formal": "当前配置来自正式资源版本。",
+  "ui.archived": "归档",
+  "ui.live": "未归档",
+  "reason.source_unreadable": "正式资源配置暂不可读取，请重新进入后重试。",
+  "reason.invalid_source": "插件声明来源无效。",
+  "reason.ambiguous_declaration": "插件声明不唯一。",
+  "reason.invalid_declaration": "正式配置声明无效。",
+  "reason.version_mismatch": "声明与当前插件版本不一致。",
+  "reason.invalid_fields": "正式配置字段或权限声明无效，无法编辑。",
+  "reason.invalid_resources": "资源来源无效。",
+  "reason.multiple_resources": "存在多个资源，请先在原资源维护中核对。",
+  "reason.archived_resources": "存在归档资源，请先在原资源维护中处理。",
+  "reason.invalid_version": "资源版本结构不确定，请先在原资源维护中核对。",
+  "reason.create_failed": "建立草稿失败，请重新进入并核对资源；不会自动重试。",
+  "reason.boolean_invalid": "请核对布尔配置，输入已保留。",
+  "reason.number_empty": "数值配置不能为空。",
+  "reason.number_invalid": "数值配置无效。",
+  "reason.structure_invalid": "结构配置无效。"
+});
+export const registerFormalConfig=createPlatformDictionary({namespace:'platform.formal-config',generation:'formal-config-v1',base:FORMAL_CONFIG_BASE,loaders:{
+"en":()=>import('./formal-config-locales/en.mjs').then(module=>module.default),
+"zh-Hant":()=>import('./formal-config-locales/zh-Hant.mjs').then(module=>module.default),
+"es":()=>import('./formal-config-locales/es.mjs').then(module=>module.default),
+"fr":()=>import('./formal-config-locales/fr.mjs').then(module=>module.default),
+"de":()=>import('./formal-config-locales/de.mjs').then(module=>module.default),
+"pt-BR":()=>import('./formal-config-locales/pt-BR.mjs').then(module=>module.default),
+"ja":()=>import('./formal-config-locales/ja.mjs').then(module=>module.default),
+"ru":()=>import('./formal-config-locales/ru.mjs').then(module=>module.default),
+"ar":()=>import('./formal-config-locales/ar.mjs').then(module=>module.default),
+"ko":()=>import('./formal-config-locales/ko.mjs').then(module=>module.default)
+}});

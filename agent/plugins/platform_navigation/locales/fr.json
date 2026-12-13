@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "namespace": "platform-navigation",
+  "locale": "fr",
+  "resource_version": "navigation.r1",
+  "messages": {
+    "nav.chat": "Conversation",
+    "nav.cap": "Gestion des conversations",
+    "nav.lib": "Espace personnel",
+    "nav.set": "Paramètres",
+    "nav.ops": "Données d’utilisation",
+    "nav.tenant": "Gestion des tenants",
+    "nav.user": "Utilisateurs et autorisations",
+    "nav.host": "Gestion des capacités et des plug-ins",
+    "nav.pub": "Publications",
+    "nav.cfg": "Configuration système",
+    "plugin.label": "Catalogue de navigation de la plateforme",
+    "plugin.description": "Fournit le catalogue actuel des pages autorisées au moyen d’un processus fixe géré."
+  }
+}

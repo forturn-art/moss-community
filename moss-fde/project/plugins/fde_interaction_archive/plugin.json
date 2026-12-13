@@ -1,0 +1,142 @@
+{
+  "name": "交互档案台",
+  "label": "交互档案台",
+  "plugin_type": "fde-interaction-archive",
+  "version": "0.2.1",
+  "description": "按授权读取匿名交互摘要，保存复盘批次、结论、贡献与处理回执。",
+  "category": "FDE工具",
+  "icon": "archive",
+  "hosting": {
+    "api_version": 1,
+    "entrypoint": "fde_interaction_archive:create_plugin",
+    "python_path": ".",
+    "dependencies": [],
+    "default_enabled": true,
+    "kind": "system",
+    "host_instance_scope": "platform",
+    "interface": {
+      "mode": "invoke"
+    },
+    "data_scope": [
+      "tenant"
+    ],
+    "singleton": true,
+    "version_policy": "single_active",
+    "required_permissions": [
+      "task:manage"
+    ],
+    "authorization": {
+      "direct_plugin": "declared_permissions"
+    },
+    "ui": {
+      "module": "ui/admin.js",
+      "admin": "mountInteractionArchive",
+      "asset_files": [
+        "admin.js",
+        "admin.css"
+      ]
+    },
+    "navigation": {
+      "admin": {
+        "id": "fde-interaction-archive",
+        "label": "交互档案台",
+        "icon": "archive",
+        "required_permissions": [
+          "task:manage"
+        ]
+      }
+    },
+    "governance": {
+      "callable_by_session": false,
+      "standalone": true,
+      "show_to_user": false,
+      "has_front": false,
+      "has_admin": true,
+      "default_enabled": true
+    },
+    "public_interfaces": {
+      "provides": [
+        "fde.interaction.archive.invoke.v1"
+      ],
+      "consumes": ["platform.identity.current.v1"]
+    },
+    "execution": {
+      "mode": "process",
+      "max_result_bytes": 1048576
+    }
+  },
+  "client_access": {
+    "enabled": true,
+    "label": "交互档案台",
+    "client_only": true,
+    "require_conversation": true,
+    "delegated": true,
+    "permissions": [
+      "task:manage"
+    ],
+    "trusted_sources": [
+      "fde-platform"
+    ],
+    "allowed_actions": [
+      "contract",
+      "stations.list",
+      "records.list",
+      "records.get",
+      "records.content",
+      "records.content.ack",
+      "scope.list",
+      "scope.save",
+      "batch.list",
+      "batch.get",
+      "batch.claim",
+      "batch.claim_due",
+      "batch.receive",
+      "batch.process",
+      "copy.ack",
+      "receipts.list",
+      "conclusion.save",
+      "conclusion.get",
+      "conclusion.list",
+      "contribution.propose",
+      "contribution.review",
+      "contribution.list",
+      "review.report",
+      "review.followup",
+      "cleanup.preview",
+      "cleanup.execute",
+      "archive.export",
+      "source.pairing",
+      "source.ingest",
+      "source.content.put",
+      "source.identity.pending",
+      "source.identity.answer",
+      "source.withdraw",
+      "outbox.list",
+      "outbox.ack"
+    ],
+    "required_actions": [
+      "batch.claim",
+      "batch.claim_due",
+      "batch.receive",
+      "batch.process",
+      "copy.ack",
+      "conclusion.save",
+      "contribution.propose",
+      "source.pairing",
+      "source.ingest",
+      "source.content.put",
+      "source.identity.pending",
+      "source.identity.answer",
+      "source.withdraw",
+      "outbox.list",
+      "outbox.ack"
+    ],
+    "admin_actions": [
+      "source.binding.get",
+      "source.binding.set",
+      "contribution.review",
+      "cleanup.preview",
+      "cleanup.execute"
+    ]
+  }
+}

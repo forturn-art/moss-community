@@ -1,0 +1,18 @@
+/* One compact mode dropdown, shared by desktop and mobile. */
+.execution-mode-selector { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; max-width: 100%; }
+.execution-mode-label { display: inline-flex; align-items: center; gap: 8px; min-width: 0; max-width: 100%; font-size: 12px; color: var(--ink-2); }
+.execution-mode-label > span { flex-shrink: 0; }
+.execution-mode-select { width: 154px; max-width: 100%; min-width: 0; min-height: 32px; padding: 5px 28px 5px 10px; font-size: 12px; }
+.execution-mode-select:disabled { opacity: .55; cursor: default; }
+.execution-mode-select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.execution-mode-unavailable { font-size: 12px; color: var(--ink-2); }
+.execution-mode-error { flex-basis: 100%; font-size: 12px; color: var(--danger); }
+.execution-mode-receipt { font-size: 12px; color: var(--ink-2); margin-top: 6px; }
+.chat-view > .execution-mode-selector { margin-bottom: 8px; }
+@media (max-width: 600px) {
+  .execution-mode-select { min-height: 36px; }
+  .execution-mode-config-row { align-items: flex-start; }
+  .execution-mode-config-actions { flex-direction: column; }
+}
+.execution-mode-config-row{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border)}.execution-mode-config-row p{margin:4px 0;font-size:13px;color:var(--ink-2)}.execution-mode-config-row small{font-size:12px;color:var(--ink-3)}.execution-mode-config-actions{display:flex;gap:10px;align-items:center;flex-shrink:0}
+.execution-mode-config .switch{padding:0;border:0;background:transparent}.execution-mode-config .switch[aria-checked=true] span{background:var(--accent)}.execution-mode-config .switch[aria-checked=true] span::before{transform:translateX(14px)}.execution-mode-config .switch:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:12px}.execution-mode-config .switch:disabled{opacity:.55}

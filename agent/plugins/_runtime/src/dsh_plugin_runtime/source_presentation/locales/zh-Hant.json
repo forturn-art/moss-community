@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "namespace": "dsh-runtime-catalog",
+  "locale": "zh-Hant",
+  "resource_version": "task291-public-source-r2",
+  "messages": {
+    "provider.label": "平台 SDK",
+    "source.platform-sdk.platform.plugin.config.v1.name": "讀取正式外掛設定",
+    "source.platform-sdk.platform.plugin.config.v1.summary": "宿主將已發佈且本人獲權的設定交給外掛執行，pending草稿不供業務使用。",
+    "source.platform-sdk.platform.plugin.config.v1.details.input": "宿主服務plugin_config(plugin_id, trusted_principal)；外掛透過公開hosting設定接收config，不自行讀取主程式資料庫。",
+    "source.platform-sdk.platform.plugin.config.v1.details.output": "本次執行獲准的正式設定物件；沒有正式可用設定時沿用提供方既有的缺失語意，不將草稿當作正式設定。",
+    "source.platform-sdk.platform.plugin.config.v1.details.permissions": "身分由宿主提供，設定按本人權限及作用域篩選。宣告取用platform.plugin.config.v1不會自動授予管理員或跨租戶權限。",
+    "source.platform-sdk.platform.plugin.config.v1.details.failure": "未授權、資源缺失、設定無效及外掛停用依提供方回傳處理；儲存成功不等於已發佈或下一次呼叫已生效。",
+    "source.platform-sdk.runtime.office.inspect.v1.name": "Office有限讀取",
+    "source.platform-sdk.runtime.office.inspect.v1.summary": "按限定範圍讀取獲權Word和Excel，保留截斷與原件版本資訊。",
+    "source.platform-sdk.runtime.office.inspect.v1.details.input": "檔名filename、獲權檔案位元組raw、options；不接受本機路徑。Word使用offset/limit，Excel使用sheet/range；預設範圍有限，不等於已讀取全文。",
+    "source.platform-sdk.runtime.office.inspect.v1.details.output": "Word回傳段落、表格和truncated；Excel回傳限定儲存格及原件SHA。宣告列數不是已核驗的總列數，公式快取不證明結果為最新。",
+    "source.platform-sdk.runtime.office.inspect.v1.details.permissions": "這是套件內讀取函式；呼叫外掛須先透過平台檔案介面取得獲權位元組，並宣告取用runtime.office.inspect.v1。不得直接存取他人路徑。",
+    "source.platform-sdk.runtime.office.inspect.v1.details.failure": "超過大小或展開限制、無效XML、非docx/xlsx或原件SHA變更時明確失敗；讀取截斷須繼續按範圍讀取，不當作全量完成。",
+    "alias.pluginSettings": "插件設定儲存",
+    "alias.filesAccess": "可信檔案存取",
+    "alias.officeReader": "Office分段讀取"
+  }
+}

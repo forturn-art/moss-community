@@ -1,0 +1,82 @@
+{
+  "name": "安全与审计",
+  "label": "安全与审计",
+  "technical_layer": "platform_security",
+  "plugin_type": "security-audit",
+  "kind": "action",
+  "version": "0.1.4",
+  "description": "独立 FDE 旁路审计记录、查询、归档与核验。",
+  "config_schema": {},
+  "client_access": {
+    "admin_max_request_bytes": 9437184
+  },
+  "development_sources": {
+    "schema_version": 1,
+    "sources": []
+  },
+  "hosting": {
+    "api_version": 1,
+    "entrypoint": "security_audit.main:create_plugin",
+    "python_path": "src",
+    "dependencies": [],
+    "default_enabled": true,
+    "host_instance_scope": "platform",
+    "kind": "action",
+    "interface": {
+      "mode": "invoke"
+    },
+    "data_scope": [
+      "tenant"
+    ],
+    "singleton": true,
+    "version_policy": "single_active",
+    "required_permissions": [
+      "platform:admin"
+    ],
+    "authorization": {
+      "direct_plugin": "asset_grant_when_registered",
+      "registered_resource": "asset_grant"
+    },
+    "governance": {
+      "callable_by_session": false,
+      "standalone": false,
+      "show_to_user": false,
+      "has_front": false,
+      "has_admin": true,
+      "default_enabled": true
+    },
+    "execution": {
+      "mode": "process",
+      "runtime_version": "0.3.7",
+      "timeout_seconds": 30
+    },
+    "public_interfaces": {
+      "provides": [
+        "security-audit.query.v1",
+        "security-audit.invoke.v1",
+        "security.audit.ingest.v1"
+      ],
+      "consumes": [
+        "platform.identity.current.v1"
+      ]
+    },
+    "navigation": {
+      "admin": {
+        "id": "security",
+        "label": "安全与审计",
+        "icon": "shield",
+        "required_any_permissions": [
+          "platform:admin"
+        ]
+      }
+    },
+    "ui": {
+      "module": "assets/admin.js",
+      "admin": "mountSecurityAudit",
+      "asset_files": [
+        "admin.js",
+        "admin.css"
+      ]
+    }
+  }
+}

@@ -1,0 +1,11 @@
+.copyable-block { position: relative; min-width: 0; max-width: 100%; }
+.copyable-block > pre { box-sizing: border-box; max-width: 100%; min-height: 70px; padding-top: 46px !important; }
+.copyable-block-button { position: absolute; z-index: 1; top: 7px; right: 8px; min-width: 54px; min-height: 32px; padding: 4px 10px; border: 1px solid var(--border-soft, #d8dde3); border-radius: 6px; background: var(--surface-1, #fff); color: var(--ink-2, #374151); font: 12px/1.5 system-ui, sans-serif; cursor: pointer; opacity: 0; pointer-events: none; }
+.copyable-block:hover > .copyable-block-button, .copyable-block:focus-within > .copyable-block-button { opacity: 1; pointer-events: auto; }
+.copyable-block-button:focus-visible { outline: 2px solid var(--accent, #2563eb); outline-offset: 2px; }
+.copyable-block-status { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.copyable-block-error { display: block; margin: 4px 0 8px; color: var(--danger, #a32121); font: 12px/1.5 system-ui, sans-serif; }
+@media (hover: none), (pointer: coarse), (max-width: 640px) {
+  .copyable-block-button { opacity: 1; pointer-events: auto; min-height: 40px; }
+  .copyable-block > pre { padding-top: 54px !important; }
+}

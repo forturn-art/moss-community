@@ -1,0 +1,871 @@
+{
+  "schema_version": 1,
+  "namespace": "dsh-runtime-catalog",
+  "bindings": [
+    {
+      "record_id": "platform-sdk:backup.provider.v1",
+      "field_path": "details.provider",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_sdk_records.details.provider",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "provider.label",
+        "params": {},
+        "fallback": "平台 SDK"
+      }
+    },
+    {
+      "record_id": "platform-sdk:localization.context.v1",
+      "field_path": "details.provider",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_sdk_records.details.provider",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "provider.label",
+        "params": {},
+        "fallback": "平台 SDK"
+      }
+    },
+    {
+      "record_id": "platform-sdk:memory.contributions.v1",
+      "field_path": "details.provider",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_sdk_records.details.provider",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "provider.label",
+        "params": {},
+        "fallback": "平台 SDK"
+      }
+    },
+    {
+      "record_id": "platform-sdk:platform.audit.emit.v1",
+      "field_path": "details.provider",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_sdk_records.details.provider",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "provider.label",
+        "params": {},
+        "fallback": "平台 SDK"
+      }
+    },
+    {
+      "record_id": "platform-sdk:platform.audit.receipt.v2",
+      "field_path": "details.provider",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_sdk_records.details.provider",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "provider.label",
+        "params": {},
+        "fallback": "平台 SDK"
+      }
+    },
+    {
+      "record_id": "platform-sdk:platform.authority.receipt.v1",
+      "field_path": "details.provider",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_sdk_records.details.provider",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "provider.label",
+        "params": {},
+        "fallback": "平台 SDK"
+      }
+    },
+    {
+      "record_id": "platform-sdk:platform.backup.client.v1",
+      "field_path": "details.provider",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_sdk_records.details.provider",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "provider.label",
+        "params": {},
+        "fallback": "平台 SDK"
+      }
+    },
+    {
+      "record_id": "platform-sdk:platform.backup_crypto.v1",
+      "field_path": "details.provider",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_sdk_records.details.provider",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "provider.label",
+        "params": {},
+        "fallback": "平台 SDK"
+      }
+    },
+    {
+      "record_id": "platform-sdk:platform.browser.html.v1",
+      "field_path": "details.provider",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_sdk_records.details.provider",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "provider.label",
+        "params": {},
+        "fallback": "平台 SDK"
+      }
+    },
+    {
+      "record_id": "platform-sdk:platform.browser.v1",
+      "field_path": "details.provider",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_sdk_records.details.provider",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "provider.label",
+        "params": {},
+        "fallback": "平台 SDK"
+      }
+    },
+    {
+      "record_id": "platform-sdk:platform.calls.progress.v1",
+      "field_path": "details.provider",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_sdk_records.details.provider",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "provider.label",
+        "params": {},
+        "fallback": "平台 SDK"
+      }
+    },
+    {
+      "record_id": "platform-sdk:platform.calls.progress.v2",
+      "field_path": "details.provider",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_sdk_records.details.provider",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "provider.label",
+        "params": {},
+        "fallback": "平台 SDK"
+      }
+    },
+    {
+      "record_id": "platform-sdk:platform.calls.progress.v3",
+      "field_path": "details.provider",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_sdk_records.details.provider",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "provider.label",
+        "params": {},
+        "fallback": "平台 SDK"
+      }
+    },
+    {
+      "record_id": "platform-sdk:platform.config.supply.v1",
+      "field_path": "details.provider",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_sdk_records.details.provider",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "provider.label",
+        "params": {},
+        "fallback": "平台 SDK"
+      }
+    },
+    {
+      "record_id": "platform-sdk:platform.conversation.evidence.v1",
+      "field_path": "details.provider",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_sdk_records.details.provider",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "provider.label",
+        "params": {},
+        "fallback": "平台 SDK"
+      }
+    },
+    {
+      "record_id": "platform-sdk:platform.credentials.v1",
+      "field_path": "details.provider",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_sdk_records.details.provider",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "provider.label",
+        "params": {},
+        "fallback": "平台 SDK"
+      }
+    },
+    {
+      "record_id": "platform-sdk:platform.database.management.v1",
+      "field_path": "details.provider",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_sdk_records.details.provider",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "provider.label",
+        "params": {},
+        "fallback": "平台 SDK"
+      }
+    },
+    {
+      "record_id": "platform-sdk:platform.development.feedback.v1",
+      "field_path": "details.provider",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_sdk_records.details.provider",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "provider.label",
+        "params": {},
+        "fallback": "平台 SDK"
+      }
+    },
+    {
+      "record_id": "platform-sdk:platform.development.sources.v1",
+      "field_path": "details.provider",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_sdk_records.details.provider",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "provider.label",
+        "params": {},
+        "fallback": "平台 SDK"
+      }
+    },
+    {
+      "record_id": "platform-sdk:platform.files.access.v1",
+      "field_path": "details.provider",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_sdk_records.details.provider",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "provider.label",
+        "params": {},
+        "fallback": "平台 SDK"
+      }
+    },
+    {
+      "record_id": "platform-sdk:platform.files.cache.v1",
+      "field_path": "details.provider",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_sdk_records.details.provider",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "provider.label",
+        "params": {},
+        "fallback": "平台 SDK"
+      }
+    },
+    {
+      "record_id": "platform-sdk:platform.files.library.v1",
+      "field_path": "details.provider",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_sdk_records.details.provider",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "provider.label",
+        "params": {},
+        "fallback": "平台 SDK"
+      }
+    },
+    {
+      "record_id": "platform-sdk:platform.files.preprocess.v1",
+      "field_path": "details.provider",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_sdk_records.details.provider",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "provider.label",
+        "params": {},
+        "fallback": "平台 SDK"
+      }
+    },
+    {
+      "record_id": "platform-sdk:platform.files.share.v1",
+      "field_path": "details.provider",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_sdk_records.details.provider",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "provider.label",
+        "params": {},
+        "fallback": "平台 SDK"
+      }
+    },
+    {
+      "record_id": "platform-sdk:platform.files.source.v1",
+      "field_path": "details.provider",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_sdk_records.details.provider",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "provider.label",
+        "params": {},
+        "fallback": "平台 SDK"
+      }
+    },
+    {
+      "record_id": "platform-sdk:platform.files.upload.v1",
+      "field_path": "details.provider",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_sdk_records.details.provider",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "provider.label",
+        "params": {},
+        "fallback": "平台 SDK"
+      }
+    },
+    {
+      "record_id": "platform-sdk:platform.identity.current.v1",
+      "field_path": "details.provider",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_sdk_records.details.provider",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "provider.label",
+        "params": {},
+        "fallback": "平台 SDK"
+      }
+    },
+    {
+      "record_id": "platform-sdk:platform.identity.directory.v1",
+      "field_path": "details.provider",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_sdk_records.details.provider",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "provider.label",
+        "params": {},
+        "fallback": "平台 SDK"
+      }
+    },
+    {
+      "record_id": "platform-sdk:platform.identity.v1",
+      "field_path": "details.provider",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_sdk_records.details.provider",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "provider.label",
+        "params": {},
+        "fallback": "平台 SDK"
+      }
+    },
+    {
+      "record_id": "platform-sdk:platform.library.assets.v1",
+      "field_path": "details.provider",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_sdk_records.details.provider",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "provider.label",
+        "params": {},
+        "fallback": "平台 SDK"
+      }
+    },
+    {
+      "record_id": "platform-sdk:platform.library.datasets.v1",
+      "field_path": "details.provider",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_sdk_records.details.provider",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "provider.label",
+        "params": {},
+        "fallback": "平台 SDK"
+      }
+    },
+    {
+      "record_id": "platform-sdk:platform.memory.source_access.v1",
+      "field_path": "details.provider",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_sdk_records.details.provider",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "provider.label",
+        "params": {},
+        "fallback": "平台 SDK"
+      }
+    },
+    {
+      "record_id": "platform-sdk:platform.models.complete.v1",
+      "field_path": "details.provider",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_sdk_records.details.provider",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "provider.label",
+        "params": {},
+        "fallback": "平台 SDK"
+      }
+    },
+    {
+      "record_id": "platform-sdk:platform.models.embed.v1",
+      "field_path": "details.provider",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_sdk_records.details.provider",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "provider.label",
+        "params": {},
+        "fallback": "平台 SDK"
+      }
+    },
+    {
+      "record_id": "platform-sdk:platform.navigation.catalog.v1",
+      "field_path": "details.provider",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_sdk_records.details.provider",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "provider.label",
+        "params": {},
+        "fallback": "平台 SDK"
+      }
+    },
+    {
+      "record_id": "platform-sdk:platform.outputs.v1",
+      "field_path": "details.provider",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_sdk_records.details.provider",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "provider.label",
+        "params": {},
+        "fallback": "平台 SDK"
+      }
+    },
+    {
+      "record_id": "platform-sdk:platform.plugin.access.v1",
+      "field_path": "details.provider",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_sdk_records.details.provider",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "provider.label",
+        "params": {},
+        "fallback": "平台 SDK"
+      }
+    },
+    {
+      "record_id": "platform-sdk:platform.plugin.config.v1",
+      "field_path": "name",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/public_services.py",
+      "source_point": "STANDARD_USAGE.platform.plugin.config.v1.name",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "source.platform-sdk.platform.plugin.config.v1.name",
+        "params": {},
+        "fallback": "读取正式插件配置"
+      }
+    },
+    {
+      "record_id": "platform-sdk:platform.plugin.config.v1",
+      "field_path": "summary",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/public_services.py",
+      "source_point": "STANDARD_USAGE.platform.plugin.config.v1.summary",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "source.platform-sdk.platform.plugin.config.v1.summary",
+        "params": {},
+        "fallback": "宿主把已发布且本人获权的配置交给插件执行，pending草稿不供业务使用。"
+      }
+    },
+    {
+      "record_id": "platform-sdk:platform.plugin.config.v1",
+      "field_path": "details.provider",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_sdk_records.details.provider",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "provider.label",
+        "params": {},
+        "fallback": "平台 SDK"
+      }
+    },
+    {
+      "record_id": "platform-sdk:platform.plugin.config.v1",
+      "field_path": "details.input",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/public_services.py",
+      "source_point": "STANDARD_USAGE.platform.plugin.config.v1.input",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "source.platform-sdk.platform.plugin.config.v1.details.input",
+        "params": {},
+        "fallback": "宿主服务plugin_config(plugin_id, trusted_principal)；插件通过公开hosting配置接收config，不自行读取主程序数据库。"
+      }
+    },
+    {
+      "record_id": "platform-sdk:platform.plugin.config.v1",
+      "field_path": "details.output",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/public_services.py",
+      "source_point": "STANDARD_USAGE.platform.plugin.config.v1.output",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "source.platform-sdk.platform.plugin.config.v1.details.output",
+        "params": {},
+        "fallback": "本次执行获准的正式配置对象；没有正式可用配置时沿提供方既有缺失语义，不把草稿当正式配置。"
+      }
+    },
+    {
+      "record_id": "platform-sdk:platform.plugin.config.v1",
+      "field_path": "details.permissions",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/public_services.py",
+      "source_point": "STANDARD_USAGE.platform.plugin.config.v1.permissions",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "source.platform-sdk.platform.plugin.config.v1.details.permissions",
+        "params": {},
+        "fallback": "身份由宿主提供，配置按本人权限及作用域筛选。声明消费platform.plugin.config.v1不自动赋予管理员或跨租户权限。"
+      }
+    },
+    {
+      "record_id": "platform-sdk:platform.plugin.config.v1",
+      "field_path": "details.failure",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/public_services.py",
+      "source_point": "STANDARD_USAGE.platform.plugin.config.v1.failure",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "source.platform-sdk.platform.plugin.config.v1.details.failure",
+        "params": {},
+        "fallback": "未授权、资源缺失、配置无效及插件停用按提供方返回处理；保存成功不等于发布和下一次调用已生效。"
+      }
+    },
+    {
+      "record_id": "platform-sdk:platform.plugin.settings.v1",
+      "field_path": "details.provider",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_sdk_records.details.provider",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "provider.label",
+        "params": {},
+        "fallback": "平台 SDK"
+      }
+    },
+    {
+      "record_id": "platform-sdk:platform.plugins.invoke.v1",
+      "field_path": "details.provider",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_sdk_records.details.provider",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "provider.label",
+        "params": {},
+        "fallback": "平台 SDK"
+      }
+    },
+    {
+      "record_id": "platform-sdk:platform.processes.fixed.v1",
+      "field_path": "details.provider",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_sdk_records.details.provider",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "provider.label",
+        "params": {},
+        "fallback": "平台 SDK"
+      }
+    },
+    {
+      "record_id": "platform-sdk:platform.record.v1",
+      "field_path": "details.provider",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_sdk_records.details.provider",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "provider.label",
+        "params": {},
+        "fallback": "平台 SDK"
+      }
+    },
+    {
+      "record_id": "platform-sdk:platform.record_backup.v1",
+      "field_path": "details.provider",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_sdk_records.details.provider",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "provider.label",
+        "params": {},
+        "fallback": "平台 SDK"
+      }
+    },
+    {
+      "record_id": "platform-sdk:platform.resources.context.v1",
+      "field_path": "details.provider",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_sdk_records.details.provider",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "provider.label",
+        "params": {},
+        "fallback": "平台 SDK"
+      }
+    },
+    {
+      "record_id": "platform-sdk:platform.resources.share.v1",
+      "field_path": "details.provider",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_sdk_records.details.provider",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "provider.label",
+        "params": {},
+        "fallback": "平台 SDK"
+      }
+    },
+    {
+      "record_id": "platform-sdk:platform.sql.execute.v1",
+      "field_path": "details.provider",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_sdk_records.details.provider",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "provider.label",
+        "params": {},
+        "fallback": "平台 SDK"
+      }
+    },
+    {
+      "record_id": "platform-sdk:platform.storage.budget.v1",
+      "field_path": "details.provider",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_sdk_records.details.provider",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "provider.label",
+        "params": {},
+        "fallback": "平台 SDK"
+      }
+    },
+    {
+      "record_id": "platform-sdk:platform.tasks.background.v1",
+      "field_path": "details.provider",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_sdk_records.details.provider",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "provider.label",
+        "params": {},
+        "fallback": "平台 SDK"
+      }
+    },
+    {
+      "record_id": "platform-sdk:platform.tasks.dialogue.v1",
+      "field_path": "details.provider",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_sdk_records.details.provider",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "provider.label",
+        "params": {},
+        "fallback": "平台 SDK"
+      }
+    },
+    {
+      "record_id": "platform-sdk:platform.testing.dialogue.v1",
+      "field_path": "details.provider",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_sdk_records.details.provider",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "provider.label",
+        "params": {},
+        "fallback": "平台 SDK"
+      }
+    },
+    {
+      "record_id": "platform-sdk:platform.workbench.slot.v1",
+      "field_path": "details.provider",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_sdk_records.details.provider",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "provider.label",
+        "params": {},
+        "fallback": "平台 SDK"
+      }
+    },
+    {
+      "record_id": "platform-sdk:runtime.office.inspect.v1",
+      "field_path": "name",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/public_services.py",
+      "source_point": "STANDARD_USAGE.runtime.office.inspect.v1.name",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "source.platform-sdk.runtime.office.inspect.v1.name",
+        "params": {},
+        "fallback": "Office有限读取"
+      }
+    },
+    {
+      "record_id": "platform-sdk:runtime.office.inspect.v1",
+      "field_path": "summary",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/public_services.py",
+      "source_point": "STANDARD_USAGE.runtime.office.inspect.v1.summary",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "source.platform-sdk.runtime.office.inspect.v1.summary",
+        "params": {},
+        "fallback": "按限定范围读取获权Word和Excel，保留截断与原件版本信息。"
+      }
+    },
+    {
+      "record_id": "platform-sdk:runtime.office.inspect.v1",
+      "field_path": "details.provider",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_sdk_records.details.provider",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "provider.label",
+        "params": {},
+        "fallback": "平台 SDK"
+      }
+    },
+    {
+      "record_id": "platform-sdk:runtime.office.inspect.v1",
+      "field_path": "details.input",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/public_services.py",
+      "source_point": "STANDARD_USAGE.runtime.office.inspect.v1.input",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "source.platform-sdk.runtime.office.inspect.v1.details.input",
+        "params": {},
+        "fallback": "文件名filename、获权文件字节raw、options；不接收本机路径。Word使用offset/limit，Excel使用sheet/range；默认范围有限，不等于全文已读。"
+      }
+    },
+    {
+      "record_id": "platform-sdk:runtime.office.inspect.v1",
+      "field_path": "details.output",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/public_services.py",
+      "source_point": "STANDARD_USAGE.runtime.office.inspect.v1.output",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "source.platform-sdk.runtime.office.inspect.v1.details.output",
+        "params": {},
+        "fallback": "Word返回段落、表格和truncated；Excel返回限定单元格及原件SHA。声明行数不是核验总行数，公式缓存不证明结果最新。"
+      }
+    },
+    {
+      "record_id": "platform-sdk:runtime.office.inspect.v1",
+      "field_path": "details.permissions",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/public_services.py",
+      "source_point": "STANDARD_USAGE.runtime.office.inspect.v1.permissions",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "source.platform-sdk.runtime.office.inspect.v1.details.permissions",
+        "params": {},
+        "fallback": "这是包内读取函数；调用插件须先通过平台文件接口取得获权字节，并声明消费runtime.office.inspect.v1。不得直接访问他人路径。"
+      }
+    },
+    {
+      "record_id": "platform-sdk:runtime.office.inspect.v1",
+      "field_path": "details.failure",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/public_services.py",
+      "source_point": "STANDARD_USAGE.runtime.office.inspect.v1.failure",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "source.platform-sdk.runtime.office.inspect.v1.details.failure",
+        "params": {},
+        "fallback": "超过大小/展开限制、非法XML、非docx/xlsx或原件SHA变化明确失败；读取截断须继续按范围读取，不当作全量完成。"
+      }
+    },
+    {
+      "record_id": "platform-sdk:runtime.sqlite.local.v1",
+      "field_path": "details.provider",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_sdk_records.details.provider",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "provider.label",
+        "params": {},
+        "fallback": "平台 SDK"
+      }
+    },
+    {
+      "record_id": "service:plugin-settings",
+      "field_path": "name",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_SERVICE_ALIASES.platform.plugin.settings.v1.name",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "alias.pluginSettings",
+        "params": {},
+        "fallback": "插件配置保存"
+      }
+    },
+    {
+      "record_id": "service:plugin-settings",
+      "field_path": "details.provider",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_sdk_alias_records.details.provider",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "provider.label",
+        "params": {},
+        "fallback": "平台 SDK"
+      }
+    },
+    {
+      "record_id": "service:files-access",
+      "field_path": "name",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_SERVICE_ALIASES.platform.files.access.v1.name",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "alias.filesAccess",
+        "params": {},
+        "fallback": "可信文件访问"
+      }
+    },
+    {
+      "record_id": "service:files-access",
+      "field_path": "details.provider",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_sdk_alias_records.details.provider",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "provider.label",
+        "params": {},
+        "fallback": "平台 SDK"
+      }
+    },
+    {
+      "record_id": "sdk:office-reader",
+      "field_path": "name",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_SERVICE_ALIASES.runtime.office.inspect.v1.name",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "alias.officeReader",
+        "params": {},
+        "fallback": "Office分段读取"
+      }
+    },
+    {
+      "record_id": "sdk:office-reader",
+      "field_path": "details.provider",
+      "source_reference": "plugins/_runtime/src/dsh_plugin_runtime/development_catalog.py",
+      "source_point": "_sdk_alias_records.details.provider",
+      "descriptor": {
+        "namespace": "dsh-runtime-catalog",
+        "key": "provider.label",
+        "params": {},
+        "fallback": "平台 SDK"
+      }
+    }
+  ],
+  "locales": {
+    "zh-Hans": "locales/zh-Hans.json",
+    "zh-Hant": "locales/zh-Hant.json",
+    "en": "locales/en.json",
+    "es": "locales/es.json",
+    "fr": "locales/fr.json",
+    "de": "locales/de.json",
+    "pt-BR": "locales/pt-BR.json",
+    "ja": "locales/ja.json",
+    "ru": "locales/ru.json",
+    "ar": "locales/ar.json",
+    "ko": "locales/ko.json"
+  }
+}

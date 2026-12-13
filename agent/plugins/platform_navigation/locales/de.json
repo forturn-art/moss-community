@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "namespace": "platform-navigation",
+  "locale": "de",
+  "resource_version": "navigation.r1",
+  "messages": {
+    "nav.chat": "Chat",
+    "nav.cap": "Gesprächsverwaltung",
+    "nav.lib": "Persönlicher Bereich",
+    "nav.set": "Einstellungen",
+    "nav.ops": "Nutzungsdaten",
+    "nav.tenant": "Mandantenverwaltung",
+    "nav.user": "Benutzer und Berechtigungen",
+    "nav.host": "Fähigkeiten und Plugins verwalten",
+    "nav.pub": "Veröffentlichungen",
+    "nav.cfg": "Systemkonfiguration",
+    "plugin.label": "Plattform-Navigationskatalog",
+    "plugin.description": "Stellt den aktuell autorisierten Seitenkatalog über einen verwalteten, dauerhaft laufenden Prozess bereit."
+  }
+}

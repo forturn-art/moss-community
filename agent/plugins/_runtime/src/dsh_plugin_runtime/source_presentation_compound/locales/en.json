@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "namespace": "dsh-runtime-catalog-compound",
+  "locale": "en",
+  "resource_version": "task291-public-compound-r1",
+  "messages": {
+    "consumer.note": "{{consumerName}} · source declaration in hosting.public_interfaces.consumes; runtime not verified"
+  }
+}

@@ -1,0 +1,12 @@
+.modal-box.r8-run-dialog{width:min(680px,calc(100vw - 32px))!important;max-width:calc(100vw - 32px)!important;max-height:calc(100dvh - 32px);outline:none}
+.r8-run-dialog .dlg-msg{font-size:13px!important;line-height:1.7!important}
+.r8-run-dialog textarea{box-sizing:border-box;width:100%;min-height:180px;max-height:320px;resize:vertical;font-family:ui-monospace,SFMono-Regular,monospace;font-size:13px;line-height:1.6;background:var(--card);color:var(--ink);border:1px solid var(--border);border-radius:8px;padding:10px}
+.r8-hint{display:block;font-size:12px;line-height:1.7;color:var(--ink-2);overflow-wrap:anywhere}
+.r8-status{font-size:14px;font-weight:500;margin:12px 0}
+.r8-results section{border:1px solid var(--border);border-radius:8px;margin:10px 0;overflow:hidden}
+.r8-results h4{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0;padding:10px 12px;font-size:13px;background:var(--sidebar-bg);overflow-wrap:anywhere}
+.r8-results small{font-weight:400;color:var(--ink-2)}
+.r8-results pre{margin:0;padding:12px;max-height:240px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.7}
+.r8-run-dialog .r8-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.r8-run-dialog .error-banner{overflow-wrap:anywhere}
+@media(max-width:480px){.modal-box.r8-run-dialog{padding:18px!important}.r8-run-dialog textarea{min-height:160px}.r8-run-dialog .btn{max-width:100%}}

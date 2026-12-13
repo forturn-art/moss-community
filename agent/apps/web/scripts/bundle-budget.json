@@ -1,0 +1,9 @@
+{
+  "_comment": "首页静态资源体积棘轮预算。只能下调，不得上调；下调后把新值写回本文件即可固化收益。修改需同时更新下方 updated_at/reason。",
+  "rawBytes": 356000,
+  "gzipBytes": 114000,
+  "cssRawBytes": 65000,
+  "cssGzipBytes": 14000,
+  "updated_at": "2026-11-09",
+  "reason": "拆出主界面样式后首屏 CSS 204.7KB→63.1KB（gzip 37.4→13.3），按实测锁棘轮；JS 待后续拆分 React 外壳再降"
+}

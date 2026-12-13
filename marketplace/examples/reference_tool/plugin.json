@@ -1,0 +1,46 @@
+{
+  "name": "文档统计参考工具",
+  "plugin_type": "market-document-check",
+  "version": "1.0.1",
+  "kind": "action",
+  "description": "市场验收参考：统计输入文本字数并返回结果，不访问文件或模型。",
+  "config_schema": {},
+  "hosting": {
+    "api_version": 1,
+    "entrypoint": "market_reference_tool:create_plugin",
+    "python_path": ".",
+    "dependencies": [],
+    "default_enabled": false,
+    "kind": "action",
+    "host_instance_scope": "platform",
+    "interface": {
+      "mode": "invoke"
+    },
+    "data_scope": [
+      "account"
+    ],
+    "singleton": true,
+    "version_policy": "single_active",
+    "required_permissions": [],
+    "authorization": {
+      "direct_plugin": "declared_permissions",
+      "registered_resource": "asset_grant"
+    },
+    "governance": {
+      "callable_by_session": false,
+      "standalone": true,
+      "show_to_user": true,
+      "has_front": false,
+      "has_admin": false,
+      "default_enabled": false
+    },
+    "public_interfaces": {
+      "provides": [],
+      "consumes": []
+    },
+    "execution": {
+      "mode": "process",
+      "runtime_version": "0.3.7"
+    }
+  }
+}

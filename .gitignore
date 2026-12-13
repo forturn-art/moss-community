@@ -1,0 +1,22 @@
+# Local deployments and build products
+**/.env
+**/.env.*
+**/.state/
+**/instance/
+**/.venv/
+**/node_modules/
+**/__pycache__/
+**/*.egg-info/
+.DS_Store
+*.sqlite*
+*.db
+*.db-wal
+*.db-shm
+*.dump
+*.pem
+*.key
+*.pth
+*.safetensors
+*.gguf
+*.onnx
+**/.dsh-runtime-artifacts/

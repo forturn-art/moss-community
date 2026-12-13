@@ -1,0 +1,49 @@
+{
+  "name": "platform-storage-policy",
+  "plugin_type": "platform-storage-policy",
+  "label": "存储配额规则",
+  "technical_layer": "platform_security",
+  "kind": "system",
+  "version": "0.1.0",
+  "description": "核对容量、文件数量与临时空间配额。",
+  "development_sources": {
+    "schema_version": 1,
+    "sources": []
+  },
+  "hosting": {
+    "api_version": 1,
+    "entrypoint": "main:create_rules",
+    "python_path": "src",
+    "dependencies": [],
+    "default_enabled": true,
+    "kind": "system",
+    "host_instance_scope": "platform",
+    "interface": {
+      "mode": "query"
+    },
+    "data_scope": [
+      "platform"
+    ],
+    "singleton": true,
+    "version_policy": "single_active",
+    "required_permissions": [],
+    "governance": {
+      "callable_by_session": false,
+      "standalone": false,
+      "show_to_user": false,
+      "has_front": false,
+      "has_admin": false,
+      "default_enabled": true
+    },
+    "execution": {
+      "mode": "process",
+      "runtime_version": "0.3.7"
+    },
+    "public_interfaces": {
+      "provides": [
+        "platform.rules.storage-policy.v1"
+      ],
+      "consumes": []
+    }
+  }
+}

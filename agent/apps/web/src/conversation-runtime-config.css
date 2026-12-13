@@ -1,0 +1,119 @@
+/* Composer-local model button; fixed list escapes composer overflow and stays within narrow viewports. */
+.composer-model-picker{display:inline-flex;align-items:center;min-width:0;flex-shrink:1;gap:4px}
+.composer-model-button{display:inline-flex;align-items:center;gap:6px;max-width:180px;min-width:0;min-height:32px;padding:4px 8px;color:var(--ink-2);font:inherit;font-size:12px;cursor:pointer}
+.composer-model-button>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.composer-model-picker>button.composer-model-button{appearance:none;border:0;border-radius:0;background:none;box-shadow:none}
+.composer-model-button:focus-visible,.composer-model-option:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.composer-model-button:disabled{opacity:.55;cursor:default}
+.composer-model-menu{position:fixed;z-index:1000;width:min(240px,calc(100vw - 24px));max-height:360px;overflow:auto;padding:6px;background:var(--card);border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow-sm);color:var(--ink)}
+.composer-model-menu[hidden]{display:none}
+.composer-model-option{display:block;width:100%;padding:8px 10px;text-align:left;border:0;border-radius:6px;background:transparent;color:inherit;font:inherit;font-size:13px;cursor:pointer}
+.composer-model-option:hover,.composer-model-option[aria-selected="true"]{background:var(--bg)}
+.composer-model-name{display:flex;align-items:center;justify-content:space-between;gap:8px;overflow-wrap:anywhere}
+@media(max-width:480px){.composer-model-button{max-width:120px;padding:4px 6px}}
+
+.composer:has(>.composer-model-picker)>.composer-input{min-width:0}
+.chat-welcome .composer-home:has(>.composer-model-picker){grid-template-columns:minmax(28px,1fr) minmax(0,auto) auto auto auto}
+.chat-welcome .composer-model-picker{grid-column:2;grid-row:2;align-self:center}
+.chat-welcome .composer-home:has(>.composer-model-picker)>.sz-ctx{grid-column:3}
+.chat-welcome .composer-home:has(>.composer-model-picker)>.voice-btn{grid-column:4}
+.chat-welcome .composer-home:has(>.composer-model-picker)>.send-btn{grid-column:5}
+.chat-view.chat-professional.chat-welcome .composer-model-picker{grid-row:2}
+/* Mode spans the full welcome composer; it must not widen the attachment column. */
+.chat-welcome .composer-home>.execution-mode-selector{grid-column:1 / -1;grid-row:3}
+.chat-view.chat-professional.chat-welcome .composer-home>.execution-mode-selector{grid-row:4}
+
+@media(max-width:480px){
+ .chat-welcome .composer-home:has(>.composer-model-picker){column-gap:6px;grid-template-columns:minmax(28px,1fr) minmax(80px,auto) auto auto auto}
+ .chat-welcome .composer-model-button{max-width:110px}
+}
+
+/* System settings use the existing text-tab language; mounted panels retain local drafts. */
+.system-configuration{padding:24px 28px 40px;min-width:0;flex:1;overflow:auto;box-sizing:border-box}
+.system-configuration [hidden],.model-api-panel [hidden]{display:none!important}
+.system-configuration>.asset-heading{margin-bottom:18px}
+.system-configuration .configuration-tabs{margin:0 0 22px;gap:22px;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:thin}
+.system-configuration .configuration-tabs button{white-space:nowrap;font-size:13px;padding:10px 0;flex:none}
+.system-configuration>.configuration-tabs button{font-size:14px}
+.system-configuration .configuration-tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.system-configuration .model-api-panel{margin-top:0;box-shadow:none;padding:24px}
+.system-configuration .model-api-panel>.description{margin-bottom:20px;max-width:760px}
+.system-configuration .model-api-panel>.section-head{margin-bottom:8px}
+.system-configuration .model-api-panel .advanced{background:var(--card)}
+.system-configuration .model-api-panel .footer{margin-top:24px}
+@media(max-width:600px){.system-configuration{padding:60px 16px 32px}.system-configuration .model-api-panel{padding:18px 16px}.system-configuration .configuration-tabs{gap:20px;margin-bottom:18px}.system-configuration .model-api-panel .model-grid{grid-template-columns:minmax(0,1fr)}}
+
+
+.composer-model-status{max-width:84px;color:var(--ink-3);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.composer-model-picker:has(.composer-model-status){gap:4px}
+.composer-model-retry{padding:4px;border:0;background:transparent;color:var(--accent);font:inherit;font-size:12px;cursor:pointer}
+.composer-model-detail{margin:4px 6px 8px;font-size:12px;line-height:1.6;color:var(--ink-3)}
+@media(max-width:480px){.composer-model-picker:has(.composer-model-status) .composer-model-button{max-width:100px}.composer-model-status{max-width:100px}}
+
+/* Fixed professional context shares the attachment toolbar below the input. */
+.composer-leading-tools { display:flex; align-items:center; gap:6px; min-width:0; flex:1 1 0; }
+.professional-profile-marker { display:flex; align-items:center; min-width:0; }
+.professional-profile-marker span { display:inline-flex; align-items:center; padding:3px 8px; border-radius:6px; background:var(--accent-soft); color:var(--accent); font-size:12px; line-height:1.5; white-space:nowrap; max-width:100%; overflow:hidden; text-overflow:ellipsis; }
+.chat-view.chat-professional:not(.chat-welcome) .composer:not(.mobile-composer) { padding:6px 12px !important; row-gap:3px !important; margin-top:6px !important; }
+.chat-view.chat-professional:not(.chat-welcome) .composer:not(.mobile-composer)>.composer-input {
+  order:-1; flex:1 0 100% !important; width:100%; margin:0;
+  min-height:32px !important; max-height:calc(6lh + 8px) !important; line-height:24px !important; padding:4px 2px !important;
+}
+.chat-welcome .composer-leading-tools { grid-column:1; grid-row:2; align-self:center; }
+.mobile-app-shell .mobile-chat-body .chat-professional .mobile-composer-row { grid-template-rows:auto 44px; }
+/* Long mobile drafts use the filled row's 2px vertical padding on each side. */
+.mobile-app-shell .mobile-chat-body .chat-professional .mobile-composer-row>.composer-input { grid-column:1 / -1 !important; grid-row:1 !important; min-height:32px !important; max-height:calc(5lh + 4px) !important; }
+.mobile-app-shell .mobile-chat-body .chat-professional .mobile-composer-row>.mobile-voicebar { grid-column:1 / -1; grid-row:1; }
+.mobile-app-shell .mobile-chat-body .chat-professional .mobile-composer-row>.composer-leading-tools { grid-column:1 / 3; grid-row:2; }
+.mobile-app-shell .mobile-chat-body .chat-professional .mobile-composer-row>.voice-btn { grid-row:2 !important; grid-column:3 !important; }
+.mobile-app-shell .mobile-chat-body .chat-professional .mobile-composer-row>.send-btn { grid-row:2 !important; grid-column:4 !important; }
+
+/* Professional creation: two direct choices, no project form. */
+/* Ben 2026-11-09：专业对话下拉对齐「专业对话」按钮右缘、与按钮保持间距不遮挡下方列表，
+   行高与图标间距收紧，避免左突出 53px 的错位观感。 */
+/* Ben 2026-11-09：专业对话下拉改为「连体面板」——菜单吸附触发按钮下缘、上圆角收平、
+   按钮展开态隐去下边框，按钮与选项读作同一块 panel；选项行去掉卡片边框，图标按 profile 区分。 */
+.ui-sidebar .professional-actions{position:relative}
+.ui-sidebar .professional-actions .professional-new-chat-menu{top:calc(100% - 1px)!important;right:0!important;left:auto!important;width:100%!important;min-width:0!important;max-width:none!important;padding:4px!important;border-radius:0 0 8px 8px!important;border-top:0!important;box-shadow:0 10px 24px -6px rgba(16,24,40,.16)!important}
+.ui-sidebar .new-chat-entry .new-professional-chat[aria-expanded="true"]{border-radius:7px 7px 0 0!important;border-bottom-color:transparent!important;background:var(--card)!important;box-shadow:none!important}
+.ui-sidebar .professional-actions .professional-type-choice{min-height:30px!important;padding:0 10px!important;gap:8px!important;border-radius:5px!important;border:0!important;background:transparent!important;color:var(--ink-2)!important}
+.ui-sidebar .professional-actions .professional-type-icon{width:15px!important;height:15px!important;background:none!important;color:var(--ink-3)!important;flex:0 0 auto!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+.ui-sidebar .professional-actions .professional-type-icon svg{width:14px!important;height:14px!important}
+.ui-sidebar .professional-actions .professional-type-choice:hover .professional-type-icon{color:var(--ink)!important}
+.ui-sidebar .professional-actions .professional-type-choice>span:not(.professional-type-icon){font-size:12.5px!important;font-weight:400!important}
+/* 触发按钮的展开箭头：用 SVG 并垂直居中，避免文本字符基线偏移 */
+.ui-sidebar .new-chat-entry .professional-caret{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:10px!important;height:10px!important;flex:0 0 auto!important;margin-left:1px!important;transition:transform .15s}
+.ui-sidebar .new-chat-entry .new-professional-chat[aria-expanded="true"] .professional-caret{transform:rotate(180deg)}
+.ui-sidebar .professional-new-chat-menu .professional-type-choice,.professional-new-chat-menu-anchored .professional-type-choice,.mobile-new-conversation-sheet .professional-type-choice { display:flex; flex-direction:row; align-items:center; gap:10px; min-height:44px; padding:10px; border:0; border-radius:7px; width:100%; background:transparent; color:var(--ink); font:inherit; text-align:left; cursor:pointer; }
+.professional-type-choice:hover,.professional-type-choice:focus-visible { background:var(--accent-soft); }
+.professional-type-icon { display:flex; align-items:center; justify-content:center; width:28px; height:28px; border-radius:7px; color:var(--accent); background:var(--accent-soft); }
+.professional-type-choice>span:not(.professional-type-icon) { font-size:13px; font-weight:500; }
+.professional-type-choice small { margin-left:auto; font-size:12px; color:var(--ink-3); }
+
+/* 上下文在左，模型选择在其右，然后语音、发送；整组贴近右下角（Ben 2026-11-08 修正漂移） */
+.chat-welcome .composer-home:has(>.composer-model-picker)>.sz-ctx{grid-column:2}
+.chat-welcome .composer-home:has(>.composer-model-picker)>.composer-model-picker{grid-column:3}
+/* 恢复「上下文」文字，与模型名等宽可读，不再只留一个孤圈 */
+.chat-welcome .sz-ctx-trigger{padding:0 8px;width:auto;justify-content:center;gap:6px}
+.sz-ctx-label{display:none}
+@media(min-width:481px){.chat-welcome .sz-ctx-label{display:inline;font-size:12px}}
+/* 正常间距，避免控件挤在中间与发送按钮之间出现断层 */
+.chat-welcome .composer-home:has(>.composer-model-picker){column-gap:10px}
+
+.composer-model-button{font-size:13px;gap:5px}
+.composer-model-button>span:first-child{font-size:13px;letter-spacing:-.1px}
+/* 原「⌄」是字体字符，墨迹仅 4px 且靠基线定位；改为 CSS 折角箭头，严格居中 */
+.composer-model-button>span[aria-hidden="true"]{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:14px;height:14px;font-size:0;line-height:0;color:var(--ink-3);flex:none;
+}
+.composer-model-button>span[aria-hidden="true"]::before{
+  content:'';display:block;width:7px;height:7px;
+  border-right:1.4px solid currentColor;border-bottom:1.4px solid currentColor;
+  transform:rotate(45deg) translate(-1px,-1px);border-radius:.5px;
+}
+
+/* Desktop toolbar keeps actions aligned below the input in both conversation states. */
+.chat-view .composer:not(.mobile-composer){align-items:center}
+.chat-view .composer:not(.mobile-composer):not(:has(>.composer-leading-tools))>.attach-btn{margin-right:auto}
+.chat-view .composer:not(.mobile-composer)>.sz-ctx,.chat-view .composer:not(.mobile-composer)>.voice-btn,.chat-view .composer:not(.mobile-composer)>.send-btn{align-self:center}

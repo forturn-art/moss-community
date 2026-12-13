@@ -1,0 +1,154 @@
+/* Approved front frame. Scoped to the front shell; shared reading preferences remain authoritative. */
+.app-shell.front-redesign{background:var(--bg);gap:0;padding:8px 8px 8px 0;box-sizing:border-box}
+.front-primary-rail{width:64px;flex:none;display:flex;flex-direction:column;align-items:center;border-inline-end:1px solid var(--border);padding:12px 7px 4px;box-sizing:border-box;color:var(--ink-2)}
+.front-rail-brand{height:62px;display:flex;align-items:flex-start;justify-content:center;padding-top:4px}
+.front-rail-pages{display:flex;flex-direction:column;gap:6px;width:100%}
+.front-primary-rail :is(button, .front-rail-pages > a){appearance:none;border:0;background:transparent;color:inherit;text-decoration:none;cursor:pointer;font:inherit;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;width:100%;min-height:54px;padding:8px 3px}
+.front-primary-rail :is(button, .front-rail-pages > a) svg{width:18px;height:18px;aspect-ratio:1;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.front-primary-rail :is(button,.front-rail-pages > a) span{font-size:12px;line-height:1.4;max-inline-size:100%;overflow-wrap:anywhere}
+.front-rail-pages > :is(button,a) span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.front-primary-rail button[aria-current=page]{background:var(--accent-soft);color:var(--accent)}
+.front-primary-rail :is(button,.front-rail-pages > a):hover:not(:disabled){background:var(--border-soft)}.front-primary-rail :is(button,.front-rail-pages > a):focus-visible{outline:2px solid var(--accent);outline-offset:2px}.front-primary-rail button:disabled{opacity:.4;cursor:default}
+.front-rail-bottom{margin-top:auto;display:flex;flex-direction:column;align-items:center;width:100%;gap:4px}.front-rail-bottom>button,.front-rail-bottom #global-notifications button{width:36px;height:32px;min-height:32px;padding:0;gap:0}.front-rail-bottom>button svg{width:16px;height:16px}.front-account-avatar{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;font-size:11px!important;font-weight:600;letter-spacing:.02em}
+.front-redesign>.sidebar{background:transparent;border-right:0;padding:0 12px;width:258px;box-sizing:border-box}.front-redesign>.sidebar .brand{min-height:64px;padding:15px 7px;box-sizing:border-box}.front-redesign>.sidebar .brand-position,.front-redesign>.sidebar .workspace-mode-switch{display:none}.front-redesign>.sidebar .sz-brand__icon{display:none}.front-redesign>.sidebar .sz-brand__word{font-size:14px;font-weight:600;letter-spacing:0}
+.front-redesign>.sidebar.collapsed .sz-brand__icon{display:block}.front-redesign>.sidebar .nav{padding:0 2px;overflow:auto;flex:1;min-height:0}.front-redesign>.sidebar .nav-item{border-radius:7px}.front-redesign>.sidebar .nav-group{font-size:12px;color:var(--ink-3)}
+/* Ben 2026-11-08：若折叠侧栏仍需渲染（历史持久化或配置强制），新建区与版本号在 56px 栏内收成单列，不横向溢出。 */
+.front-redesign>.sidebar.collapsed .nav{overflow-x:hidden}
+.front-redesign>.sidebar.collapsed .new-chat-entry{grid-template-columns:minmax(0,1fr);gap:0;margin:0 0 8px;justify-items:center}
+.front-redesign>.sidebar.collapsed .professional-actions{display:flex;justify-content:center;width:100%}
+.front-redesign>.sidebar.collapsed .front-context-version{padding:6px 0 8px;overflow:hidden}
+.front-redesign>.sidebar .new-chat-entry{display:grid;grid-template-columns:1.18fr 1fr;gap:6px;margin:0 0 22px}.front-redesign>.sidebar .new-chat-entry:not(.has-professional){grid-template-columns:1fr}.front-redesign>.sidebar .new-chat{background:var(--accent);color:white;border:1px solid var(--accent);border-radius:7px;min-height:37px;font-size:12px;margin:0;justify-content:center}.front-redesign>.sidebar .professional-actions{min-width:0;border:0;padding:0;margin:0}.front-redesign>.sidebar .professional-actions>button{background:var(--card);border:1px solid var(--border);border-radius:7px;min-height:37px;font-size:12px;width:100%;color:var(--ink-2)}
+/* Ben 2026-11-08：折叠后整条上下文侧栏不渲染（原型 .collapsed .side{display:none}），
+   两列新建区不再挤进 56px 栏位溢出；展开入口在主内容区，键盘可聚焦。 */
+.front-context-version{padding:13px 7px 8px;color:var(--ink-3);font-size:12px}.front-redesign>.main{border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--card);min-width:0}.front-redesign>.main>.main-head{background:var(--card);border-bottom:1px solid var(--border-soft)}
+.front-redesign .front-rail-bottom #global-notifications{width:100%}.front-redesign .front-rail-bottom .workbench-header-consumer{display:flex;flex-direction:column;align-items:center;gap:0}
+@media(max-width:760px){.app-shell.front-redesign{padding:0}.front-primary-rail{width:52px;padding:12px 4px}.front-redesign>.main{border-radius:0;border-top:0;border-bottom:0}.front-primary-rail :is(button,.front-rail-pages > a) span{font-size:12px}.front-redesign .mobile-menu-btn{left:60px}}
+
+.front-context-version{display:flex;align-items:center;justify-content:space-between;position:relative}.front-context-more>summary{list-style:none;min-height:26px;padding:0 7px;border:0;background:transparent;color:var(--ink-3)}.front-context-more>summary::-webkit-details-marker{display:none}.front-context-actions{position:absolute;bottom:43px;left:0;right:0;background:var(--card);border:1px solid var(--border);border-radius:9px;z-index:30;padding:6px}.front-context-actions .sidebar-footer{border:0;padding:6px}.front-context-actions .side-user{flex-wrap:wrap}
+.app-shell.front-redesign>.sidebar.ui-sidebar .new-chat-entry.has-professional{grid-template-columns:1.18fr 1fr;margin-bottom:18px}
+.app-shell.front-redesign>.sidebar.ui-sidebar .new-chat-entry .new-chat{height:37px;min-height:37px;background:var(--accent);border-color:var(--accent);color:#fff}
+.app-shell.front-redesign>.sidebar.ui-sidebar .new-chat-entry .new-chat:hover{background:var(--accent-600)}
+.app-shell.front-redesign>.sidebar.ui-sidebar .new-chat-entry .new-professional-chat{height:37px;min-height:37px;background:var(--card);color:var(--ink-2)}
+.conversation-shortcuts{margin:10px 0 8px}.conversation-shortcuts>.ws-group{display:flex;align-items:center;justify-content:space-between}.conversation-shortcuts button{font:inherit;cursor:pointer}
+.conversation-shortcuts>.ws-group>button{background:transparent;border:0;color:var(--ink-3);padding:2px 5px;font-size:16px}
+.shortcut-section{border-radius:6px}.shortcut-section.is-drop-target{background:var(--accent-soft);outline:1px dashed var(--accent)}
+.shortcut-section>summary{list-style:none;display:flex;align-items:center;gap:7px;padding:7px 8px;cursor:pointer;font-size:12px;color:var(--ink-2)}.shortcut-section>summary::-webkit-details-marker{display:none}.shortcut-section>summary>span:nth-child(2){flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shortcut-chevron{color:var(--ink-3);width:10px}.shortcut-section[open]>summary .shortcut-chevron{transform:rotate(90deg)}
+.shortcut-section>summary>button,.shortcut-remove{background:transparent;border:0;color:var(--ink-3);padding:0 4px;min-width:18px;opacity:0}
+.shortcut-section>summary:hover>button,.shortcut-section>summary:focus-within>button,.shortcut-conversation:hover>.shortcut-remove,.shortcut-conversation:focus-within>.shortcut-remove{opacity:1}
+.shortcut-conversation{position:relative;padding-left:13px}.shortcut-conversation>.hist-item{padding-right:28px}.shortcut-remove{position:absolute;right:3px;top:8px}.shortcut-conversation .hi-actions{display:none}
+@media(pointer:coarse){.shortcut-section>summary>button,.shortcut-remove{opacity:1}.shortcut-section>summary{min-height:32px}}
+@media(max-width:760px){
+ .app-shell.front-redesign .conversation-frame-heading,.app-shell.front-redesign .conversation-context-tabs{padding-left:56px}
+ .app-shell.front-redesign .chat-welcome .chat-compose-area{width:calc(100% - 24px);padding:0!important}
+ .app-shell.front-redesign .chat-welcome .composer-home{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border-radius:14px}
+ .app-shell.front-redesign .chat-welcome .composer-home>.composer-input{flex:1 0 100%!important;box-sizing:border-box;width:100%;margin:0;padding:4px;min-height:110px;max-height:200px}
+ .app-shell.front-redesign .chat-welcome .composer-home .sz-ctx{margin-left:auto}
+ .app-shell.front-redesign .chat-welcome .composer-home .send-btn{width:34px;height:34px}
+ .app-shell.front-redesign .chat-welcome .chat-scroll{padding-top:64px!important;padding-bottom:24px!important}
+}
+
+.front-redesign.front-owned-workspace>.main{border:0;border-radius:0;background:transparent}.front-owned-workspace>.main>.main-body{padding:0}.front-owned-workspace .hosted-plugin-surface.full-view{padding:0}.front-rail-version .front-version-button{width:auto;min-height:20px;height:20px;padding:0}.front-rail-version{font-size:10px;color:var(--ink-3);padding:4px 0 2px;white-space:nowrap}
+
+.front-version-button{border:0;background:none;padding:0;color:inherit;font:inherit;cursor:pointer}.front-version-button sup{color:var(--accent)}
+
+/* Ben 2026-11-08：所有前台页统一页头——折叠按钮与标题左对齐，「标题 + 一行说明」。 */
+.main-head.front-head{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;padding:14px 20px 12px!important;border-bottom:1px solid var(--border-soft)!important;background:var(--card)!important;min-height:0!important}
+.front-head-toggle{appearance:none;flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;padding:0;border:1px solid var(--border);border-radius:6px;background:var(--card);color:var(--ink-3);cursor:pointer}
+.front-head-toggle:hover{background:var(--border-soft);color:var(--ink)}
+.front-head-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.front-head-text{min-width:0;display:flex;flex-direction:column;gap:2px}
+.main-head.front-head .front-head-text>h1{display:block!important;font-size:16px!important;font-weight:600!important;line-height:22px!important;color:var(--ink)!important;margin:0!important}
+.front-head-text>p{font-size:12px!important;line-height:16px!important;color:var(--ink-2)!important;margin:0!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+@media(max-width:760px){.main-head.front-head{padding:10px 14px 9px!important}}
+/* Ben 2026-11-08：机器人等自带侧栏的工作模式页也保留统一「标题+说明」，只是不提供折叠按钮。 */
+.main-head.front-head.front-head-owned{padding:12px 20px 10px!important;border-bottom:1px solid var(--border-soft)!important}
+/* 个人设置走弹窗，自带标题与关闭按钮，外层页头不再渲染（Ben 2026-11-08） */
+.main-head.front-head.front-head-quiet{display:none!important}
+.front-redesign.front-owned-workspace>.main>.main-head.front-head-owned:not(.front-head-gone){display:flex!important;background:transparent!important;border-bottom:0!important}
+/* Ben 2026-11-08：触屏下页头折叠按钮与对话右侧栏按钮放大热区到 44px（视觉尺寸不变）。 */
+@media(pointer:coarse){
+ .front-head-toggle{position:relative}
+ .front-head-toggle::after{content:"";position:absolute;inset:-9px}
+}
+/* Ben 2026-11-08：对话页标题后附会话名，弱化显示不抢主标题。 */
+.front-head-conv{font-size:13px!important;font-weight:400!important;color:var(--ink-3)!important;margin-left:2px!important;display:inline!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:40vw;vertical-align:baseline}
+/* Ben 2026-11-08：版本号在左侧上下文侧栏底部、右对齐。 */
+.front-context-version{display:flex!important;align-items:center!important;justify-content:flex-end!important;padding:6px 8px 8px!important;color:var(--ink-3)!important;font-size:12px!important}
+.front-context-version .app-version,.front-context-version .front-version-button{font-size:12px!important;color:var(--ink-3)!important;white-space:nowrap}
+.front-release-notes{margin:auto;width:min(540px,calc(100% - 32px));max-height:75dvh;box-sizing:border-box;padding:24px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--ink);font-size:13px;overflow:auto}
+.front-release-notes::backdrop{background:#0005}.front-release-notes header{display:flex;align-items:center;justify-content:space-between;gap:12px}.front-release-notes h2{margin:0;font-size:22px}.front-release-notes h3{font-size:15px}.front-release-notes li{margin-block:6px;overflow-wrap:anywhere}
+/* Ben 2026-11-08：页头右侧扩展区锚点，对话页内容（页签/右侧栏开关）由 ChatView 经 portal 注入；
+   对话页专属样式随 document-workspace.css 加载（mobile 壳同样生效）。 */
+.front-head-extras{margin-left:auto!important;display:flex!important;align-items:center!important;gap:14px!important;flex:none!important;align-self:stretch}
+/* Ben 2026-11-08：主导航只有 64px 宽，通知槽的错误/提示文字不能在此铺开（否则被挤成竖排）。 */
+.front-rail-bottom #global-notifications{max-width:100%!important;overflow:hidden!important}
+.front-rail-bottom .workbench-header-error,
+.front-rail-bottom .workbench-slot-error{position:absolute!important;left:72px!important;bottom:44px!important;max-width:320px!important;z-index:40!important;background:var(--card)!important;border:1px solid var(--danger-bd,var(--border))!important;border-radius:8px!important;padding:8px 10px!important;box-shadow:var(--shadow-sm)!important;writing-mode:horizontal-tb!important;white-space:normal!important;text-orientation:mixed!important}
+.front-rail-bottom .workbench-header-error>span,
+.front-rail-bottom .workbench-slot-error>span{writing-mode:horizontal-tb!important;white-space:normal!important;word-break:normal!important}
+.front-rail-bottom .workbench-header-error .btn,
+.front-rail-bottom .workbench-slot-error .btn{white-space:nowrap!important;flex:0 0 auto!important;width:auto!important;min-width:52px!important;height:24px!important;min-height:24px!important;padding:0 10px!important;writing-mode:horizontal-tb!important;line-height:24px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+
+/* 个人设置浮层（Ben 2026-11-08）：像会话弹层一样覆盖当前页面，不切路由 */
+.settings-overlay{
+  position:fixed; inset:0; z-index:1000; background:rgba(15,23,42,.32);
+  display:flex; align-items:center; justify-content:center; padding:32px 16px;
+  overflow:auto;
+}
+.settings-overlay-panel{
+  box-sizing:border-box; width:min(1000px,100%); max-width:100%; height:auto; max-height:min(720px,calc(100vh - 56px));
+  background:var(--card); border:1px solid var(--border); border-radius:16px;
+  box-shadow:0 24px 60px rgba(16,24,40,.18);
+  overflow:hidden; position:relative; display:flex; flex-direction:column;
+}
+/* 顶部拖拽条：按住可移动浮层 */
+.settings-overlay-grip{
+  position:absolute; top:0; left:0; right:36px; height:44px; z-index:3;
+  cursor:grab; touch-action:none;
+}
+.settings-overlay-grip:active{ cursor:grabbing }
+/* 右下角缩放手柄 */
+.settings-overlay-resizer{
+  position:absolute; right:0; bottom:0; width:15px; height:15px; z-index:4;
+  cursor:nwse-resize; touch-action:none; border-bottom-right-radius:12px;
+  background:linear-gradient(135deg,transparent 46%,var(--border) 46%,var(--border) 58%,transparent 58%,transparent 68%,var(--border) 68%,var(--border) 80%,transparent 80%);
+}
+.settings-overlay-resizer:focus-visible{ outline:2px solid var(--accent); outline-offset:-3px }
+.settings-overlay-panel>.view,.settings-overlay-panel>section{
+  flex:1 1 auto; min-height:0; overflow:auto;
+}
+/* 宿主限定弹窗尺寸，设置正文负责纵向滚动。兼容页仍可由宿主滚动。 */
+.settings-overlay-panel:has(.ps-shell){
+  height:min(720px,calc(100dvh - 64px)); max-height:calc(100dvh - 64px)!important;
+}
+.settings-overlay-panel>.view:has(.ps-shell){overflow:clip!important}
+.settings-overlay-panel .ps-page{height:100%}
+.settings-overlay-panel .ps-shell{width:100%!important;height:100%!important;min-height:0}
+.settings-overlay-panel .ps-resizer{display:none}
+@media(max-width:760px){
+  .settings-overlay{align-items:flex-start;padding:12px 16px}
+  .settings-overlay-panel{max-height:calc(100vh - 24px);border-radius:12px}
+  .settings-overlay-panel:has(.ps-shell){
+    height:min(720px,calc(100dvh - 24px));max-height:calc(100dvh - 24px)!important;
+  }
+}
+@media(max-width:640px){
+  .settings-overlay{padding-inline:8px}
+}
+
+/* Ben 2026-11-09：顶部标题栏不重要。front-head-minimal 把页头压成极窄工具条，
+   去掉大标题/说明文字与通栏边框，只保留功能控件，让内容区从顶到底完整。 */
+.main-head.front-head.front-head-minimal{padding:6px 12px!important;min-height:0!important;border-bottom:0!important;background:transparent!important;gap:8px!important}
+.main-head.front-head.front-head-minimal .front-head-text:not(.front-head-conv-only):not(.front-head-page-name){display:none!important}
+/* 极简页头仍显示页面名，保证四页统一可辨识（字号小于大标题，不抢内容）。 */
+.main-head.front-head.front-head-minimal .front-head-page-name{display:flex!important;align-items:center!important;min-width:0!important}
+.main-head.front-head.front-head-minimal .front-head-page-title{font-size:13px!important;font-weight:600!important;color:var(--ink)!important;line-height:18px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+/* 对话页仅保留的会话名+ID 也弱化，不作为大标题 */
+.main-head.front-head.front-head-minimal .front-head-conv-only{display:flex!important;flex-direction:row!important;align-items:center!important;gap:6px!important}
+.main-head.front-head.front-head-minimal .front-head-conv-only .front-head-conv{font-size:12px!important;color:var(--ink-3)!important;font-weight:400!important;margin:0!important;max-width:40vw}
+.main-head.front-head.front-head-minimal .front-head-conv-only .conversation-short-id{font-size:10.5px!important;margin:0!important;color:var(--ink-3)!important}
+/* admin 页头同样去掉大标题 */
+.main-head.front-head-minimal>h1,.main-head.front-head-minimal .main-head>h1{display:none!important}
+@media(max-width:760px){.main-head.front-head.front-head-minimal{padding:6px 10px!important}}

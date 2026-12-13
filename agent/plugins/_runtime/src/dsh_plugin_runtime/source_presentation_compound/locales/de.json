@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "namespace": "dsh-runtime-catalog-compound",
+  "locale": "de",
+  "resource_version": "task291-public-compound-r1",
+  "messages": {
+    "consumer.note": "{{consumerName}} · Quelltextdeklaration in hosting.public_interfaces.consumes; Laufzeit nicht geprüft"
+  }
+}

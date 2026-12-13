@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "namespace": "platform-navigation",
+  "locale": "en",
+  "resource_version": "navigation.r1",
+  "messages": {
+    "nav.chat": "Chat",
+    "nav.cap": "Conversation management",
+    "nav.lib": "Personal space",
+    "nav.set": "Settings",
+    "nav.ops": "Usage data",
+    "nav.tenant": "Tenant management",
+    "nav.user": "Users and permissions",
+    "nav.host": "Capabilities and plugin governance",
+    "nav.pub": "Releases",
+    "nav.cfg": "System configuration",
+    "plugin.label": "Platform navigation catalog",
+    "plugin.description": "Provides the current authorized page catalog through a managed fixed process."
+  }
+}

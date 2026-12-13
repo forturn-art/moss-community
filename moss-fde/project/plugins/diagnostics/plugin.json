@@ -1,0 +1,181 @@
+{
+  "icon": "terminal",
+  "name": "Bug 台",
+  "plugin_type": "diagnostics",
+  "category": "FDE工具",
+  "version": "0.8.13",
+  "description": "应用问题反馈：记录问题、期望、页面选区和可核验的对话现场，由具备现有管理权限的人员集中处理。",
+  "integration_status": "b_overlay",
+  "backend": {
+    "factory": "dsh_diagnostics:factory",
+    "package": "dsh-diagnostics-plugin",
+    "query": "query(payload, principal) -> {ok, items, total, error}",
+    "invoke": "invoke(payload, principal) -> {ok, result, error}"
+  },
+  "ui": {
+    "module": "dist/index.js",
+    "front": "mountDiagnosticsOverlay(element, {client, identity, context, pick})",
+    "admin": "mountDiagnosticsPlugin(element, {client, identity, view: \"admin\"})",
+    "summary": "mountDiagnosticsSummary(element, {client, identity, onOpen})",
+    "overlay": "mountDiagnosticsOverlay"
+  },
+  "config_schema": {
+    "enabled": {
+      "type": "boolean",
+      "default": false
+    },
+    "feedback_receiver_tenant_id": {
+      "type": "string"
+    },
+    "client_service_origin": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "host_requirements": [
+    "trusted_principal",
+    "plugin_private_store",
+    "public_conversation_evidence_optional",
+    "generic_ui_mount_optional"
+  ],
+  "notes": "保留原悬浮反馈入口，后台集中处理Bug 台；不执行旧诊断助手。",
+  "hosting": {
+    "authorization": {
+      "direct_plugin": "declared_permissions",
+      "registered_resource": "asset_grant"
+    },
+    "api_version": 1,
+    "entrypoint": "dsh_diagnostics.hosted:create_plugin",
+    "python_path": "src",
+    "dependencies": [],
+    "default_enabled": true,
+    "kind": "system",
+    "ui": {
+      "module": "dist/index.js",
+      "asset_files": [
+        "index.js"
+      ],
+      "front": "mountDiagnosticsPlugin",
+      "admin": "mountDiagnosticsPlugin",
+      "summary": "mountDiagnosticsSummary",
+      "overlay": "mountDiagnosticsOverlay",
+      "slots": [
+        {
+          "slot": "shell.overlay",
+          "export": "mountDiagnosticsOverlay",
+          "module": "dist/index.js",
+          "purposes": [
+            "feedback"
+          ]
+        }
+      ]
+    },
+    "host_instance_scope": "platform",
+    "interface": {
+      "mode": "invoke"
+    },
+    "formal_configuration": {
+      "fields": [
+        "feedback_receiver_tenant_id",
+        "client_service_origin",
+        "enabled"
+      ],
+      "required_permissions": []
+    },
+    "data_scope": [
+      "account",
+      "tenant"
+    ],
+    "singleton": true,
+    "version_policy": "single_active",
+    "required_permissions": [],
+    "governance": {
+      "callable_by_session": false,
+      "standalone": false,
+      "show_to_user": false,
+      "has_front": true,
+      "has_admin": true,
+      "default_enabled": true,
+      "implementation_ownership": {
+        "schema_version": 1,
+        "coverage": "partial",
+        "reviewed_at": "2026-10-05T20:45:13.629415+00:00",
+        "items": [
+          {
+            "id": "old-direct-ui",
+            "label": "未接主站的旧诊断直接挂载",
+            "owner": "快速诊断",
+            "locations": [
+              "apps/web/src/views2.tsx"
+            ],
+            "kind": "historical_reference",
+            "status": "removed",
+            "exit_condition": "全前端核对未接主站的DiagnosticsPluginView，已删除直接导入插件dist的旧挂载；公开manifest前台仍保留，源码防复活与构建验证。原诊断业务和停用状态不变。"
+          }
+        ]
+      }
+    },
+    "public_interfaces": {
+      "provides": [
+        "diagnostics.query.v1",
+        "diagnostics.invoke.v1"
+      ],
+      "consumes": [
+        "platform.plugins.invoke.v1",
+        "platform.plugin.config.v1",
+        "platform.identity.directory.v1",
+        "platform.conversation.evidence.v1",
+        "platform.files.source.v1",
+        "platform.development.feedback.v1"
+      ]
+    },
+    "execution": {
+      "mode": "process"
+    }
+  },
+  "client_access": {
+    "enabled": true,
+    "label": "Bug 台",
+    "permissions": [
+      "diagnostics:process"
+    ],
+    "delegated": true,
+    "registration_source": "fde-platform",
+    "trusted_sources": [
+      "fde-platform"
+    ],
+    "required_actions": [
+      "feedback.contract",
+      "feedback.list",
+      "feedback.get",
+      "feedback.material.read",
+      "feedback.progress"
+    ],
+    "client_only": true,
+    "allowed_actions": [
+      "feedback.contract",
+      "feedback.list",
+      "feedback.get",
+      "feedback.material.read",
+      "feedback.progress"
+    ],
+    "require_conversation": true
+  },
+  "technical_layer": "development_operations",
+  "explanation": {
+    "problem": "把用户遇到的问题和可取得的现场留成可追溯记录。",
+    "input": "问题描述、期望、所选位置及可关联的本人消息或运行标识。",
+    "steps": [
+      "按可信身份核对消息与运行归属",
+      "取得有限现场证据，缺失材料明确标记",
+      "将用户确认的问题和现场摘要保存为真实编号",
+      "在后台读取问题与处理记录，供获权客户端分析"
+    ],
+    "output": "问题编号、现场覆盖说明和处理记录。",
+    "dependencies": "依赖公开对话证据、文件来源及问题记录接口；由用户主动反馈触发。",
+    "model_usage": "当前问题记录流程不调用旧AI诊断；分析和修复由外部获权客户端完成。",
+    "limits": "旧AI自动诊断已取消；不能热修代码，不能宣称完整录屏、完整日志或未取得的OCR过程已采集。",
+    "source": "运行诊断设计说明·已确认的最小行为与现场契约"
+  },
+  "label": "Bug 台"
+}

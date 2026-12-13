@@ -1,0 +1,5 @@
+import type {PublicationOptions} from './resources.mjs';
+import type {LocalizationClient} from './index.mjs';
+export const LOCALIZATION_CHANGED:string;
+export type LocalizationCapability = Pick<LocalizationClient,'getLocale'|'getDirection'|'t'|'formatNumber'|'formatDate'|'refresh'|'readPreference'|'subscribeLocale'> & {readonly version:1;mountPreferences(container:HTMLElement):{destroy():void};setPreference(locale:Parameters<LocalizationClient['setPreference']>[0]):ReturnType<LocalizationClient['setPreference']>};
+export function createLocalizationHost(options:{readSession:()=>{identity:string;token:string};fetch:typeof fetch;eventTarget:EventTarget;document:Document}):{readonly client:LocalizationClient;getNamespaceGeneration(namespace:string):string|null;getNamespaceInstance(namespace:string):symbol|null;captureResourceInstances():ReadonlyMap<string,symbol>;acquireResources(options:PublicationOptions):Promise<{destroy():void}>;start():()=>void;capability(ensureCurrent:()=>void,signal:AbortSignal):LocalizationCapability};

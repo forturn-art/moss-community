@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=58"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dsh-model-management"
+version = "0.1.1"
+description = "Non-secret model configuration rules and management UI"
+requires-python = ">=3.11"
+dependencies = ["dsh-plugin-runtime==0.3.7"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+include-package-data = false
+packages = ["model_management"]
+
+[tool.setuptools.data-files]
+"." = ["plugin.json"]
+"assets" = ["assets/admin.js"]

@@ -1,0 +1,102 @@
+.ia-workspace {
+  --ia-ink: #172d46;
+  --ia-muted: #4f6277;
+  --ia-line: #d8e2ed;
+  --ia-blue: #155b94;
+  box-sizing: border-box;
+  margin: 0 auto;
+  max-width: 1480px;
+  padding: 20px clamp(16px, 3vw, 42px) 36px;
+  color: var(--ia-ink);
+  font: 14px/1.55 system-ui, -apple-system, "PingFang SC", sans-serif;
+}
+.ia-workspace *, .ia-workspace *::before, .ia-workspace *::after { box-sizing: border-box; }
+.ia-title { margin: 0 0 18px; font-size: 25px; font-weight: 650; letter-spacing: -.03em; }
+.ia-tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--ia-line); }
+.ia-workspace button, .ia-workspace input, .ia-workspace select {
+  border: 1px solid #b6c7d8; border-radius: 5px; color: var(--ia-ink);
+  background: white; font: inherit; min-height: 35px; padding: 5px 13px;
+}
+.ia-workspace button { cursor: pointer; white-space: nowrap; }
+.ia-workspace button:hover:not(:disabled) { border-color: var(--ia-blue); color: var(--ia-blue); background: #f0f6fc; }
+.ia-workspace :focus-visible { outline: 3px solid #3983bf; outline-offset: 2px; }
+.ia-workspace button:disabled { opacity: .5; cursor: default; }
+.ia-workspace .ia-tab {
+  border: 0; border-radius: 4px 4px 0 0; border-bottom: 3px solid transparent;
+  padding: 9px 13px; color: var(--ia-muted); background: transparent;
+}
+.ia-workspace .ia-tab[aria-current="page"] { font-weight: 650; color: var(--ia-blue); border-color: var(--ia-blue); }
+.ia-notice { margin: 12px 0 0; color: var(--ia-muted); }
+.ia-notice:empty { display: none; }
+.ia-workspace .ia-error { padding: 9px 12px; background: #fff3ec; color: #84330d; border-radius: 5px; }
+.ia-panel { min-width: 0; }
+.ia-heading { min-height: 64px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.ia-heading h3 { margin: 0; font-size: 18px; font-weight: 650; }
+.ia-panel h4 { margin: 20px 0 8px; font-size: 15px; }
+.ia-filters { display: flex; align-items: end; flex-wrap: wrap; gap: 12px; margin: 0 0 18px; }
+.ia-more { flex-basis: 100%; }
+.ia-more summary { width: fit-content; cursor: pointer; color: var(--ia-blue); }
+.ia-more-fields { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 12px; }
+.ia-field { display: grid; gap: 5px; color: var(--ia-muted); font-size: 13px; }
+.ia-field input, .ia-field select { width: clamp(140px, 18vw, 240px); font-size: 14px; }
+.ia-workspace .ia-primary { background: var(--ia-blue); border-color: var(--ia-blue); color: #fff; }
+.ia-workspace .ia-primary:hover:not(:disabled) { background: #124b79; color: white; }
+.ia-workspace .ia-danger { border-color: #cc9b90; color: #913e26; }
+.ia-workspace .ia-link { background: none; color: var(--ia-blue); border: 0; padding: 3px 0; min-height: 28px; }
+.ia-table-frame { overflow-x: auto; border: 1px solid var(--ia-line); border-radius: 7px; }
+.ia-workspace table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+.ia-workspace td, .ia-workspace th { text-align: left; vertical-align: top; padding: 10px 12px; overflow-wrap: anywhere; }
+.ia-workspace td.ia-reference { min-width: 17ch; max-width: 29ch; }
+.ia-workspace th { white-space: nowrap; background: #f1f5f9; color: var(--ia-muted); font-weight: 600; }
+.ia-workspace tbody tr + tr { border-top: 1px solid #e4ebf2; }
+.ia-workspace tbody tr:hover { background: #f8fafc; }
+.ia-empty, .ia-action-result:not(:empty) { padding: 16px; border: 1px solid var(--ia-line); border-radius: 6px; background: #f7fafc; }
+.ia-help, .ia-pages { color: var(--ia-muted); font-size: 13px; }
+.ia-pages { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px; padding-top: 14px; }
+.ia-pages span { margin-right: auto; }
+.ia-facts { display: grid; grid-template-columns: minmax(75px, auto) 1fr; gap: 7px 18px; margin: 0 0 18px; }
+.ia-facts dt { color: var(--ia-muted); }
+.ia-facts dd { margin: 0; overflow-wrap: anywhere; }
+.ia-shared-text { max-width: 80ch; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ia-text-sample, .ia-source-notes { margin-top: 10px; }
+.ia-source-notes dt { color: var(--ia-muted); overflow-wrap: anywhere; }
+.ia-source-notes dd { margin: 3px 0 12px; }
+.ia-action-result p { margin: 0; }
+.ia-action-result button { margin-top: 12px; }
+.ia-row-actions { display: flex; gap: 12px; align-items: center; }
+.ia-records td { vertical-align: middle; }
+.ia-workspace .ia-read { min-height: 30px; padding: 3px 10px; color: var(--ia-blue); border-color: #abc4d8; }
+.ia-mobile-date { display: none; }
+.ia-reader { max-width: 54rem; margin: 0 auto; padding-bottom: 30px; }
+.ia-reader-nav {
+  position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; align-items: center;
+  gap: 8px; padding: 12px 0; background: white; border-bottom: 1px solid var(--ia-line);
+}
+.ia-reader-position { margin: 0 auto 0 8px; color: var(--ia-muted); font-size: 13px; }
+.ia-reader h3 { font-size: 24px; margin: 23px 0 5px; line-height: 1.35; }
+.ia-reader-meta { margin: 0 0 20px; color: var(--ia-muted); font-size: 13px; }
+.ia-reader .ia-action-result { padding: clamp(17px, 3.2vw, 33px); border-radius: 8px; background: white; }
+.ia-reader .ia-action-result h4 { margin: 0 0 16px; font-size: 16px; color: var(--ia-blue); }
+.ia-reader .ia-shared-text { margin: 0; font-size: 16px; line-height: 1.85; }
+.ia-reader .ia-pages { margin-top: 22px; padding-top: 12px; border-top: 1px solid var(--ia-line); }
+.ia-reader .ia-pages button { margin-top: 0; }
+@media (max-width: 680px) {
+  .ia-workspace { padding: 12px 12px 24px; }
+  .ia-tabs { flex-wrap: nowrap; overflow-x: auto; }
+  .ia-workspace .ia-tab { flex: none; padding: 8px 10px; }
+  .ia-filters, .ia-more-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px 12px; }
+  .ia-more { grid-column: 1 / -1; }
+  .ia-field input, .ia-field select { width: 100%; min-width: 0; }
+  .ia-records table { table-layout: fixed; }
+  .ia-records :is(th,td):nth-child(n+3):nth-child(-n+7) { display: none; }
+  .ia-records :is(th,td):first-child { width: 29%; white-space: nowrap; }
+  .ia-records :is(th,td):last-child { width: 28%; }
+  .ia-records td, .ia-records th { padding: 8px; }
+  .ia-mobile-date { display: block; margin-top: 2px; color: var(--ia-muted); font-size: 11px; }
+  .ia-row-actions { flex-wrap: wrap; gap: 0 8px; }
+  .ia-reader h3 { font-size: 21px; margin-top: 15px; }
+  .ia-reader-meta { margin-bottom: 13px; }
+  .ia-reader-nav { gap: 5px; }
+  .ia-reader-nav button { padding: 4px 8px; }
+  .ia-reader-position { margin-left: 0; font-size: 12px; }
+}

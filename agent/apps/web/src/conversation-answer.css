@@ -1,0 +1,63 @@
+.chat-view:not(.chat-welcome):has(.conversation-answer) { background: var(--card) !important; }
+.chat-view:not(.chat-welcome) .chat-message { width: 100%; max-width: 880px; margin-inline: auto; }
+.chat-view:not(.chat-welcome) .chat-compose-area { max-width: 928px; margin-inline: auto; }
+.conversation-answer { min-width: 0; max-width: 100%; color: var(--ink); }
+.conversation-answer .answer-prose { max-width: 100%; overflow-wrap: anywhere; line-height: 1.85; }
+.conversation-answer .answer-prose > :first-child { margin-top: 0; }
+.conversation-answer .answer-prose > :last-child { margin-bottom: 0; }
+/* Override the legacy shell's global Markdown !important rules only for answer prose. */
+:root .conversation-answer .md.answer-prose h1 { font-size: 1.85em; line-height: 1.4 !important; font-weight: 650 !important; letter-spacing: -.025em !important; margin: 1.6em 0 .65em !important; }
+:root .conversation-answer .md.answer-prose h2 { font-size: 1.4em; display: block !important; line-height: 1.5; font-weight: 650 !important; letter-spacing: -.015em; margin: 1.8em 0 .7em !important; }
+:root .conversation-answer .md.answer-prose h3 { font-size: 1.15em; line-height: 1.6; font-weight: 650 !important; margin: 1.45em 0 .5em !important; }
+:root .conversation-answer .md.answer-prose :is(h1,h2,h3):first-child { margin-top: 0 !important; }
+:root .conversation-answer .md.answer-prose h2::before { display: none !important; }
+.conversation-answer .answer-prose :is(h4,h5,h6) { font-size: 1em; line-height: 1.65; font-weight: 650; margin: 1.3em 0 .5em; }
+.conversation-answer .answer-prose p { margin: .85em 0; }
+.conversation-answer .answer-prose :is(ul,ol) { margin: .8em 0; padding-left: 1.65em; }
+.conversation-answer .answer-prose li { margin: .45em 0; padding-left: .2em; }
+.conversation-answer .answer-prose li > p { margin: .45em 0; }
+.conversation-answer .answer-prose strong { font-weight: 650; color: var(--ink); }
+.conversation-answer .answer-prose blockquote { margin: 1.2em 0; padding: .15em 0 .15em 1.1em; border-left: 3px solid var(--border); background: transparent; color: var(--ink-2); border-radius: 0; }
+.conversation-answer .answer-prose blockquote p { margin: .3em 0; }
+.conversation-answer .answer-prose hr { margin: 1.8em 0; height: 1px; background: var(--border-soft); border: 0; }
+.conversation-answer .answer-prose img { display: block; max-width: 100%; height: auto; border-radius: 8px; margin: 1.2em 0; }
+.conversation-answer .answer-prose a { color: var(--accent); text-decoration: underline; text-underline-offset: .22em; }
+.conversation-answer .markdown-table-scroll { max-width: 100%; overflow-x: auto; margin: 1.3em 0; border: 1px solid var(--border); border-radius: 9px; }
+.conversation-answer .markdown-table-scroll table { margin: 0; width: 100%; min-width: max-content; border: 0; }
+.conversation-answer .markdown-table-scroll :is(th,td) { padding: 11px 15px; border-left: 0; border-right: 0; }
+.conversation-answer .markdown-table-scroll th { background: var(--bg); color: var(--ink-2); font-weight: 600; }
+.conversation-answer .markdown-table-scroll tr:last-child td { border-bottom: 0; }
+.conversation-answer .markdown-table-scroll tr:hover td { background: var(--accent-soft); }
+.conversation-answer .copyable-block { margin: 1.2em 0; max-width: 100%; }
+.conversation-answer .copyable-block pre { line-height: 1.7; }
+.answer-selection-actions { position: fixed; z-index: 120; display: flex; align-items: center; gap: 2px; padding: 5px; border: 1px solid var(--border); border-radius: 10px; background: var(--card); box-shadow: 0 6px 26px rgb(0 0 0 / .14); max-width: calc(100vw - 16px); }
+.answer-selection-actions button { min-height: 34px; padding: 5px 12px; font-size: 13px; color: var(--ink); border-radius: 6px; white-space: nowrap; }
+.answer-selection-actions button:hover { color: var(--accent); background: var(--accent-soft); }
+.answer-selection-actions .answer-selection-close { padding: 4px 9px; color: var(--ink-3); font-size: 19px; }
+.answer-evidence { margin: 22px 0 14px; color: var(--ink-2); font-size: 12px; min-width: 0; max-width: 100%; }
+.answer-sources-row { display: flex; align-items: baseline; gap: 14px; }
+.answer-sources-label { color: var(--ink-3); flex: 0 0 auto; white-space: nowrap; }
+.answer-sources-label > span { font-variant-numeric: tabular-nums; margin-left: 3px; }
+.answer-source-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; min-width: 0; }
+.answer-source-links button { display: inline-flex; align-items: center; gap: 5px; max-width: 100%; color: var(--ink-2); font-size: 12px; padding: 3px 0; text-align: left; }
+.answer-source-links button > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 230px; }
+.answer-source-links button:hover,.answer-source-links button.active { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+.answer-source-detail { margin-top: 12px; padding: 16px 18px; border: 1px solid var(--border); border-radius: 10px; background: var(--card); line-height: 1.75; overflow-wrap: anywhere; }
+.answer-source-heading { display: flex; gap: 12px; align-items: baseline; justify-content: space-between; }
+.answer-source-heading strong { color: var(--ink); font-size: 14px; }
+.answer-source-heading button { flex-shrink: 0; color: var(--ink-3); font-size: 12px; }
+.answer-source-detail p { margin: 10px 0; }
+.answer-source-detail .answer-source-description { color: var(--ink-3); margin-top: 5px; }
+.answer-source-detail a,.answer-source-open { color: var(--accent); font-size: 12px; }
+.answer-boundaries { display: flex; align-items: baseline; gap: 14px; margin-top: 12px; line-height: 1.8; }
+.answer-boundaries > span { flex-shrink: 0; color: var(--ink-3); }
+.answer-boundaries ul { padding: 0 0 0 1.1em; margin: 0; }
+.answer-boundaries li + li { margin-top: 4px; }
+.conversation-answer :focus-visible,.answer-evidence :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 600px) {
+  :root .conversation-answer .md.answer-prose h1 { font-size: 1.6em; }
+  :root .conversation-answer .md.answer-prose h2 { font-size: 1.3em; }
+  .answer-sources-row { flex-direction: column; gap: 5px; }
+  .answer-source-detail { padding: 13px; }
+  .answer-boundaries { gap: 10px; }
+}

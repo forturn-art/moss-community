@@ -1,0 +1,30 @@
+.sz-brand {
+  --sz-h: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  vertical-align: middle;
+  flex: 0 0 auto;
+  background: transparent;
+  line-height: 1;
+  white-space: nowrap;
+}
+.sz-brand__icon {
+  width: var(--sz-h);
+  height: var(--sz-h);
+  flex: none;
+  display: block;
+  background: url('./moss-icon.png') center / contain no-repeat;
+}
+.sz-brand__word {
+  font-size: calc(var(--sz-h) * 0.846); /* 26px 图标 → 22px 字标 */
+  font-weight: 500;
+  letter-spacing: 1px;
+  color: var(--ink, #263951);
+  white-space: nowrap;
+  line-height: 1.2;
+}
+.sz-brand--stacked { flex-direction: column; gap: 4px; }
+.sz-brand--stacked .sz-brand__word { font-size: calc(var(--sz-h) * 0.55); }
+.sz-brand--plate { padding: 6px; border-radius: 12px; background: #fff; }

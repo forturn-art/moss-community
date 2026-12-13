@@ -1,0 +1,10 @@
+export type OverlayText=string|object;
+export type OverlayMessageDescriptor=Readonly<{namespace:string;key:string;params:Readonly<Record<string,string|number>>;fallback:string}>;
+export const OVERLAY_BASE:Readonly<Record<string,string>>;
+export const registerOverlay:import('./dictionary.mjs').RegisterPlatformMessages;
+export function overlayText(key:string,params?:Record<string,string|number|object>):OverlayText;
+export function overlayConcat(values:OverlayText[],separator?:string):OverlayText;
+export function overlayError(key:string,params?:Record<string,string|number|object>):Error;
+export function overlayFailure(error:unknown,fallback:string):OverlayText;
+export function overlayDescriptor(key:string):OverlayMessageDescriptor;
+export function resolveOverlayText(value:OverlayText,t:(key:string,params?:Record<string,string|number>)=>string):string;
