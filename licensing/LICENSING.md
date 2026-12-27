@@ -10,7 +10,7 @@ Consult [the component index](../LICENSE.md) and the license text beside each ap
 | --- | --- |
 | Moss Agent and Moss FDE components expressly listed under the Moss Community License | Source-available terms. The [Moss Community License 1.0](COMMUNITY-LICENSE.md) permits use, modification, redistribution, and commercial use outside the reserved scope, subject to the full license. |
 | Moss Python plugin SDK, including the pinned 1.0.0 Marketplace SDK | MIT, copyright 2026 ben huang. The SDK can be used in any industry. |
-| AGPL-covered Moss Marketplace code and corresponding adaptations | AGPL-3.0-or-later, including its source obligations where applicable. |
+| AGPL-covered Moss Marketplace code and corresponding adaptations | AGPL-3.0-only, including its source obligations where applicable. |
 | MIT-licensed runtime components and other third-party material | Their respective licenses and notices. |
 | Plugins listed on a marketplace | The license for each plugin and version. Use of a hosted marketplace is separately governed by that service’s terms. |
 
@@ -26,7 +26,7 @@ The sector and marketplace conditions apply to the identified Community License 
 
 自有组件授权方为 ben huang，联系邮箱 forturn@gmail.com。插件开发 SDK 单独按 MIT 许可供各行业使用。
 
-各文件、软件包和插件的许可，以随发行版提供的组件许可索引及全文为准。Moss Agent 和 Moss FDE 中明确列为社区许可的自有组件开放源码供使用、修改、再分发和商用，并保留以下行业授权条件。市场中受 AGPL 约束的代码沿用 AGPL-3.0-or-later。MIT 及其他上游组件继续沿用各自许可。
+各文件、软件包和插件的许可，以随发行版提供的组件许可索引及全文为准。Moss Agent 和 Moss FDE 中明确列为社区许可的自有组件开放源码供使用、修改、再分发和商用，并保留以下行业授权条件。市场中受 AGPL 约束的代码沿用 AGPL-3.0-only。MIT 及其他上游组件继续沿用各自许可。
 
 中国大陆公立及民营医院、其他医疗机构、医保部门、卫健部门及人社部门使用适用组件，包括内部使用，须事先取得权利人书面授权。任何人使用适用组件为面向中国大陆的医保、卫健、医疗服务或人社公共业务开发、试点、部署、运营或提供技术支持，也需授权。收费、免费或由境外供应商承接均适用。
 

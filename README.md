@@ -30,7 +30,7 @@ For a quick look at the counting logic, run `python3 examples/document-count/dem
 
 ## Use and contribute
 
-The Agent and FDE application code carries the Moss Community License. In the specified mainland Chinese sectors, using covered components requires prior written authorization and the designated Marketplace for all project plugins. The Python plugin SDK uses MIT. Marketplace adaptations and the example use AGPL-3.0-or-later. Third-party notices accompany the applicable files. [Licensing guide](licensing/LICENSING.md) · [Industry authorization](licensing/INDUSTRY-AUTHORIZATION.md)
+The Agent and FDE application code carries the Moss Community License. In the specified mainland Chinese sectors, using covered components requires prior written authorization and the designated Marketplace for all project plugins. The Python plugin SDK uses MIT. Marketplace adaptations and the example use AGPL-3.0-only. Third-party notices accompany the applicable files. [Licensing guide](licensing/LICENSING.md) · [Industry authorization](licensing/INDUSTRY-AUTHORIZATION.md)
 
 Questions and ideas are welcome in [Discussions](https://github.com/forturn-art/moss-community/discussions). For a bug, include the application, version and steps that showed the problem. [Issues](https://github.com/forturn-art/moss-community/issues) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 

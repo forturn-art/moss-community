@@ -30,7 +30,7 @@
 
 ## 许可与反馈
 
-Agent、FDE 的自有应用代码使用 Moss 社区许可。中国大陆约定行业使用这些组件，须先取得书面授权，整个项目的插件都应走授权指定的市场。插件开发 SDK 使用 MIT；市场适配和公开示例使用 AGPL-3.0-or-later。第三方组件按随附许可使用。[许可说明](licensing/LICENSING.md) · [行业授权](licensing/INDUSTRY-AUTHORIZATION.md)
+Agent、FDE 的自有应用代码使用 Moss 社区许可。中国大陆约定行业使用这些组件，须先取得书面授权，整个项目的插件都应走授权指定的市场。插件开发 SDK 使用 MIT；市场适配和公开示例使用 AGPL-3.0-only。第三方组件按随附许可使用。[许可说明](licensing/LICENSING.md) · [行业授权](licensing/INDUSTRY-AUTHORIZATION.md)
 
 欢迎在[讨论区](https://github.com/forturn-art/moss-community/discussions)分享想接入的团队工具。遇到问题请在 [Issues](https://github.com/forturn-art/moss-community/issues) 写明应用、版本和复现步骤。安全问题走[私密报告渠道](SECURITY.md)。
 
