@@ -7,6 +7,21 @@ Moss Agent — trusted agents for organizations (self-hosted).
 Not crypto, not trading, not a chatbot. This is
 `forturn-art/moss-community`.
 
+## Screenshots
+
+![Moss FDE](docs/screenshots/moss-fde.jpg)
+
+Moss FDE: a development task with explicit acceptance criteria
+
+![Moss Marketplace](docs/screenshots/moss-marketplace.jpg)
+
+Moss Marketplace: reviewing a submitted plugin version before publication
+
+![Moss Agent](docs/screenshots/moss-agent.jpg)
+
+Moss Agent: a plugin invocation receipt exported as a document
+
+
 
 ## What this is — and what it isn't
 
